@@ -49,6 +49,12 @@ class CodexApp {
     this.userProgress = this.loadProgress();
     this.isHomeActive = true;
 
+    // Firebase Auth & Solution Gate State
+    this.currentUser = null;
+    this._solutionHtmlCache = {};
+    this._auth = null;
+    this._db = null;
+
     // Cache DOM Elements
     this.dom = {
       appHeader: document.getElementById("appHeader"),
@@ -65,7 +71,9 @@ class CodexApp {
       resultsCountLabel: document.getElementById("resultsCountLabel"),
       questionsContainer: document.getElementById("questionsContainer"),
       scrollSentinel: document.getElementById("scrollSentinel"),
-      emptyState: document.getElementById("emptyState")
+      emptyState: document.getElementById("emptyState"),
+      authCornerSlot: document.getElementById("authCornerSlot"),
+      navbarAuthSlot: document.getElementById("navbarAuthSlot")
     };
   }
 
@@ -74,6 +82,7 @@ class CodexApp {
    */
   async init() {
     this.initTheme();
+    this.initAuth();
     this.initMermaid();
     this.bindEvents();
     this.initObserver();
@@ -249,6 +258,186 @@ class CodexApp {
   toggleTheme() {
     // Locked to light theme
     document.documentElement.setAttribute("data-theme", "light");
+  }
+
+  /**
+   * Initializes Firebase Authentication (Google Sign-In) & Firestore user tracking
+   */
+  initAuth() {
+    if (typeof firebase === "undefined") {
+      this.renderAuthUI();
+      return;
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBuepsHvVETzcM8RnZvNuCwzjRfuaECWIg",
+      authDomain: "semester-final-solution.firebaseapp.com",
+      projectId: "semester-final-solution",
+      storageBucket: "semester-final-solution.firebasestorage.app",
+      messagingSenderId: "215785406988",
+      appId: "1:215785406988:web:f876ae21ff052851b96429",
+      measurementId: "G-DFZ2JKBSBV"
+    };
+
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      this._auth = firebase.auth();
+      this._db = firebase.firestore();
+
+      this._auth.onAuthStateChanged((user) => {
+        this.currentUser = user || null;
+        this.renderAuthUI();
+        this.syncOpenSolutionDrawers();
+        if (user) {
+          this.saveUserToFirestore(user);
+        }
+      });
+    } catch (err) {
+      console.warn("Firebase Auth initialization skipped:", err);
+      this.renderAuthUI();
+    }
+  }
+
+  async signInWithGoogle(pendingQId = null) {
+    if (!this._auth) {
+      alert("Google Sign-In is unavailable offline. Please open the live site over HTTPS.");
+      return;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await this._auth.signInWithPopup(provider);
+      if (pendingQId) {
+        const solEl = document.getElementById(`sol-${pendingQId}`);
+        if (solEl && !solEl.classList.contains("expanded")) {
+          this.toggleSolution(pendingQId);
+        }
+      }
+    } catch (err) {
+      if (err?.code === "auth/popup-blocked") {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await this._auth.signInWithRedirect(provider);
+      } else if (err?.code !== "auth/popup-closed-by-user") {
+        console.error("Google Sign-In error:", err);
+      }
+    }
+  }
+
+  async signOut() {
+    if (!this._auth) return;
+    try {
+      await this._auth.signOut();
+    } catch (err) {
+      console.error("Sign-out error:", err);
+    }
+  }
+
+  async saveUserToFirestore(user) {
+    if (!this._db || !user) return;
+    try {
+      await this._db.collection("users").doc(user.uid).set({
+        uid: user.uid,
+        name: user.displayName || "Student",
+        email: user.email || "",
+        photoURL: user.photoURL || "",
+        lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
+        loginCount: firebase.firestore.FieldValue.increment(1)
+      }, { merge: true });
+    } catch (err) {
+      console.warn("Could not save user profile to Firestore:", err);
+    }
+  }
+
+  escapeAuthText(str) {
+    return String(str || "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  renderAuthUI() {
+    const googleLogoSvg = `
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+      </svg>`;
+
+    const signOutSvg = `
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>`;
+
+    let html = "";
+    if (this.currentUser) {
+      const name = this.escapeAuthText(this.currentUser.displayName || "Student");
+      const email = this.escapeAuthText(this.currentUser.email || "");
+      const photo = this.escapeAuthText(this.currentUser.photoURL || "assets/avatar_clean.webp");
+      html = `
+        <div class="auth-user-pill" title="${name} (${email})">
+          <img src="${photo}" alt="${name}" class="auth-user-avatar" referrerpolicy="no-referrer" width="24" height="24">
+          <span class="auth-user-name">${name}</span>
+          <button type="button" class="auth-signout-btn" onclick="app.signOut()" title="Sign out" aria-label="Sign out">
+            ${signOutSvg}
+          </button>
+        </div>`;
+    } else {
+      html = `
+        <button type="button" class="auth-signin-pill" onclick="app.signInWithGoogle()" title="Sign in with Google to unlock solutions">
+          ${googleLogoSvg}
+          <span>Sign in</span>
+        </button>`;
+    }
+
+    if (this.dom.authCornerSlot) this.dom.authCornerSlot.innerHTML = html;
+    if (this.dom.navbarAuthSlot) this.dom.navbarAuthSlot.innerHTML = html;
+  }
+
+  getLockedSolutionHtml(qId) {
+    return `
+      <div class="solution-auth-gate">
+        <div class="auth-gate-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div class="auth-gate-copy">
+          <p class="auth-gate-title">Sign in with Google to view this solution</p>
+          <p class="auth-gate-sub">One-time sign-in — you stay logged in across visits.</p>
+        </div>
+        <button type="button" class="google-signin-gate-btn" onclick="app.signInWithGoogle('${qId}')">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+    `;
+  }
+
+  syncOpenSolutionDrawers() {
+    document.querySelectorAll(".solution-drawer-body").forEach(solEl => {
+      const qId = solEl.id.replace(/^sol-/, "");
+      if (this.currentUser) {
+        if (this._solutionHtmlCache[qId]) {
+          solEl.innerHTML = this._solutionHtmlCache[qId];
+          if (solEl.classList.contains("expanded")) {
+            this.renderMathOnContainer(solEl);
+            this.renderDiagramsOnContainer(solEl);
+          }
+        }
+      } else {
+        solEl.innerHTML = this.getLockedSolutionHtml(qId);
+      }
+    });
   }
 
   /**
@@ -1678,6 +1867,11 @@ class CodexApp {
           </div>
       `;
 
+    this._solutionHtmlCache[q.id] = solutionContentHtml;
+    const initialDrawerHtml = this.currentUser
+      ? solutionContentHtml
+      : this.getLockedSolutionHtml(q.id);
+
     card.innerHTML = `
       <div class="card-header-row">
         <div class="card-title-group">
@@ -1695,7 +1889,7 @@ class CodexApp {
           <span>Reveal Solution</span>
         </button>
         <div class="solution-drawer-body" id="sol-${q.id}">
-          ${solutionContentHtml}
+          ${initialDrawerHtml}
         </div>
       </div>
     `;
@@ -1713,10 +1907,16 @@ class CodexApp {
       ? '<svg class="toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg><span>Hide Solution</span>'
       : '<svg class="toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Reveal Solution</span>';
 
-    // Render math and diagrams inside newly opened solution drawer if needed
     if (isOpen) {
-      this.renderMathOnContainer(solEl);
-      this.renderDiagramsOnContainer(solEl);
+      if (this.currentUser) {
+        if (this._solutionHtmlCache[qId] && solEl.querySelector(".solution-auth-gate")) {
+          solEl.innerHTML = this._solutionHtmlCache[qId];
+        }
+        this.renderMathOnContainer(solEl);
+        this.renderDiagramsOnContainer(solEl);
+      } else {
+        solEl.innerHTML = this.getLockedSolutionHtml(qId);
+      }
     }
   }
 

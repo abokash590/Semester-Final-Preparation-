@@ -194,6 +194,7 @@
             <div class="popover-schedule-list" id="popoverScheduleList"></div>
           </div>
         </div>
+        <div class="navbar-auth-slot" id="navbarAuthSlot"></div>
       </div>
     </div>
   </header>
@@ -204,6 +205,7 @@
        Surrounding Circular Course Orbit (AI, MSA, ENT, ML, DS)
        ========================================================================= -->
   <section class="home-portal-section" id="homePortalSection" aria-label="Course Selector Hub">
+    <div class="auth-corner-slot" id="authCornerSlot"></div>
     <!-- Botanical Foliage Framing Overlays (Optimized WebP Alpha Cutouts) -->
     <div class="foliage-frame foliage-tl" aria-hidden="true">
       <img src="assets/tree_top_left_clean.webp" alt="" class="foliage-img" decoding="async">
@@ -336,11 +338,16 @@
     </main>
   </div>
 
+  <!-- Firebase Compat SDKs (Auth + Firestore) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
   <!-- Offline Bundled Dataset for Zero-Config file:/// and Localhost Access -->
-  <script src="data/codex_data.js?v=20261120_2320"></script>
+  <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script src="app.js?v=20261120_2320"></script>
+  <script defer src="app.js?v=20261130_2000"></script>
 </body>
 
 </html>
