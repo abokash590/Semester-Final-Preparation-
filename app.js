@@ -319,8 +319,13 @@ class CodexApp {
       if (err?.code === "auth/popup-blocked") {
         const provider = new firebase.auth.GoogleAuthProvider();
         await this._auth.signInWithRedirect(provider);
+      } else if (err?.code === "auth/unauthorized-domain") {
+        alert(`Domain "${window.location.hostname}" is not authorized in Firebase Console -> Authentication -> Settings -> Authorized domains.`);
+      } else if (err?.code === "auth/operation-not-allowed") {
+        alert("Google Sign-In is not enabled in Firebase Console -> Authentication -> Sign-in method.");
       } else if (err?.code !== "auth/popup-closed-by-user") {
         console.error("Google Sign-In error:", err);
+        alert(`Sign-in error (${err?.code || "unknown"}): ${err?.message || err}`);
       }
     }
   }
