@@ -53,6 +53,7 @@ class CodexApp {
     this.ADMIN_EMAIL = "ahmeds89thdoc@gmail.com";
     this.currentUser = null;
     this._pendingCourseCode = null;
+    this._adminUsersCache = [];
     this._solutionHtmlCache = {};
     this._auth = null;
     this._db = null;
@@ -75,12 +76,17 @@ class CodexApp {
       questionsContainer: document.getElementById("questionsContainer"),
       scrollSentinel: document.getElementById("scrollSentinel"),
       emptyState: document.getElementById("emptyState"),
-      authCornerSlot: document.getElementById("authCornerSlot"),
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
       adminUsersModal: document.getElementById("adminUsersModal"),
       adminUsersList: document.getElementById("adminUsersList"),
-      adminUsersCount: document.getElementById("adminUsersCount")
+      adminUsersCount: document.getElementById("adminUsersCount"),
+      adminActiveTodayCount: document.getElementById("adminActiveTodayCount"),
+      adminTotalLoginsCount: document.getElementById("adminTotalLoginsCount"),
+      adminTopCourse: document.getElementById("adminTopCourse"),
+      adminCourseBreakdown: document.getElementById("adminCourseBreakdown"),
+      adminUserSearchInput: document.getElementById("adminUserSearchInput"),
+      adminUserSortSelect: document.getElementById("adminUserSortSelect")
     };
   }
 
@@ -330,7 +336,7 @@ class CodexApp {
         this.syncOpenSolutionDrawers();
         if (user) {
           this.saveUserToFirestore(user);
-          this.closeLoginPromptModal();
+          this.closeLoginPromptModal(false);
           if (this._pendingCourseCode) {
             const pending = this._pendingCourseCode;
             this._pendingCourseCode = null;
@@ -386,20 +392,33 @@ class CodexApp {
     }
   }
 
-  async saveUserToFirestore(user) {
+  async saveUserToFirestore(user, extraFields = {}) {
     if (!this._db || !user) return;
     try {
+      const device = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
       await this._db.collection("users").doc(user.uid).set({
         uid: user.uid,
         name: user.displayName || "Student",
         email: user.email || "",
         photoURL: user.photoURL || "",
+        device,
         lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
-        loginCount: firebase.firestore.FieldValue.increment(1)
+        loginCount: firebase.firestore.FieldValue.increment(1),
+        ...extraFields
       }, { merge: true });
     } catch (err) {
       console.warn("Could not save user profile to Firestore:", err);
     }
+  }
+
+  async trackCourseVisit(courseCode) {
+    if (!this._db || !this.currentUser || !courseCode) return;
+    try {
+      await this._db.collection("users").doc(this.currentUser.uid).set({
+        lastCourse: courseCode,
+        lastActive: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    } catch { }
   }
 
   escapeAuthText(str) {
@@ -430,35 +449,33 @@ class CodexApp {
       const email = this.escapeAuthText(this.currentUser.email || "");
       const photo = this.escapeAuthText(this.currentUser.photoURL || "assets/avatar_clean.webp");
       const adminBtn = this.isAdminUser() ? `
-        <button type="button" class="admin-users-btn" onclick="app.openAdminUsersModal()" title="View logged-in users">
+        <button type="button" class="admin-users-btn" onclick="app.openAdminUsersModal()" title="Open Admin Dashboard">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
           </svg>
-          <span>Users</span>
+          <span>Dashboard</span>
         </button>` : "";
       html = `
         <div class="auth-controls-row">
           ${adminBtn}
-          <div class="auth-user-pill" title="${name} (${email})">
-            <img src="${photo}" alt="${name}" class="auth-user-avatar" referrerpolicy="no-referrer" width="24" height="24">
-            <span class="auth-user-name">${name}</span>
-            <button type="button" class="auth-signout-btn" onclick="app.signOut()" title="Sign out" aria-label="Sign out">
+          <div class="auth-user-pill auth-avatar-only-pill" title="${name} (${email})">
+            <img src="${photo}" alt="${name}" class="auth-user-avatar" referrerpolicy="no-referrer" width="26" height="26">
+            <button type="button" class="auth-signout-btn" onclick="app.signOut()" title="Sign out (${name})" aria-label="Sign out">
               ${signOutSvg}
             </button>
           </div>
         </div>`;
     } else {
       html = `
-        <button type="button" class="auth-signin-pill" onclick="app.signInWithGoogle()" title="Sign in with Google to unlock courses">
+        <button type="button" class="auth-signin-pill" onclick="app.signInWithGoogle()" title="Sign in with Google">
           ${googleLogoSvg}
           <span>Sign in</span>
         </button>`;
     }
 
-    if (this.dom.authCornerSlot) this.dom.authCornerSlot.innerHTML = html;
     if (this.dom.navbarAuthSlot) this.dom.navbarAuthSlot.innerHTML = html;
   }
 
@@ -474,10 +491,12 @@ class CodexApp {
     this.dom.loginPromptModal.hidden = false;
   }
 
-  closeLoginPromptModal() {
+  closeLoginPromptModal(clearPending = true) {
     if (!this.dom.loginPromptModal) return;
     this.dom.loginPromptModal.hidden = true;
-    this._pendingCourseCode = null;
+    if (clearPending) {
+      this._pendingCourseCode = null;
+    }
   }
 
   openAdminUsersModal() {
@@ -493,46 +512,163 @@ class CodexApp {
 
   async loadAdminUsers() {
     if (!this._db || !this.isAdminUser() || !this.dom.adminUsersList) return;
-    this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">Loading users...</p>`;
+    this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">Loading dashboard data...</p>`;
     try {
       const snap = await this._db.collection("users").orderBy("lastLogin", "desc").get();
-      if (this.dom.adminUsersCount) {
-        this.dom.adminUsersCount.textContent = String(snap.size);
-      }
-      if (snap.empty) {
-        this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">No users logged in yet.</p>`;
-        return;
-      }
-      const rows = [];
+      this._adminUsersCache = [];
       snap.forEach(doc => {
         const u = doc.data() || {};
-        const name = this.escapeAuthText(u.name || "Student");
-        const email = this.escapeAuthText(u.email || "");
-        const photo = this.escapeAuthText(u.photoURL || "assets/avatar_clean.webp");
-        const count = Number(u.loginCount || 1);
-        const ts = u.lastLogin?.toDate ? u.lastLogin.toDate() : null;
-        const when = ts
-          ? ts.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
-          : "Just now";
-        rows.push(`
-          <div class="admin-user-row">
-            <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="36" height="36">
-            <div class="admin-user-meta">
-              <div class="admin-user-name">${name}</div>
-              <div class="admin-user-email">${email}</div>
-            </div>
-            <div class="admin-user-stats">
-              <span class="admin-user-time">${this.escapeAuthText(when)}</span>
-              <span class="admin-user-logins">${count}x</span>
-            </div>
-          </div>
-        `);
+        this._adminUsersCache.push({
+          uid: doc.id,
+          name: u.name || "Student",
+          email: u.email || "",
+          photoURL: u.photoURL || "assets/avatar_clean.webp",
+          loginCount: Number(u.loginCount || 1),
+          lastCourse: u.lastCourse || "-",
+          device: u.device || "Unknown",
+          lastLoginMs: u.lastLogin?.toMillis ? u.lastLogin.toMillis() : 0,
+          lastLoginDate: u.lastLogin?.toDate ? u.lastLogin.toDate() : null
+        });
       });
-      this.dom.adminUsersList.innerHTML = rows.join("");
+
+      this.renderAdminDashboardStats();
+      this.renderAdminUsersList();
     } catch (err) {
       console.error("Admin users fetch error:", err);
       this.dom.adminUsersList.innerHTML = `<p class="admin-error-text">Could not load users (${this.escapeAuthText(err?.code || "error")}). Make sure Firestore Rules allow read for ${this.escapeAuthText(this.ADMIN_EMAIL)}.</p>`;
     }
+  }
+
+  renderAdminDashboardStats() {
+    const users = this._adminUsersCache || [];
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+    const activeToday = users.filter(u => u.lastLoginMs && (now - u.lastLoginMs) <= dayMs).length;
+    const totalLogins = users.reduce((sum, u) => sum + (u.loginCount || 1), 0);
+
+    const courseCounts = {};
+    users.forEach(u => {
+      if (u.lastCourse && u.lastCourse !== "-") {
+        courseCounts[u.lastCourse] = (courseCounts[u.lastCourse] || 0) + 1;
+      }
+    });
+    const sortedCourses = Object.entries(courseCounts).sort((a, b) => b[1] - a[1]);
+    const topCourse = sortedCourses[0]?.[0] || "-";
+
+    if (this.dom.adminUsersCount) this.dom.adminUsersCount.textContent = String(users.length);
+    if (this.dom.adminActiveTodayCount) this.dom.adminActiveTodayCount.textContent = String(activeToday);
+    if (this.dom.adminTotalLoginsCount) this.dom.adminTotalLoginsCount.textContent = String(totalLogins);
+    if (this.dom.adminTopCourse) this.dom.adminTopCourse.textContent = topCourse;
+
+    if (this.dom.adminCourseBreakdown) {
+      const courses = this.manifest?.courses || [];
+      if (courses.length === 0) {
+        this.dom.adminCourseBreakdown.innerHTML = "";
+        return;
+      }
+      const maxCount = Math.max(1, ...courses.map(c => courseCounts[c.code] || 0));
+      const barsHtml = courses.map(c => {
+        const count = courseCounts[c.code] || 0;
+        const pct = Math.round((count / maxCount) * 100);
+        const short = this.escapeAuthText(c.short_name || c.code);
+        return `
+          <div class="admin-course-bar-item">
+            <div class="admin-course-bar-top">
+              <span class="admin-course-bar-label">${short}</span>
+              <span class="admin-course-bar-val">${count}</span>
+            </div>
+            <div class="admin-course-bar-track">
+              <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>`;
+      }).join("");
+      this.dom.adminCourseBreakdown.innerHTML = `
+        <div class="admin-section-title">Course Activity (Last Visited)</div>
+        <div class="admin-course-bars-grid">${barsHtml}</div>
+      `;
+    }
+  }
+
+  renderAdminUsersList() {
+    if (!this.dom.adminUsersList) return;
+    const query = (this.dom.adminUserSearchInput?.value || "").trim().toLowerCase();
+    const sortBy = this.dom.adminUserSortSelect?.value || "recent";
+
+    let list = [...(this._adminUsersCache || [])];
+    if (query) {
+      list = list.filter(u =>
+        u.name.toLowerCase().includes(query) ||
+        u.email.toLowerCase().includes(query) ||
+        u.lastCourse.toLowerCase().includes(query)
+      );
+    }
+
+    if (sortBy === "logins") {
+      list.sort((a, b) => b.loginCount - a.loginCount);
+    } else if (sortBy === "name") {
+      list.sort((a, b) => a.name.localeCompare(b.name));
+    } else {
+      list.sort((a, b) => b.lastLoginMs - a.lastLoginMs);
+    }
+
+    if (list.length === 0) {
+      this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">${query ? "No matching users found." : "No users logged in yet."}</p>`;
+      return;
+    }
+
+    this.dom.adminUsersList.innerHTML = list.map(u => {
+      const name = this.escapeAuthText(u.name);
+      const email = this.escapeAuthText(u.email);
+      const photo = this.escapeAuthText(u.photoURL);
+      const course = this.escapeAuthText(u.lastCourse);
+      const device = this.escapeAuthText(u.device);
+      const isAdminRow = u.email.toLowerCase() === this.ADMIN_EMAIL.toLowerCase();
+      const when = u.lastLoginDate
+        ? u.lastLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "Just now";
+      return `
+        <div class="admin-user-row">
+          <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="38" height="38">
+          <div class="admin-user-meta">
+            <div class="admin-user-name-row">
+              <span class="admin-user-name">${name}</span>
+              ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
+            </div>
+            <div class="admin-user-email">${email}</div>
+            <div class="admin-user-tags">
+              <span class="admin-meta-chip">${course}</span>
+              <span class="admin-meta-chip">${device}</span>
+            </div>
+          </div>
+          <div class="admin-user-stats">
+            <span class="admin-user-time">${this.escapeAuthText(when)}</span>
+            <span class="admin-user-logins">${u.loginCount}x logins</span>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  exportAdminUsersCsv() {
+    if (!this.isAdminUser() || !this._adminUsersCache?.length) return;
+    const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["Name", "Email", "Last Course", "Device", "Login Count", "Last Login"].map(esc).join(",");
+    const rows = this._adminUsersCache.map(u => [
+      u.name,
+      u.email,
+      u.lastCourse,
+      u.device,
+      u.loginCount,
+      u.lastLoginDate ? u.lastLoginDate.toISOString() : ""
+    ].map(esc).join(","));
+    const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "codex_users.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   }
 
   getLockedSolutionHtml(qId) {
@@ -822,6 +958,7 @@ class CodexApp {
       }
     }
     this.loadCourse(courseCode);
+    this.trackCourseVisit(courseCode);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 

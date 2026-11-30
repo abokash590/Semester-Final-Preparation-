@@ -205,7 +205,6 @@
        Surrounding Circular Course Orbit (AI, MSA, ENT, ML, DS)
        ========================================================================= -->
   <section class="home-portal-section" id="homePortalSection" aria-label="Course Selector Hub">
-    <div class="auth-corner-slot" id="authCornerSlot"></div>
     <!-- Botanical Foliage Framing Overlays (Optimized WebP Alpha Cutouts) -->
     <div class="foliage-frame foliage-tl" aria-hidden="true">
       <img src="assets/tree_top_left_clean.webp" alt="" class="foliage-img" decoding="async">
@@ -365,22 +364,34 @@
     </div>
   </div>
 
-  <!-- Admin Users Modal (Visible only to ahmeds89thdoc@gmail.com) -->
+  <!-- Admin Dashboard Modal (Visible only to ahmeds89thdoc@gmail.com) -->
   <div class="codex-modal-backdrop" id="adminUsersModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" hidden>
-    <div class="codex-modal-card admin-modal-card">
+    <div class="codex-modal-card admin-dashboard-card">
       <div class="admin-modal-header">
         <div class="admin-modal-title-group">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          <h2 class="admin-modal-title" id="adminModalTitle">Logged-in Users</h2>
-          <span class="admin-count-badge" id="adminUsersCount">0</span>
+          <span class="admin-brand-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </span>
+          <div>
+            <h2 class="admin-modal-title" id="adminModalTitle">Admin Dashboard</h2>
+            <p class="admin-modal-subtitle">User activity, sessions &amp; course telemetry</p>
+          </div>
         </div>
         <div class="admin-modal-actions">
-          <button type="button" class="admin-refresh-btn" onclick="app.loadAdminUsers()" title="Refresh list" aria-label="Refresh list">
+          <button type="button" class="admin-action-btn" onclick="app.exportAdminUsersCsv()" title="Export CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" class="admin-refresh-btn" onclick="app.loadAdminUsers()" title="Refresh data" aria-label="Refresh data">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
@@ -394,8 +405,51 @@
           </button>
         </div>
       </div>
-      <div class="admin-users-list" id="adminUsersList">
-        <p class="admin-loading-text">Loading users...</p>
+
+      <div class="admin-dashboard-body">
+        <!-- KPI Summary Grid -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Total Users</span>
+            <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Active (24h)</span>
+            <strong class="admin-kpi-value" id="adminActiveTodayCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Total Logins</span>
+            <strong class="admin-kpi-value" id="adminTotalLoginsCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Top Course</span>
+            <strong class="admin-kpi-value admin-kpi-course" id="adminTopCourse">-</strong>
+          </div>
+        </div>
+
+        <!-- Course Breakdown Strip -->
+        <div class="admin-section-card" id="adminCourseBreakdown"></div>
+
+        <!-- Search & Sort Controls -->
+        <div class="admin-toolbar">
+          <div class="admin-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="adminUserSearchInput" placeholder="Search by name or email..." oninput="app.renderAdminUsersList()">
+          </div>
+          <select id="adminUserSortSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Sort users">
+            <option value="recent">Sort: Latest Login</option>
+            <option value="logins">Sort: Most Logins</option>
+            <option value="name">Sort: Name (A-Z)</option>
+          </select>
+        </div>
+
+        <!-- Users List -->
+        <div class="admin-users-list" id="adminUsersList">
+          <p class="admin-loading-text">Loading users...</p>
+        </div>
       </div>
     </div>
   </div>
