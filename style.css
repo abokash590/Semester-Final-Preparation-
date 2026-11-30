@@ -3997,3 +3997,318 @@ html.direct-course-route #appLayout[hidden] {
   box-shadow: 0 4px 12px rgba(16, 69, 53, 0.12);
   transform: translateY(-1px);
 }
+
+/* ============================================================================
+   THEMED CENTER LOGIN PROMPT MODAL & ADMIN USERS MODAL
+   ============================================================================ */
+.auth-controls-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-users-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #104535;
+  background: #e6f4ee;
+  color: #104535;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.admin-users-btn:hover {
+  background: #104535;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.codex-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 36, 28, 0.36);
+  backdrop-filter: blur(5px);
+  animation: modalBackdropIn 0.2s ease;
+}
+
+.codex-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.codex-modal-card {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #104535;
+  border-radius: 20px;
+  box-shadow:
+    0 20px 50px rgba(16, 69, 53, 0.22),
+    0 0 0 4px rgba(200, 217, 77, 0.22);
+  animation: modalCardPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalCardPop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.codex-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f4f5;
+  color: #52525b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.codex-modal-close:hover {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+.codex-modal-close.static-close {
+  position: static;
+}
+
+/* Login Prompt Card */
+.login-modal-card {
+  max-width: 390px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(circle at top center, rgba(200, 217, 77, 0.14) 0%, transparent 58%),
+    #ffffff;
+}
+
+.login-modal-avatar-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #104535 0%, #c8d94d 100%);
+  box-shadow: 0 8px 20px rgba(16, 69, 53, 0.2);
+  margin-bottom: 16px;
+}
+
+.login-modal-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  display: block;
+}
+
+.login-modal-title {
+  margin: 0 0 6px;
+  font-family: 'Calistoga', Georgia, serif;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #104535;
+  letter-spacing: 0.01em;
+}
+
+.login-modal-sub {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.login-modal-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 20px;
+  font-size: 0.92rem;
+  border-color: #104535;
+}
+
+.login-modal-note {
+  margin: 12px 0 0;
+  font-size: 0.76rem;
+  color: #71717a;
+}
+
+/* Admin Users Modal */
+.admin-modal-card {
+  max-width: 540px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e4e4e7;
+  background: #f8faf9;
+}
+
+.admin-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #104535;
+}
+
+.admin-modal-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.admin-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #104535;
+  color: #c8d94d;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.admin-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d4d4d8;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #104535;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.admin-refresh-btn:hover {
+  border-color: #104535;
+  transform: rotate(30deg);
+}
+
+.admin-users-list {
+  padding: 12px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+}
+
+.admin-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #d4d4d8;
+  flex-shrink: 0;
+}
+
+.admin-user-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-user-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-user-email {
+  font-size: 0.76rem;
+  color: #71717a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-user-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.admin-user-time {
+  font-size: 0.72rem;
+  color: #52525b;
+}
+
+.admin-user-logins {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #104535;
+  background: #e6f4ee;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.admin-loading-text,
+.admin-error-text {
+  margin: 16px 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: #71717a;
+}
+
+.admin-error-text {
+  color: #dc2626;
+}
