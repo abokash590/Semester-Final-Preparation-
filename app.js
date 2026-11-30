@@ -297,6 +297,12 @@ class CodexApp {
         this.closeLoginPromptModal();
         this.closeBannedModal();
         this.closeAdminUsersModal();
+        this.closeProfileMenu();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#navbarAuthSlot")) {
+        this.closeProfileMenu();
       }
     });
 
@@ -493,9 +499,9 @@ class CodexApp {
       const name = this.escapeAuthText(this.currentUser.displayName || "Student");
       const email = this.escapeAuthText(this.currentUser.email || "");
       const photo = this.escapeAuthText(this.currentUser.photoURL || "assets/avatar_clean.webp");
-      const adminBtn = this.isAdminUser() ? `
-        <button type="button" class="admin-users-btn" onclick="app.openAdminUsersModal()" title="Open Admin Dashboard">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      const dashboardItem = this.isAdminUser() ? `
+        <button type="button" class="profile-menu-item" onclick="app.closeProfileMenu(); app.openAdminUsersModal();">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -504,12 +510,20 @@ class CodexApp {
           <span>Dashboard</span>
         </button>` : "";
       html = `
-        <div class="auth-controls-row">
-          ${adminBtn}
-          <div class="auth-user-pill auth-avatar-only-pill" title="${name} (${email})">
-            <img src="${photo}" alt="${name}" class="auth-user-avatar" referrerpolicy="no-referrer" width="26" height="26">
-            <button type="button" class="auth-signout-btn" onclick="app.signOut()" title="Sign out (${name})" aria-label="Sign out">
+        <div class="profile-menu-wrapper">
+          <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" onclick="app.toggleProfileMenu(event)" aria-expanded="false" aria-haspopup="menu" title="${name}">
+            <img src="${photo}" alt="${name}" class="profile-avatar-img" referrerpolicy="no-referrer" width="32" height="32">
+          </button>
+          <div class="profile-dropdown-menu" id="profileDropdownMenu" role="menu" hidden>
+            <div class="profile-menu-header">
+              <div class="profile-menu-name">${name}</div>
+              <div class="profile-menu-email">${email}</div>
+            </div>
+            <div class="profile-menu-divider"></div>
+            ${dashboardItem}
+            <button type="button" class="profile-menu-item profile-menu-logout" onclick="app.closeProfileMenu(); app.signOut();">
               ${signOutSvg}
+              <span>Log out</span>
             </button>
           </div>
         </div>`;
@@ -522,6 +536,23 @@ class CodexApp {
     }
 
     if (this.dom.navbarAuthSlot) this.dom.navbarAuthSlot.innerHTML = html;
+  }
+
+  toggleProfileMenu(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById("profileDropdownMenu");
+    const btn = document.getElementById("profileAvatarBtn");
+    if (!menu || !btn) return;
+    const willOpen = menu.hidden;
+    menu.hidden = !willOpen;
+    btn.setAttribute("aria-expanded", String(willOpen));
+  }
+
+  closeProfileMenu() {
+    const menu = document.getElementById("profileDropdownMenu");
+    const btn = document.getElementById("profileAvatarBtn");
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
   isAdminUser() {

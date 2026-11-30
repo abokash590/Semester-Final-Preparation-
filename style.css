@@ -4650,3 +4650,112 @@ html.direct-course-route #appLayout[hidden] {
   background: #b91c1c;
   transform: translateY(-1px);
 }
+
+/* Navbar Profile Avatar & Dropdown Menu */
+.profile-menu-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.profile-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #d4d4d8;
+  background: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.15s ease;
+}
+
+.profile-avatar-btn:hover,
+.profile-avatar-btn[aria-expanded="true"] {
+  border-color: #104535;
+  box-shadow: 0 3px 10px rgba(16, 69, 53, 0.18);
+  transform: translateY(-1px);
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 215px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  box-shadow: 0 12px 32px rgba(16, 69, 53, 0.16);
+  z-index: 120;
+  animation: modalCardPop 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profile-dropdown-menu[hidden] {
+  display: none !important;
+}
+
+.profile-menu-header {
+  padding: 8px 10px;
+}
+
+.profile-menu-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #18181b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu-email {
+  font-size: 0.72rem;
+  color: #71717a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: #e4e4e7;
+}
+
+.profile-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #18181b;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.profile-menu-item:hover {
+  background: #e6f4ee;
+  color: #104535;
+}
+
+.profile-menu-logout:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
