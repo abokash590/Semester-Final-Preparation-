@@ -4897,10 +4897,7 @@ html.direct-course-route #appLayout[hidden] {
 
 .gta-wasted-overlay {
   position: fixed;
-  top: 64px;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: 85;
   display: flex;
   align-items: center;
