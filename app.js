@@ -404,14 +404,41 @@ class CodexApp {
       const slotNum = idx + 1;
       const angle = angles[idx] ?? (-90 + idx * 72);
       const short = c.short_name || c.code.split("-")[1] || c.code;
+      const isPassed = c.status === "passed";
+      const isNext   = c.status === "next";
+
+      /* ── WASTED stamp overlay (passed courses) ─────────────────────── */
+      const wastedOverlay = isPassed ? `
+        <div class="wasted-stamp-overlay" aria-hidden="true">
+          <span class="wasted-text">WASTED</span>
+        </div>` : "";
+
+      /* ── Scribble callout (next course) ────────────────────────────── */
+      const nextCallout = isNext ? `
+        <div class="next-callout" aria-hidden="true">
+          <svg class="next-callout-arrow" viewBox="0 0 76 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="next-arrow-path"
+              d="M 70 14 C 54 4, 32 8, 12 28"
+              stroke="#104535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              fill="none"/>
+            <!-- arrowhead pointing down-left toward the nest -->
+            <path class="next-arrow-path"
+              d="M 12 28 L 13 18 M 12 28 L 22 27"
+              stroke="#104535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              fill="none"/>
+          </svg>
+          <span class="next-callout-text">Click me mate,<br>I'm ready for you</span>
+        </div>` : "";
+
       return `
-        <div class="orbital-satellite-node nest-satellite-node node-slot-${slotNum}"
+        <div class="orbital-satellite-node nest-satellite-node node-slot-${slotNum}${isPassed ? " is-passed" : ""}${isNext ? " is-next" : ""}"
              style="--angle: ${angle}deg;"
              onclick="app.enterCourse('${c.code}')"
              role="button"
              tabindex="0"
              aria-label="${c.code}: ${c.name}"
              title="${c.name} (${c.code}) • Press key [${slotNum}]">
+          ${nextCallout}
           <div class="nest-wrapper">
             <img src="assets/bird_nest.webp" alt="" class="nest-graphic-img" width="120" height="120" decoding="async" fetchpriority="high">
             <div class="nest-bowl-shadow"></div>
@@ -419,6 +446,7 @@ class CodexApp {
               <span class="nest-slot-num">${slotNum}</span>
               <span class="nest-course-short">${short}</span>
             </div>
+            ${wastedOverlay}
           </div>
         </div>
       `;

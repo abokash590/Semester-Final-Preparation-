@@ -1331,6 +1331,131 @@ body.is-home-view .app-header,
   transform: scale(1.08);
 }
 
+/* ═══════════════════════════════════════════════════════════
+   WASTED STAMP — passed courses
+   GTA-style stencil stamp over the nest
+   ═══════════════════════════════════════════════════════════ */
+.wasted-stamp-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: 10px;
+  /* Desaturate the whole nest underneath */
+  /* applied via is-passed class on parent */
+}
+
+.orbital-satellite-node.is-passed .nest-wrapper {
+  filter: drop-shadow(0 8px 16px rgba(43, 27, 16, 0.24)) grayscale(0.65);
+}
+
+.wasted-text {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(1.55rem, 1.45rem + 0.55vw, 2.05rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ef4444;
+  text-transform: uppercase;
+  transform: rotate(-14deg) translateY(-2px);
+  display: block;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.5px rgba(28, 10, 10, 0.92);
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.75),
+    0 0 12px rgba(239, 68, 68, 0.55);
+  opacity: 0.96;
+  user-select: none;
+}
+
+/* Subtle red vignette on the whole passed node */
+.orbital-satellite-node.is-passed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.08) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 9;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NEXT COURSE CALLOUT — scribble arrow + handwritten label
+   ═══════════════════════════════════════════════════════════ */
+.next-callout {
+  position: absolute;
+  /* anchor: left of the nest node, slightly above center */
+  right: 100%;
+  top: 10%;
+  margin-right: -8px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  animation: calloutFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+@keyframes calloutFadeIn {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0);   }
+}
+
+.next-callout-arrow {
+  width: 72px;
+  height: 56px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.next-arrow-path {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: arrowDraw 0.7s cubic-bezier(0.4, 0, 0.2, 1) 1.1s forwards;
+}
+
+@keyframes arrowDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.next-callout-text {
+  font-family: 'Caveat', 'Comic Sans MS', cursive;
+  font-size: clamp(0.88rem, 0.8rem + 0.28vw, 1.08rem);
+  font-weight: 600;
+  color: #104535;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+/* On node-slot-2 (MSA, top-right), keep arrow pointing left toward the nest */
+.node-slot-2 .next-callout {
+  right: auto;
+  left: 100%;
+  top: 2%;
+  margin-right: 0;
+  margin-left: -4px;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.node-slot-2 .next-callout-text {
+  text-align: left;
+  margin-bottom: 0;
+  margin-top: 2px;
+}
+
+.node-slot-2 .next-callout-arrow {
+  transform: none;
+}
+
+
 .satellite-card {
   background: #FFFFFF;
   border: 1.5px solid #2D4A22;
