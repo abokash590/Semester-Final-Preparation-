@@ -416,14 +416,14 @@ class CodexApp {
       /* ── Scribble callout (next course) ────────────────────────────── */
       const nextCallout = isNext ? `
         <div class="next-callout" aria-hidden="true">
-          <svg class="next-callout-arrow" viewBox="0 0 76 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="next-callout-arrow" viewBox="0 0 118 68" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path class="next-arrow-path"
-              d="M 70 14 C 54 4, 32 8, 12 28"
+              d="M 112 18 C 92 4, 68 8, 56 26 C 48 38, 62 46, 68 34 C 74 22, 42 18, 10 46"
               stroke="#104535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
               fill="none"/>
             <!-- arrowhead pointing down-left toward the nest -->
             <path class="next-arrow-path"
-              d="M 12 28 L 13 18 M 12 28 L 22 27"
+              d="M 10 46 L 13 34 M 10 46 L 22 46"
               stroke="#104535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
               fill="none"/>
           </svg>
