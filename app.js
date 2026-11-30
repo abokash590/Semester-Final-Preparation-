@@ -56,6 +56,8 @@ class CodexApp {
     this._adminUsersCache = [];
     this._adminStatusFilter = "all";
     this._userDocUnsub = null;
+    this._wastedTimer = null;
+    this._wastedBannerTimer = null;
     this._solutionHtmlCache = {};
     this._auth = null;
     this._db = null;
@@ -82,6 +84,7 @@ class CodexApp {
       loginPromptModal: document.getElementById("loginPromptModal"),
       bannedModal: document.getElementById("bannedModal"),
       adminDashboardSection: document.getElementById("adminDashboardSection"),
+      wastedCourseOverlay: document.getElementById("wastedCourseOverlay"),
       adminUsersList: document.getElementById("adminUsersList"),
       adminUsersCount: document.getElementById("adminUsersCount"),
       adminActiveTodayCount: document.getElementById("adminActiveTodayCount"),
@@ -620,6 +623,7 @@ class CodexApp {
 
   openAdminDashboard(updateHistory = true) {
     if (!this.isAdminUser() || !this.dom.adminDashboardSection) return;
+    this.clearWastedEffect();
     this.isHomeActive = false;
     document.documentElement.classList.remove("direct-course-route");
     document.body.classList.remove("is-home-view");
@@ -1066,7 +1070,7 @@ class CodexApp {
       /* ── WASTED stamp overlay (passed courses) ─────────────────────── */
       const wastedOverlay = isPassed ? `
         <div class="wasted-stamp-overlay" aria-hidden="true">
-          <span class="wasted-text">WASTED</span>
+          <span class="wasted-text">wasted</span>
         </div>` : "";
 
       /* ── Scribble callout (next course) ────────────────────────────── */
@@ -1114,6 +1118,7 @@ class CodexApp {
    * Displays the Nature Catalog Home Portal view (Navbar is completely hidden on Home page)
    */
   showHomePortal(updateHistory = true) {
+    this.clearWastedEffect();
     this.isHomeActive = true;
     document.documentElement.classList.remove("direct-course-route");
     document.body.classList.add("is-home-view");
@@ -1139,6 +1144,7 @@ class CodexApp {
       this.openLoginPromptModal();
       return;
     }
+    this.clearWastedEffect();
     this.isHomeActive = false;
     document.documentElement.classList.add("direct-course-route");
     document.body.classList.remove("is-home-view");
@@ -1154,7 +1160,48 @@ class CodexApp {
     }
     this.loadCourse(courseCode);
     this.trackCourseVisit(courseCode);
+    this.triggerWastedEffectIfPassed(courseCode);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  clearWastedEffect() {
+    if (this._wastedTimer) {
+      clearTimeout(this._wastedTimer);
+      this._wastedTimer = null;
+    }
+    if (this._wastedBannerTimer) {
+      clearTimeout(this._wastedBannerTimer);
+      this._wastedBannerTimer = null;
+    }
+    if (this.dom.appLayout) {
+      this.dom.appLayout.classList.remove("is-wasted-course");
+    }
+    if (this.dom.wastedCourseOverlay) {
+      this.dom.wastedCourseOverlay.hidden = true;
+      this.dom.wastedCourseOverlay.classList.remove("is-visible");
+    }
+  }
+
+  triggerWastedEffectIfPassed(courseCode) {
+    const course = this.manifest?.courses?.find(c => c.code === courseCode);
+    if (!course || course.status !== "passed") return;
+
+    this._wastedTimer = setTimeout(() => {
+      if (this.isHomeActive || this.activeCourse?.code !== courseCode) return;
+      if (this.dom.appLayout) {
+        this.dom.appLayout.classList.add("is-wasted-course");
+      }
+    }, 2400);
+
+    this._wastedBannerTimer = setTimeout(() => {
+      if (this.isHomeActive || this.activeCourse?.code !== courseCode) return;
+      if (this.dom.wastedCourseOverlay) {
+        this.dom.wastedCourseOverlay.hidden = false;
+        requestAnimationFrame(() => {
+          this.dom.wastedCourseOverlay?.classList.add("is-visible");
+        });
+      }
+    }, 3300);
   }
 
   launchFirstCourse() {

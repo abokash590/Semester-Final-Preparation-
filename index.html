@@ -116,6 +116,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Calistoga&family=Caveat:wght@600;700&family=Sacramento&family=Space+Grotesk:wght@700;800&family=MedievalSharp&family=Carter+One&display=swap"
     rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/pricedown" rel="stylesheet">
 
   <!-- KaTeX for High-Performance Math Equations (CDN with defer) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
@@ -335,6 +336,13 @@
         <button type="button" class="primary-btn" onclick="app.setYearFilter('2024')">Switch to 2024 Final</button>
       </div>
     </main>
+  </div>
+
+  <!-- GTA V WASTED Overlay (Shown on passed courses after 2.5s delay, no dismiss) -->
+  <div class="gta-wasted-overlay" id="wastedCourseOverlay" role="status" aria-live="polite" hidden>
+    <div class="gta-wasted-band">
+      <span class="gta-wasted-word">wasted</span>
+    </div>
   </div>
 
   <!-- Login Prompt Modal (Shown when unauthenticated user clicks a course) -->
