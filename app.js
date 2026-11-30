@@ -54,6 +54,7 @@ class CodexApp {
     this.currentUser = null;
     this._pendingCourseCode = null;
     this._adminUsersCache = [];
+    this._userDocUnsub = null;
     this._solutionHtmlCache = {};
     this._auth = null;
     this._db = null;
@@ -78,6 +79,7 @@ class CodexApp {
       emptyState: document.getElementById("emptyState"),
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
+      bannedModal: document.getElementById("bannedModal"),
       adminUsersModal: document.getElementById("adminUsersModal"),
       adminUsersList: document.getElementById("adminUsersList"),
       adminUsersCount: document.getElementById("adminUsersCount"),
@@ -284,7 +286,7 @@ class CodexApp {
    * Initializes Firebase Authentication (Google Sign-In) & Firestore user tracking
    */
   initAuth() {
-    [this.dom.loginPromptModal, this.dom.adminUsersModal].forEach(modal => {
+    [this.dom.loginPromptModal, this.dom.bannedModal, this.dom.adminUsersModal].forEach(modal => {
       if (!modal) return;
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.hidden = true;
@@ -293,6 +295,7 @@ class CodexApp {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         this.closeLoginPromptModal();
+        this.closeBannedModal();
         this.closeAdminUsersModal();
       }
     });
@@ -326,24 +329,66 @@ class CodexApp {
         setTimeout(resolve, 2500);
       });
 
-      this._auth.onAuthStateChanged((user) => {
-        this.currentUser = user || null;
-        if (resolveAuthReady) {
-          resolveAuthReady();
-          resolveAuthReady = null;
+      this._auth.onAuthStateChanged(async (user) => {
+        if (this._userDocUnsub) {
+          this._userDocUnsub();
+          this._userDocUnsub = null;
         }
-        this.renderAuthUI();
-        this.syncOpenSolutionDrawers();
+
         if (user) {
+          // Check ban status BEFORE granting access
+          let isBanned = false;
+          if (this._db && user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase()) {
+            try {
+              const snap = await this._db.collection("users").doc(user.uid).get();
+              if (snap.exists && snap.data()?.banned === true) {
+                isBanned = true;
+              }
+            } catch { }
+          }
+
+          if (isBanned) {
+            this.currentUser = null;
+            this._pendingCourseCode = null;
+            this.closeLoginPromptModal();
+            if (!this.isHomeActive) this.showHomePortal();
+            this.renderAuthUI();
+            this.syncOpenSolutionDrawers();
+            if (resolveAuthReady) {
+              resolveAuthReady();
+              resolveAuthReady = null;
+            }
+            try { await this._auth.signOut(); } catch { }
+            this.openBannedModal();
+            return;
+          }
+
+          this.currentUser = user;
+          if (resolveAuthReady) {
+            resolveAuthReady();
+            resolveAuthReady = null;
+          }
+          this.renderAuthUI();
+          this.syncOpenSolutionDrawers();
           this.saveUserToFirestore(user);
+          this.watchCurrentUserBanStatus(user);
           this.closeLoginPromptModal(false);
           if (this._pendingCourseCode) {
             const pending = this._pendingCourseCode;
             this._pendingCourseCode = null;
             this.enterCourse(pending);
           }
-        } else if (!this.isHomeActive) {
-          this.showHomePortal();
+        } else {
+          this.currentUser = null;
+          if (resolveAuthReady) {
+            resolveAuthReady();
+            resolveAuthReady = null;
+          }
+          this.renderAuthUI();
+          this.syncOpenSolutionDrawers();
+          if (!this.isHomeActive) {
+            this.showHomePortal();
+          }
         }
       });
     } catch (err) {
@@ -499,6 +544,40 @@ class CodexApp {
     }
   }
 
+  openBannedModal() {
+    if (!this.dom.bannedModal) return;
+    this.dom.bannedModal.hidden = false;
+  }
+
+  closeBannedModal() {
+    if (!this.dom.bannedModal) return;
+    this.dom.bannedModal.hidden = true;
+  }
+
+  watchCurrentUserBanStatus(user) {
+    if (!this._db || !user || user.email?.toLowerCase() === this.ADMIN_EMAIL.toLowerCase()) return;
+    if (this._userDocUnsub) {
+      this._userDocUnsub();
+      this._userDocUnsub = null;
+    }
+    this._userDocUnsub = this._db.collection("users").doc(user.uid).onSnapshot(async (snap) => {
+      if (snap.exists && snap.data()?.banned === true) {
+        if (this._userDocUnsub) {
+          this._userDocUnsub();
+          this._userDocUnsub = null;
+        }
+        this.currentUser = null;
+        this._pendingCourseCode = null;
+        this.closeLoginPromptModal();
+        if (!this.isHomeActive) this.showHomePortal();
+        this.renderAuthUI();
+        this.syncOpenSolutionDrawers();
+        try { await this._auth?.signOut(); } catch { }
+        this.openBannedModal();
+      }
+    }, () => { });
+  }
+
   openAdminUsersModal() {
     if (!this.isAdminUser() || !this.dom.adminUsersModal) return;
     this.dom.adminUsersModal.hidden = false;
@@ -526,6 +605,7 @@ class CodexApp {
           loginCount: Number(u.loginCount || 1),
           lastCourse: u.lastCourse || "-",
           device: u.device || "Unknown",
+          banned: Boolean(u.banned),
           lastLoginMs: u.lastLogin?.toMillis ? u.lastLogin.toMillis() : 0,
           lastLoginDate: u.lastLogin?.toDate ? u.lastLogin.toDate() : null
         });
@@ -626,13 +706,20 @@ class CodexApp {
       const when = u.lastLoginDate
         ? u.lastLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
         : "Just now";
+      const safeUid = this.escapeAuthText(u.uid);
+      const banBtnHtml = isAdminRow
+        ? ""
+        : (u.banned
+          ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
+          : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`);
       return `
-        <div class="admin-user-row">
+        <div class="admin-user-row${u.banned ? " is-banned-row" : ""}">
           <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="38" height="38">
           <div class="admin-user-meta">
             <div class="admin-user-name-row">
               <span class="admin-user-name">${name}</span>
               ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
+              ${u.banned ? '<span class="admin-banned-tag">Banned</span>' : ""}
             </div>
             <div class="admin-user-email">${email}</div>
             <div class="admin-user-tags">
@@ -642,10 +729,29 @@ class CodexApp {
           </div>
           <div class="admin-user-stats">
             <span class="admin-user-time">${this.escapeAuthText(when)}</span>
-            <span class="admin-user-logins">${u.loginCount}x logins</span>
+            <div class="admin-user-actions-row">
+              <span class="admin-user-logins">${u.loginCount}x logins</span>
+              ${banBtnHtml}
+            </div>
           </div>
         </div>`;
     }).join("");
+  }
+
+  async toggleBanUser(uid, shouldBan) {
+    if (!this._db || !this.isAdminUser() || !uid) return;
+    try {
+      await this._db.collection("users").doc(uid).set({
+        banned: Boolean(shouldBan),
+        bannedAt: shouldBan ? firebase.firestore.FieldValue.serverTimestamp() : null
+      }, { merge: true });
+      const target = this._adminUsersCache.find(u => u.uid === uid);
+      if (target) target.banned = Boolean(shouldBan);
+      this.renderAdminUsersList();
+    } catch (err) {
+      console.error("Ban toggle error:", err);
+      alert(`Could not update ban status (${err?.code || "error"}). Make sure Firestore Rules allow admin updates.`);
+    }
   }
 
   exportAdminUsersCsv() {
