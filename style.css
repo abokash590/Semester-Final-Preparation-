@@ -1348,8 +1348,10 @@ body.is-home-view .app-header,
   /* applied via is-passed class on parent */
 }
 
-.orbital-satellite-node.is-passed .nest-wrapper {
-  filter: drop-shadow(0 8px 16px rgba(43, 27, 16, 0.24)) grayscale(0.65);
+.orbital-satellite-node.is-passed .nest-graphic-img,
+.orbital-satellite-node.is-passed .nest-bowl-shadow,
+.orbital-satellite-node.is-passed .nest-direct-label {
+  filter: grayscale(0.65);
 }
 
 .wasted-text {
