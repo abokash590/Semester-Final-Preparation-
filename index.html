@@ -383,13 +383,15 @@
     </div>
   </div>
 
-  <!-- Admin Dashboard Modal (Visible only to ahmeds89thdoc@gmail.com) -->
-  <div class="codex-modal-backdrop" id="adminUsersModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" hidden>
-    <div class="codex-modal-card admin-dashboard-card">
-      <div class="admin-modal-header">
+  <!-- =========================================================================
+       ADMIN DASHBOARD PAGE (Visible only to ahmeds89thdoc@gmail.com)
+       ========================================================================= -->
+  <section class="admin-page-section" id="adminDashboardSection" aria-label="Admin Dashboard" hidden>
+    <div class="admin-page-container">
+      <div class="admin-page-header">
         <div class="admin-modal-title-group">
           <span class="admin-brand-badge" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1"></rect>
               <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -397,8 +399,8 @@
             </svg>
           </span>
           <div>
-            <h2 class="admin-modal-title" id="adminModalTitle">Admin Dashboard</h2>
-            <p class="admin-modal-subtitle">User activity, sessions &amp; course telemetry</p>
+            <h2 class="admin-page-title">Admin Dashboard</h2>
+            <p class="admin-modal-subtitle">User activity, sessions, access control &amp; course telemetry</p>
           </div>
         </div>
         <div class="admin-modal-actions">
@@ -416,62 +418,73 @@
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
           </button>
-          <button type="button" class="codex-modal-close static-close" onclick="app.closeAdminUsersModal()" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
+          <button type="button" class="admin-action-btn admin-back-btn" onclick="app.launchFirstCourse()" title="Back to courses">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
+            <span>Back to Courses</span>
           </button>
         </div>
       </div>
 
-      <div class="admin-dashboard-body">
-        <!-- KPI Summary Grid -->
-        <div class="admin-kpi-grid">
-          <div class="admin-kpi-card">
-            <span class="admin-kpi-label">Total Users</span>
-            <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
-          </div>
-          <div class="admin-kpi-card">
-            <span class="admin-kpi-label">Active (24h)</span>
-            <strong class="admin-kpi-value" id="adminActiveTodayCount">0</strong>
-          </div>
-          <div class="admin-kpi-card">
-            <span class="admin-kpi-label">Total Logins</span>
-            <strong class="admin-kpi-value" id="adminTotalLoginsCount">0</strong>
-          </div>
-          <div class="admin-kpi-card">
-            <span class="admin-kpi-label">Top Course</span>
-            <strong class="admin-kpi-value admin-kpi-course" id="adminTopCourse">-</strong>
-          </div>
+      <!-- KPI Summary Grid -->
+      <div class="admin-kpi-grid admin-kpi-grid-5">
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Total Users</span>
+          <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
         </div>
-
-        <!-- Course Breakdown Strip -->
-        <div class="admin-section-card" id="adminCourseBreakdown"></div>
-
-        <!-- Search & Sort Controls -->
-        <div class="admin-toolbar">
-          <div class="admin-search-box">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="search" id="adminUserSearchInput" placeholder="Search by name or email..." oninput="app.renderAdminUsersList()">
-          </div>
-          <select id="adminUserSortSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Sort users">
-            <option value="recent">Sort: Latest Login</option>
-            <option value="logins">Sort: Most Logins</option>
-            <option value="name">Sort: Name (A-Z)</option>
-          </select>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Active (24h)</span>
+          <strong class="admin-kpi-value" id="adminActiveTodayCount">0</strong>
         </div>
-
-        <!-- Users List -->
-        <div class="admin-users-list" id="adminUsersList">
-          <p class="admin-loading-text">Loading users...</p>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Total Logins</span>
+          <strong class="admin-kpi-value" id="adminTotalLoginsCount">0</strong>
+        </div>
+        <div class="admin-kpi-card admin-kpi-card-danger">
+          <span class="admin-kpi-label">Banned</span>
+          <strong class="admin-kpi-value" id="adminBannedCount">0</strong>
+        </div>
+        <div class="admin-kpi-card">
+          <span class="admin-kpi-label">Top Course</span>
+          <strong class="admin-kpi-value admin-kpi-course" id="adminTopCourse">-</strong>
         </div>
       </div>
+
+      <!-- Analytics Breakdown Row -->
+      <div class="admin-analytics-grid">
+        <div class="admin-section-card" id="adminCourseBreakdown"></div>
+        <div class="admin-section-card" id="adminDeviceBreakdown"></div>
+      </div>
+
+      <!-- Search, Status Filter & Sort Controls -->
+      <div class="admin-toolbar">
+        <div class="admin-search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="adminUserSearchInput" placeholder="Search by name, email, or course..." oninput="app.renderAdminUsersList()">
+        </div>
+        <div class="admin-status-pills" id="adminStatusPills" role="group" aria-label="Filter by user status">
+          <button type="button" class="admin-status-pill active" onclick="app.setAdminStatusFilter('all', this)">All</button>
+          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
+          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
+        </div>
+        <select id="adminUserSortSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Sort users">
+          <option value="recent">Sort: Latest Login</option>
+          <option value="logins">Sort: Most Logins</option>
+          <option value="name">Sort: Name (A-Z)</option>
+        </select>
+      </div>
+
+      <!-- Users List -->
+      <div class="admin-users-list" id="adminUsersList">
+        <p class="admin-loading-text">Loading users...</p>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- Firebase Compat SDKs (Auth + Firestore) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

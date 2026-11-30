@@ -54,6 +54,7 @@ class CodexApp {
     this.currentUser = null;
     this._pendingCourseCode = null;
     this._adminUsersCache = [];
+    this._adminStatusFilter = "all";
     this._userDocUnsub = null;
     this._solutionHtmlCache = {};
     this._auth = null;
@@ -80,13 +81,15 @@ class CodexApp {
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
       bannedModal: document.getElementById("bannedModal"),
-      adminUsersModal: document.getElementById("adminUsersModal"),
+      adminDashboardSection: document.getElementById("adminDashboardSection"),
       adminUsersList: document.getElementById("adminUsersList"),
       adminUsersCount: document.getElementById("adminUsersCount"),
       adminActiveTodayCount: document.getElementById("adminActiveTodayCount"),
       adminTotalLoginsCount: document.getElementById("adminTotalLoginsCount"),
+      adminBannedCount: document.getElementById("adminBannedCount"),
       adminTopCourse: document.getElementById("adminTopCourse"),
       adminCourseBreakdown: document.getElementById("adminCourseBreakdown"),
+      adminDeviceBreakdown: document.getElementById("adminDeviceBreakdown"),
       adminUserSearchInput: document.getElementById("adminUserSearchInput"),
       adminUserSortSelect: document.getElementById("adminUserSortSelect")
     };
@@ -121,7 +124,14 @@ class CodexApp {
         const rawHash = (window.location.hash || "").replace("#", "").toLowerCase();
         const matchedCourse = this.manifest.courses.find(c => c.code.toLowerCase() === rawHash);
 
-        if (matchedCourse) {
+        if (rawHash === "admin") {
+          await this._authReadyPromise;
+          if (this.isAdminUser()) {
+            this.openAdminDashboard(false);
+          } else {
+            this.showHomePortal(false);
+          }
+        } else if (matchedCourse) {
           await this._authReadyPromise;
           if (this.currentUser) {
             await this.loadCourse(matchedCourse.code);
@@ -286,7 +296,7 @@ class CodexApp {
    * Initializes Firebase Authentication (Google Sign-In) & Firestore user tracking
    */
   initAuth() {
-    [this.dom.loginPromptModal, this.dom.bannedModal, this.dom.adminUsersModal].forEach(modal => {
+    [this.dom.loginPromptModal, this.dom.bannedModal].forEach(modal => {
       if (!modal) return;
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.hidden = true;
@@ -296,7 +306,6 @@ class CodexApp {
       if (e.key === "Escape") {
         this.closeLoginPromptModal();
         this.closeBannedModal();
-        this.closeAdminUsersModal();
         this.closeProfileMenu();
       }
     });
@@ -500,7 +509,7 @@ class CodexApp {
       const email = this.escapeAuthText(this.currentUser.email || "");
       const photo = this.escapeAuthText(this.currentUser.photoURL || "assets/avatar_clean.webp");
       const dashboardItem = this.isAdminUser() ? `
-        <button type="button" class="profile-menu-item" onclick="app.closeProfileMenu(); app.openAdminUsersModal();">
+        <button type="button" class="profile-menu-item" onclick="app.closeProfileMenu(); app.openAdminDashboard();">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1"></rect>
@@ -609,15 +618,29 @@ class CodexApp {
     }, () => { });
   }
 
-  openAdminUsersModal() {
-    if (!this.isAdminUser() || !this.dom.adminUsersModal) return;
-    this.dom.adminUsersModal.hidden = false;
+  openAdminDashboard(updateHistory = true) {
+    if (!this.isAdminUser() || !this.dom.adminDashboardSection) return;
+    this.isHomeActive = false;
+    document.documentElement.classList.remove("direct-course-route");
+    document.body.classList.remove("is-home-view");
+    if (this.dom.appHeader) this.dom.appHeader.hidden = false;
+    if (this.dom.homePortalSection) this.dom.homePortalSection.hidden = true;
+    if (this.dom.appLayout) this.dom.appLayout.hidden = true;
+    this.dom.adminDashboardSection.hidden = false;
+    if (this.dom.activeCourseLabel) this.dom.activeCourseLabel.innerText = "Admin Dashboard";
+    document.title = "Admin Dashboard • Semester Final Codex";
+    if (updateHistory && window.location.hash !== "#admin") {
+      history.pushState(null, "", window.location.pathname + "#admin");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
     this.loadAdminUsers();
   }
 
-  closeAdminUsersModal() {
-    if (!this.dom.adminUsersModal) return;
-    this.dom.adminUsersModal.hidden = true;
+  setAdminStatusFilter(status, btnEl) {
+    this._adminStatusFilter = status || "all";
+    document.querySelectorAll(".admin-status-pill").forEach(p => p.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    this.renderAdminUsersList();
   }
 
   async loadAdminUsers() {
@@ -656,12 +679,16 @@ class CodexApp {
     const dayMs = 24 * 60 * 60 * 1000;
     const activeToday = users.filter(u => u.lastLoginMs && (now - u.lastLoginMs) <= dayMs).length;
     const totalLogins = users.reduce((sum, u) => sum + (u.loginCount || 1), 0);
+    const bannedCount = users.filter(u => u.banned).length;
 
     const courseCounts = {};
+    const deviceCounts = { Desktop: 0, Mobile: 0 };
     users.forEach(u => {
       if (u.lastCourse && u.lastCourse !== "-") {
         courseCounts[u.lastCourse] = (courseCounts[u.lastCourse] || 0) + 1;
       }
+      if (u.device === "Mobile") deviceCounts.Mobile += 1;
+      else if (u.device === "Desktop") deviceCounts.Desktop += 1;
     });
     const sortedCourses = Object.entries(courseCounts).sort((a, b) => b[1] - a[1]);
     const topCourse = sortedCourses[0]?.[0] || "-";
@@ -669,7 +696,30 @@ class CodexApp {
     if (this.dom.adminUsersCount) this.dom.adminUsersCount.textContent = String(users.length);
     if (this.dom.adminActiveTodayCount) this.dom.adminActiveTodayCount.textContent = String(activeToday);
     if (this.dom.adminTotalLoginsCount) this.dom.adminTotalLoginsCount.textContent = String(totalLogins);
+    if (this.dom.adminBannedCount) this.dom.adminBannedCount.textContent = String(bannedCount);
     if (this.dom.adminTopCourse) this.dom.adminTopCourse.textContent = topCourse;
+
+    if (this.dom.adminDeviceBreakdown) {
+      const totalDev = Math.max(1, deviceCounts.Desktop + deviceCounts.Mobile);
+      const devHtml = ["Desktop", "Mobile"].map(d => {
+        const cnt = deviceCounts[d];
+        const pct = Math.round((cnt / totalDev) * 100);
+        return `
+          <div class="admin-course-bar-item">
+            <div class="admin-course-bar-top">
+              <span class="admin-course-bar-label">${d}</span>
+              <span class="admin-course-bar-val">${cnt} (${pct}%)</span>
+            </div>
+            <div class="admin-course-bar-track">
+              <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>`;
+      }).join("");
+      this.dom.adminDeviceBreakdown.innerHTML = `
+        <div class="admin-section-title">Device Breakdown</div>
+        <div class="admin-device-bars-grid">${devHtml}</div>
+      `;
+    }
 
     if (this.dom.adminCourseBreakdown) {
       const courses = this.manifest?.courses || [];
@@ -706,6 +756,11 @@ class CodexApp {
     const sortBy = this.dom.adminUserSortSelect?.value || "recent";
 
     let list = [...(this._adminUsersCache || [])];
+    if (this._adminStatusFilter === "banned") {
+      list = list.filter(u => u.banned);
+    } else if (this._adminStatusFilter === "active") {
+      list = list.filter(u => !u.banned);
+    }
     if (query) {
       list = list.filter(u =>
         u.name.toLowerCase().includes(query) ||
@@ -778,6 +833,7 @@ class CodexApp {
       }, { merge: true });
       const target = this._adminUsersCache.find(u => u.uid === uid);
       if (target) target.banned = Boolean(shouldBan);
+      this.renderAdminDashboardStats();
       this.renderAdminUsersList();
     } catch (err) {
       console.error("Ban toggle error:", err);
@@ -1064,6 +1120,7 @@ class CodexApp {
     if (this.dom.appHeader) this.dom.appHeader.hidden = true;
     if (this.dom.homePortalSection) this.dom.homePortalSection.hidden = false;
     if (this.dom.appLayout) this.dom.appLayout.hidden = true;
+    if (this.dom.adminDashboardSection) this.dom.adminDashboardSection.hidden = true;
     if (this.dom.activeCourseLabel) this.dom.activeCourseLabel.innerText = "DU CSE 4-1";
     document.title = "Ronaldo is the GOAT";
     this.renderCourseNavbar();
@@ -1088,6 +1145,7 @@ class CodexApp {
     if (this.dom.appHeader) this.dom.appHeader.hidden = false;
     if (this.dom.homePortalSection) this.dom.homePortalSection.hidden = true;
     if (this.dom.appLayout) this.dom.appLayout.hidden = false;
+    if (this.dom.adminDashboardSection) this.dom.adminDashboardSection.hidden = true;
     if (updateHistory) {
       const targetHash = `#${courseCode.toLowerCase()}`;
       if (window.location.hash !== targetHash) {
@@ -1106,6 +1164,10 @@ class CodexApp {
 
   handleRoute() {
     const rawHash = (window.location.hash || "").replace("#", "").toLowerCase();
+    if (rawHash === "admin" && this.isAdminUser()) {
+      this.openAdminDashboard(false);
+      return;
+    }
     const courseCodes = (this.manifest?.courses || []).map(c => c.code.toLowerCase());
     if (courseCodes.includes(rawHash)) {
       const matched = this.manifest.courses.find(c => c.code.toLowerCase() === rawHash);

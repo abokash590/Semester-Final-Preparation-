@@ -4759,3 +4759,125 @@ html.direct-course-route #appLayout[hidden] {
   background: #fee2e2;
   color: #dc2626;
 }
+
+/* ============================================================================
+   FULL-PAGE ADMIN DASHBOARD
+   ============================================================================ */
+.admin-page-section {
+  min-height: calc(100vh - 68px);
+  padding: 28px 20px 64px;
+}
+
+.admin-page-section[hidden] {
+  display: none !important;
+}
+
+.admin-page-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid #d9e8e0;
+  box-shadow: 0 4px 16px rgba(16, 69, 53, 0.06);
+}
+
+.admin-page-title {
+  margin: 0;
+  font-family: 'Calistoga', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #104535;
+}
+
+.admin-back-btn {
+  background: #104535;
+  border-color: #104535;
+  color: #ffffff;
+}
+
+.admin-back-btn:hover {
+  background: #0c3528;
+  border-color: #0c3528;
+}
+
+.admin-kpi-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 820px) {
+  .admin-kpi-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-kpi-card {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(16, 69, 53, 0.04);
+}
+
+.admin-kpi-card-danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.admin-kpi-card-danger .admin-kpi-value {
+  color: #dc2626;
+}
+
+.admin-analytics-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 820px) {
+  .admin-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-device-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-status-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+}
+
+.admin-status-pill {
+  border: none;
+  border-radius: 7px;
+  padding: 5px 12px;
+  background: transparent;
+  color: #52525b;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-status-pill.active {
+  background: #104535;
+  color: #ffffff;
+}
