@@ -270,7 +270,7 @@ class CodexApp {
     }
 
     const firebaseConfig = {
-      apiKey: "AIzaSyBuepsHvVETzcM8RnZvNuCwzjRfuaECWIg",
+      apiKey: "AIzaSyBuepsHvVETzcM8RnZvNuCWzjRfuaECWIg",
       authDomain: "semester-final-solution.firebaseapp.com",
       projectId: "semester-final-solution",
       storageBucket: "semester-final-solution.firebasestorage.app",
