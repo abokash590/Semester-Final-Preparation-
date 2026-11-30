@@ -459,12 +459,16 @@ class CodexApp {
     if (!this._db || !user) return;
     try {
       const device = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+      const creationTime = user.metadata?.creationTime
+        ? firebase.firestore.Timestamp.fromDate(new Date(user.metadata.creationTime))
+        : firebase.firestore.FieldValue.serverTimestamp();
       await this._db.collection("users").doc(user.uid).set({
         uid: user.uid,
         name: user.displayName || "Student",
         email: user.email || "",
         photoURL: user.photoURL || "",
         device,
+        firstLogin: creationTime,
         lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
         loginCount: firebase.firestore.FieldValue.increment(1),
         ...extraFields
@@ -664,6 +668,8 @@ class CodexApp {
           lastCourse: u.lastCourse || "-",
           device: u.device || "Unknown",
           banned: Boolean(u.banned),
+          firstLoginMs: u.firstLogin?.toMillis ? u.firstLogin.toMillis() : 0,
+          firstLoginDate: u.firstLogin?.toDate ? u.firstLogin.toDate() : null,
           lastLoginMs: u.lastLogin?.toMillis ? u.lastLogin.toMillis() : 0,
           lastLoginDate: u.lastLogin?.toDate ? u.lastLogin.toDate() : null
         });
@@ -775,6 +781,8 @@ class CodexApp {
 
     if (sortBy === "logins") {
       list.sort((a, b) => b.loginCount - a.loginCount);
+    } else if (sortBy === "first") {
+      list.sort((a, b) => (a.firstLoginMs || Number.MAX_SAFE_INTEGER) - (b.firstLoginMs || Number.MAX_SAFE_INTEGER));
     } else if (sortBy === "name") {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else {
@@ -796,6 +804,9 @@ class CodexApp {
       const when = u.lastLoginDate
         ? u.lastLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
         : "Just now";
+      const firstWhen = u.firstLoginDate
+        ? u.firstLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "-";
       const safeUid = this.escapeAuthText(u.uid);
       const banBtnHtml = isAdminRow
         ? ""
@@ -815,10 +826,11 @@ class CodexApp {
             <div class="admin-user-tags">
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
+              <span class="admin-meta-chip">Joined: ${this.escapeAuthText(firstWhen)}</span>
             </div>
           </div>
           <div class="admin-user-stats">
-            <span class="admin-user-time">${this.escapeAuthText(when)}</span>
+            <span class="admin-user-time">Last: ${this.escapeAuthText(when)}</span>
             <div class="admin-user-actions-row">
               <span class="admin-user-logins">${u.loginCount}x logins</span>
               ${banBtnHtml}
@@ -848,13 +860,14 @@ class CodexApp {
   exportAdminUsersCsv() {
     if (!this.isAdminUser() || !this._adminUsersCache?.length) return;
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const header = ["Name", "Email", "Last Course", "Device", "Login Count", "Last Login"].map(esc).join(",");
+    const header = ["Name", "Email", "Last Course", "Device", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
     const rows = this._adminUsersCache.map(u => [
       u.name,
       u.email,
       u.lastCourse,
       u.device,
       u.loginCount,
+      u.firstLoginDate ? u.firstLoginDate.toISOString() : "",
       u.lastLoginDate ? u.lastLoginDate.toISOString() : ""
     ].map(esc).join(","));
     const blob = new Blob([[header, ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
