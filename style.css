@@ -2254,12 +2254,16 @@ body.is-home-view .app-header,
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
-  margin: 0.5rem 0 !important;
-  padding: 4px 0;
+  margin: 0.9rem 0 !important;
+  padding: 6px 2px;
 }
 
 .katex-display + .katex-display {
-  margin-top: 0.25rem !important;
+  margin-top: 0.65rem !important;
+}
+
+.subpart-steps-content .katex {
+  font-size: 1.07em;
 }
 
 /* Table Container ("Clean Paper & Forest Emerald" Design System) */
@@ -3681,13 +3685,19 @@ body.is-home-view .app-header,
 .subpart-steps-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  margin-top: 4px;
-  line-height: 1.65;
+  gap: 18px;
+  margin-top: 8px;
+  line-height: 1.75;
 }
 
 .subpart-step-item {
-  line-height: 1.65;
+  line-height: 1.75;
+}
+
+.subpart-step-item strong:first-child {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--accent-primary);
 }
 
 /* Instant Direct Course Route: Prevents Home Portal Flash on Reload */
