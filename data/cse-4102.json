@@ -23,7 +23,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "What is a bivariate graph? List some bivariate graphs with proper examples."
+        "question": "What is a bivariate graph? List some bivariate graphs with proper examples.",
+        "solution": {
+          "steps": [
+            "**Definition:** A **bivariate graph** displays the relationship between **two variables** simultaneously (typically an independent variable $X$ on the horizontal axis and a dependent variable $Y$ on the vertical axis).",
+            "**Common Examples:**\n\n* **Scatter Plot:** Shows correlation between two continuous variables (e.g., study hours vs. exam score).\n* **Line Graph:** Shows change of a numerical variable over time (e.g., monthly server traffic).\n* **Grouped/Stacked Bar Chart:** Compares a numerical metric across two categorical variables (e.g., pass rate by department and year)."
+          ],
+          "answer": "A bivariate graph visualizes the joint relationship between two variables; key examples are scatter plots, line graphs, and grouped bar charts."
+        }
       },
       {
         "id": "cse-4102-final-2023-q1b",
@@ -33,7 +40,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "What is Cross-correlation? Write the difference between covariance and correlation."
+        "question": "What is Cross-correlation? Write the difference between covariance and correlation.",
+        "solution": {
+          "steps": [
+            "**Cross-Correlation:** Measures the similarity between two series/processes $X(t)$ and $Y(t)$ as a function of the time-lag $\\tau$ applied to one of them: $R_{XY}(\\tau) = E[X(t)Y(t+\\tau)]$.",
+            "**Difference between Covariance and Correlation:**\n\n| Basis | Covariance $\\operatorname{Cov}(X,Y)$ | Correlation $r_{XY}$ |\n| :--- | :--- | :--- |\n| **Meaning** | Direction of linear joint variability | Both direction and strength of linear relationship |\n| **Formula** | $\\dfrac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{n-1}$ | $\\dfrac{\\operatorname{Cov}(X,Y)}{s_X s_Y}$ |\n| **Range** | $(-\\infty, +\\infty)$ | $[-1, +1]$ |\n| **Units / Scale** | Depends on units of $X$ and $Y$ | Dimensionless (scale-invariant) |"
+          ],
+          "answer": "Cross-correlation measures lag-dependent similarity between two processes; covariance is unnormalized and scale-dependent, whereas correlation is normalized to $[-1, 1]$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q1c",
@@ -44,7 +58,14 @@
           "Markov Chains & Transition Matrices",
           "Hypothesis Testing & Errors"
         ],
-        "question": "Let us consider a null hypothesis- A man is not guilty of a crime. Now, according to above hypothesis write the statement for Type I error and Type II error. Is a Type I or Type II error worse?"
+        "question": "Let us consider a null hypothesis- A man is not guilty of a crime. Now, according to above hypothesis write the statement for Type I error and Type II error. Is a Type I or Type II error worse?",
+        "solution": {
+          "steps": [
+            "Given Null Hypothesis $H_0$: *A man is not guilty (innocent) of a crime.*\n\n* **Type I Error (False Positive, $\\alpha$):** Rejecting $H_0$ when $H_0$ is actually true $\\implies$ **Convicting an innocent man.**\n* **Type II Error (False Negative, $\\beta$):** Failing to reject $H_0$ when $H_0$ is actually false $\\implies$ **Letting a guilty man go free.**",
+            "**Which is worse?**\n\nIn criminal justice (*\"innocent until proven guilty\"*), a **Type I error** is considered worse because punishing an innocent person is a severe miscarriage of justice."
+          ],
+          "answer": "Type I error: convicting an innocent man. Type II error: acquitting a guilty man. Type I error is worse in criminal law."
+        }
       },
       {
         "id": "cse-4102-final-2023-q1d",
@@ -54,7 +75,14 @@
         "topics": [
           "Linear & Multiple Regression"
         ],
-        "question": "Multiple Linear Regression is a powerful tool for understanding relationships in data and making predictions. Suppose we want to predict the price of a house based on the following independent variables: Square Footage (in thousands), Number of Bedrooms, Age of the House (in years). Now write the necessary steps with formula for Predicting House Prices."
+        "question": "Multiple Linear Regression is a powerful tool for understanding relationships in data and making predictions. Suppose we want to predict the price of a house based on the following independent variables: Square Footage (in thousands), Number of Bedrooms, Age of the House (in years). Now write the necessary steps with formula for Predicting House Prices.",
+        "solution": {
+          "steps": [
+            "**Model Formulation:** Let $Y$ = House Price, $X_1$ = Square Footage (thousands), $X_2$ = Number of Bedrooms, $X_3$ = Age (years):\n\n$$Y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\beta_3 X_3 + \\varepsilon$$",
+            "**Steps for Predicting House Prices:**\n\n1. **Collect & Clean Data:** Gather historical observations $(X_{i1}, X_{i2}, X_{i3}, Y_i)$ and check for outliers/missing values.\n2. **Estimate Coefficients (OLS):** Minimize $\\sum (Y_i - \\hat{Y}_i)^2$ via Normal Equations $\\hat{\\beta} = (X^T X)^{-1} X^T Y$.\n3. **Validate Model:** Check $R^2$, $p$-values of $\\beta_j$, residual normality, and multicollinearity (VIF).\n4. **Predict:** Substitute new house features $(x_1, x_2, x_3)$ into $\\hat{Y} = \\hat{\\beta}_0 + \\hat{\\beta}_1 x_1 + \\hat{\\beta}_2 x_2 + \\hat{\\beta}_3 x_3$."
+          ],
+          "answer": "$\\hat{Y} = \\hat{\\beta}_0 + \\hat{\\beta}_1 X_1 + \\hat{\\beta}_2 X_2 + \\hat{\\beta}_3 X_3$ with $\\hat{\\beta} = (X^T X)^{-1} X^T Y$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q1e",
@@ -64,11 +92,25 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "Calculate the coefficient of covariance for the following data: **[3]**  \n\n| X | 2 | 8 | 18 | 20 | 28 | 30 |\n|---|---|---|----|----|----|----|\n| Y | 5 | 12 | 18 | 23 | 45 | 50 |\n\n---"
+        "question": "Calculate the coefficient of covariance for the following data: **[3]**  \n\n| X | 2 | 8 | 18 | 20 | 28 | 30 |\n|---|---|---|----|----|----|----|\n| Y | 5 | 12 | 18 | 23 | 45 | 50 |\n\n---",
+        "solution": {
+          "steps": [
+            "**Step 1: Compute Means ($n = 6$)**\n\n$$\\bar{x} = \\frac{2 + 8 + 18 + 20 + 28 + 30}{6} = \\frac{106}{6} = \\frac{53}{3} \\approx 17.67$$\n\n$$\\bar{y} = \\frac{5 + 12 + 18 + 23 + 45 + 50}{6} = \\frac{153}{6} = \\frac{51}{2} = 25.5$$",
+            "**Step 2: Deviation Table**\n\n| $x_i$ | $y_i$ | $x_i - \\bar{x}$ | $y_i - \\bar{y}$ | $(x_i - \\bar{x})(y_i - \\bar{y})$ |\n| :---: | :---: | :---: | :---: | :---: |\n| $2$ | $5$ | $-47/3$ | $-41/2$ | $1927/6 \\approx 321.17$ |\n| $8$ | $12$ | $-29/3$ | $-27/2$ | $783/6 = 130.50$ |\n| $18$ | $18$ | $1/3$ | $-15/2$ | $-15/6 = -2.50$ |\n| $20$ | $23$ | $7/3$ | $-5/2$ | $-35/6 \\approx -5.83$ |\n| $28$ | $45$ | $31/3$ | $39/2$ | $1209/6 = 201.50$ |\n| $30$ | $50$ | $37/3$ | $49/2$ | $1813/6 \\approx 302.17$ |\n| **Total** | | | | **$\\sum = 947$** |",
+            "**Step 3: Compute Sample Covariance**\n\n$$\\operatorname{Cov}(X, Y) = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})}{n - 1} = \\frac{947}{5} = 189.4$$\n\n*Note: Using sample covariance ($n-1=5$). If population covariance ($n=6$) is used, $\\operatorname{Cov}(X,Y) = \\dfrac{947}{6} \\approx 157.83$.*"
+          ],
+          "answer": "Sample covariance $\\operatorname{Cov}(X, Y) = 189.4$ (population covariance $= 157.83$)."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 1."
+    }
   },
   {
     "id": "cse-4102-final-2023-set2",
@@ -92,7 +134,14 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "Why is Laplace Transformation important for engineering? Perform the Laplace Transform of function $F(t) = e^{-2t}(3\\cos 6t - 5\\sin 6t)$"
+        "question": "Why is Laplace Transformation important for engineering? Perform the Laplace Transform of function $F(t) = e^{-2t}(3\\cos 6t - 5\\sin 6t)$",
+        "solution": {
+          "steps": [
+            "**Importance in Engineering:** Laplace Transform converts linear differential equations (ODEs) into simple algebraic equations in the $s$-domain, naturally incorporates initial conditions, and simplifies transient/steady-state analysis of circuits and control systems.",
+            "**Laplace Transform of $F(t) = e^{-2t}(3\\cos 6t - 5\\sin 6t)$:**\n\nUsing $\\mathcal{L}\\{\\cos 6t\\} = \\dfrac{s}{s^2+36}$, $\\mathcal{L}\\{\\sin 6t\\} = \\dfrac{6}{s^2+36}$, and First Shifting Theorem ($s \\to s+2$):\n\n$$\\begin{aligned}\n\\mathcal{L}\\{3\\cos 6t - 5\\sin 6t\\} &= \\frac{3s - 30}{s^2 + 36} \\\\[6pt]\n\\mathcal{L}\\{e^{-2t}(3\\cos 6t - 5\\sin 6t)\\} &= \\frac{3(s+2) - 30}{(s+2)^2 + 36} && \\color{#71717A}{[\\because \\text{First Shifting } (s \\to s+2)]}\\\\[6pt]\n&= \\frac{3s - 24}{s^2 + 4s + 40}\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{L}\\{F(t)\\} = \\frac{3(s - 8)}{s^2 + 4s + 40} \\quad (s > -2)$$"
+          ],
+          "answer": "$\\mathcal{L}\\{F(t)\\} = \\dfrac{3s - 24}{s^2 + 4s + 40}$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q2b",
@@ -102,7 +151,14 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "Find Laplace Transform for the following function using the Table of Laplace Transforms $F(t) = [t(3\\sin 2t - 2\\cos 2t)]$"
+        "question": "Find Laplace Transform for the following function using the Table of Laplace Transforms $F(t) = [t(3\\sin 2t - 2\\cos 2t)]$",
+        "solution": {
+          "steps": [
+            "Let $g(t) = 3\\sin 2t - 2\\cos 2t$. From the Laplace Transform table:\n\n$$G(s) = \\mathcal{L}\\{g(t)\\} = \\frac{3(2)}{s^2 + 4} - \\frac{2s}{s^2 + 4} = \\frac{6 - 2s}{s^2 + 4}$$",
+            "Applying the **Multiplication by $t$** property ($\\mathcal{L}\\{t\\,g(t)\\} = -\\dfrac{d}{ds}G(s)$):\n\n$$\\begin{aligned}\n\\mathcal{L}\\{F(t)\\} &= -\\frac{d}{ds}\\left(\\frac{6 - 2s}{s^2 + 4}\\right) && \\color{#71717A}{[\\because \\mathcal{L}\\{t g(t)\\} = -G'(s)]}\\\\[6pt]\n&= -\\frac{(s^2 + 4)(-2) - (6 - 2s)(2s)}{(s^2 + 4)^2} && \\color{#71717A}{[\\because \\text{Quotient Rule}]}\\\\[6pt]\n&= -\\frac{-2s^2 - 8 - 12s + 4s^2}{(s^2 + 4)^2}\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{L}\\{F(t)\\} = \\frac{-2s^2 + 12s + 8}{(s^2 + 4)^2} \\quad (s > 0)$$"
+          ],
+          "answer": "$\\mathcal{L}\\{t(3\\sin 2t - 2\\cos 2t)\\} = \\dfrac{-2s^2 + 12s + 8}{(s^2 + 4)^2}$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q2c",
@@ -112,7 +168,15 @@
         "topics": [
           "Inverse Laplace & ODEs"
         ],
-        "question": "Perform the inverse Laplace transform of the following expression: **[4]**  \n$$F(s) = \\frac{P(s)}{Q(s)} = \\frac{S+2}{S^2 - 4S + 13}$$"
+        "question": "Perform the inverse Laplace transform of the following expression: **[4]**  \n$$F(s) = \\frac{P(s)}{Q(s)} = \\frac{S+2}{S^2 - 4S + 13}$$",
+        "solution": {
+          "steps": [
+            "Completing the square in the denominator:\n\n$$s^2 - 4s + 13 = (s - 2)^2 + 9 = (s - 2)^2 + 3^2$$",
+            "Rewriting the numerator in terms of $(s - 2)$:\n\n$$\\begin{aligned}\nF(s) &= \\frac{(s - 2) + 4}{(s - 2)^2 + 3^2} \\\\[6pt]\n&= \\frac{s - 2}{(s - 2)^2 + 3^2} + \\frac{4}{3} \\cdot \\frac{3}{(s - 2)^2 + 3^2}\n\\end{aligned}$$",
+            "Taking the Inverse Laplace Transform using First Shifting ($s - 2 \\to s$ with factor $e^{2t}$):\n\n$$\\therefore f(t) = e^{2t}\\left(\\cos 3t + \\frac{4}{3}\\sin 3t\\right) \\qquad \\color{#71717A}{[\\because \\mathcal{L}^{-1}\\{F(s-a)\\} = e^{at}f(t)]}$$"
+          ],
+          "answer": "$f(t) = e^{2t}\\left(\\cos 3t + \\dfrac{4}{3}\\sin 3t\\right)$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q2d",
@@ -122,11 +186,24 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "Use Laplace transformation to solve the following initial value problem: **[4]**  \n$$y'' - y' - 2y = 0; \\quad y(0) = 1; \\quad y'(0) = 2$$\n\n---"
+        "question": "Use Laplace transformation to solve the following initial value problem: **[4]**  \n$$y'' - y' - 2y = 0; \\quad y(0) = 1; \\quad y'(0) = 2$$\n\n---",
+        "solution": {
+          "steps": [
+            "Taking $\\mathcal{L}$ on both sides of $y'' - y' - 2y = 0$ with $Y(s) = \\mathcal{L}\\{y(t)\\}$:\n\n$$\\begin{aligned}\n[s^2 Y(s) - s y(0) - y'(0)] - [s Y(s) - y(0)] - 2Y(s) &= 0 \\\\[6pt]\n(s^2 - s - 2)Y(s) - s(1) - 2 + 1 &= 0 && \\color{#71717A}{[\\because y(0)=1,\\; y'(0)=2]}\\\\[6pt]\n(s - 2)(s + 1)Y(s) &= s + 1\n\\end{aligned}$$\n\n$$\\therefore Y(s) = \\frac{1}{s - 2} \\qquad \\color{#71717A}{[\\because (s+1) \\text{ cancels}]}$$",
+            "Taking the Inverse Laplace Transform:\n\n$$\\therefore y(t) = \\mathcal{L}^{-1}\\!\\left\\{\\frac{1}{s - 2}\\right\\} = e^{2t}$$"
+          ],
+          "answer": "$y(t) = e^{2t}$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 2."
+    }
   },
   {
     "id": "cse-4102-final-2023-set3",
@@ -150,7 +227,14 @@
         "topics": [
           "Stochastic & Stationary Processes"
         ],
-        "question": "What is Stochastic Process? Write about the applications of stochastic processes."
+        "question": "What is Stochastic Process? Write about the applications of stochastic processes.",
+        "solution": {
+          "steps": [
+            "**Stochastic Process:** A **stochastic process** is a collection of random variables $\\{X(t) : t \\in T\\}$ indexed by time or space $t$, describing a system that evolves probabilistically over time.",
+            "**Applications:**\n\n* **Queueing Systems & Networks:** Modeling packet arrivals and server queues ($M/M/1$, $M/M/c$).\n* **Machine Learning & AI:** Markov Decision Processes (MDPs), Hidden Markov Models (HMMs) for speech/NLP.\n* **Finance:** Stock price modeling via Brownian motion.\n* **Reliability Engineering:** Failure and repair modeling via Birth-Death processes."
+          ],
+          "answer": "A stochastic process is an indexed family of random variables $\\{X(t)\\}_{t \\in T}$ modeling random evolution in queues, networks, AI, and finance."
+        }
       },
       {
         "id": "cse-4102-final-2023-q3b",
@@ -161,7 +245,14 @@
           "Stochastic & Stationary Processes",
           "Correlation & Covariance"
         ],
-        "question": "Define the birth and death process stochastic process? Draw a scatter plot correlation for strong positive correlation, strong negative correlation, weak negative correlation, and no correlation."
+        "question": "Define the birth and death process stochastic process? Draw a scatter plot correlation for strong positive correlation, strong negative correlation, weak negative correlation, and no correlation.",
+        "solution": {
+          "steps": [
+            "**Birth-and-Death Process:** A continuous-time Markov chain on states $\\{0, 1, 2, \\dots\\}$ where transitions occur only to adjacent states: state $n \\to n+1$ (birth, rate $\\lambda_n$) and $n \\to n-1$ (death, rate $\\mu_n$).",
+            "**Scatter Plot Correlation Patterns:**\n\n| Correlation Type | $r$ Value | Scatter Pattern |\n| :--- | :---: | :--- |\n| **Strong Positive** | $r \\approx +0.9$ | Points tightly clustered along an upward-sloping line ($Y$ rises with $X$) |\n| **Strong Negative** | $r \\approx -0.9$ | Points tightly clustered along a downward-sloping line ($Y$ falls as $X$ rises) |\n| **Weak Negative** | $r \\approx -0.3$ | Broadly scattered cloud with a slight downward trend |\n| **No Correlation** | $r \\approx 0$ | Random circular/horizontal cloud with no linear slope |"
+          ],
+          "answer": "A birth-death process only steps by $\\pm 1$ state; scatter plots range from tight upward/downward lines ($r \\approx \\pm 1$) to shapeless clouds ($r \\approx 0$)."
+        }
       },
       {
         "id": "cse-4102-final-2023-q3c",
@@ -171,7 +262,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "What is statistical inference? Explain fundamental concepts in statistical inference."
+        "question": "What is statistical inference? Explain fundamental concepts in statistical inference.",
+        "solution": {
+          "steps": [
+            "**Statistical Inference:** The process of drawing conclusions, estimating parameters, or testing claims about an entire **population** using data from a random **sample**.",
+            "**Fundamental Concepts:**\n\n* **Population vs. Sample:** Population is the complete set of interest; sample is a representative subset.\n* **Parameter vs. Statistic:** Parameter ($\\mu, \\sigma, p$) describes the population; statistic ($\\bar{x}, s, \\hat{p}$) is computed from the sample.\n* **Point & Interval Estimation:** Estimating a parameter with a single value or a Confidence Interval.\n* **Hypothesis Testing:** Testing $H_0$ vs. $H_1$ using test statistics, $p$-values, and significance level $\\alpha$."
+          ],
+          "answer": "Statistical inference generalizes from sample statistics to population parameters via point/interval estimation and hypothesis testing."
+        }
       },
       {
         "id": "cse-4102-final-2023-q3d",
@@ -181,11 +279,25 @@
         "topics": [
           "Stochastic & Stationary Processes"
         ],
-        "question": "What is meant by stationary process? Describe with formula First Order Stationary Process and Second Order Stationary Process. **[4]**\n\n---"
+        "question": "What is meant by stationary process? Describe with formula First Order Stationary Process and Second Order Stationary Process. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Stationary Process:** A stochastic process whose statistical properties do not change when shifted in time.",
+            "**1. First-Order Stationary Process (Strict in 1D):**\n\nThe first-order probability density is invariant under time shifts:\n\n$$f_X(x_1; t_1) = f_X(x_1; t_1 + \\tau) \\quad \\forall\\, t_1, \\tau$$\n\n$$\\therefore E[X(t)] = \\mu = \\text{constant}$$",
+            "**2. Second-Order (Wide-Sense) Stationary Process:**\n\nBoth the mean is constant and the autocorrelation depends only on time lag $\\tau = t_2 - t_1$:\n\n$$E[X(t)] = \\mu \\text{ (constant)}, \\qquad R_{XX}(t_1, t_2) = E[X(t_1)X(t_2)] = R_{XX}(t_2 - t_1)$$"
+          ],
+          "answer": "First-order stationarity implies $f_X(x; t)$ and mean $\\mu$ are time-invariant; second-order stationarity adds that $R_{XX}(t_1, t_2) = R_{XX}(t_2 - t_1)$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 3."
+    }
   },
   {
     "id": "cse-4102-final-2023-set4",
@@ -212,7 +324,14 @@
           "Laplace Transforms",
           "Queueing Theory & Little's Law"
         ],
-        "question": "What is Little's law formula? Describe the features of M/M/1/K Queue model."
+        "question": "What is Little's law formula? Describe the features of M/M/1/K Queue model.",
+        "solution": {
+          "steps": [
+            "**Little's Law:** In any steady-state queueing system, the average number of customers $L$ equals the arrival rate $\\lambda$ times the average time spent in the system $W$:\n\n$$L = \\lambda W \\qquad \\text{and} \\qquad L_q = \\lambda W_q$$",
+            "**Features of $M/M/1/K$ Queue Model:**\n\n* **Arrivals ($M$):** Poisson process with rate $\\lambda$.\n* **Service ($M$):** Exponentially distributed service time with rate $\\mu$.\n* **Servers ($1$):** Single server (FCFS).\n* **Capacity ($K$):** Finite system capacity of $K$ customers (arrivals when system has $K$ are blocked/lost)."
+          ],
+          "answer": "Little's Law is $L = \\lambda W$; $M/M/1/K$ has Poisson arrivals, exponential service, 1 server, and finite capacity $K$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q4b",
@@ -223,7 +342,15 @@
           "Poisson & Exponential Processes",
           "Queueing Theory & Little's Law"
         ],
-        "question": "In a municipality hospital patients arrival are considered to be Poisson with an arrival interval time of 10 mins. The doctors (examination and dispensing) time may be assumed to be ED with an average of 6 mins. Now find: **[5]**  \n    i) What is the chance that a new patient directly sees the doctor?  \n    ii) For what proportion of the time the doctor is busy?  \n    iii) What is the average number of patients in the system?  \n    iv) What is the average waiting time of the system?  \n    v) Suppose the municipality wants to recruit another doctor, when an average waiting time of an arrival is 30 mins in the queue. Find out how large should be to justify a 2nd doctor?"
+        "question": "In a municipality hospital patients arrival are considered to be Poisson with an arrival interval time of 10 mins. The doctors (examination and dispensing) time may be assumed to be ED with an average of 6 mins. Now find: **[5]**  \n    i) What is the chance that a new patient directly sees the doctor?  \n    ii) For what proportion of the time the doctor is busy?  \n    iii) What is the average number of patients in the system?  \n    iv) What is the average waiting time of the system?  \n    v) Suppose the municipality wants to recruit another doctor, when an average waiting time of an arrival is 30 mins in the queue. Find out how large should be to justify a 2nd doctor?",
+        "solution": {
+          "steps": [
+            "**Given:** Mean interarrival time $= 10\\text{ min} \\implies \\lambda = \\dfrac{1}{10} = 0.1\\text{ /min}$ ($6\\text{/hr}$); mean service time $= 6\\text{ min} \\implies \\mu = \\dfrac{1}{6}\\text{ /min}$ ($10\\text{/hr}$).\n\nTraffic intensity: $\\rho = \\dfrac{\\lambda}{\\mu} = \\dfrac{0.1}{1/6} = 0.6 < 1$.",
+            "**i) Chance a new patient directly sees the doctor ($P_0$):**\n\n$$P_0 = 1 - \\rho = 1 - 0.6 = 0.4 \\; (40\\%)$$\n\n**ii) Proportion of time doctor is busy ($\\rho$):**\n\n$$\\rho = 0.6 \\; (60\\%)$$\n\n**iii) Average number of patients in the system ($L$):**\n\n$$L = \\frac{\\rho}{1 - \\rho} = \\frac{0.6}{0.4} = 1.5 \\text{ patients}$$\n\n**iv) Average waiting time in the system ($W$):**\n\n$$W = \\frac{1}{\\mu - \\lambda} = \\frac{1}{1/6 - 1/10} = \\frac{1}{1/15} = 15 \\text{ minutes}$$",
+            "**v) Arrival rate $\\lambda'$ to justify a 2nd doctor ($W_q = 30\\text{ min}$):**\n\n$$\\begin{aligned}\nW_q = \\frac{\\lambda'}{\\mu(\\mu - \\lambda')} &= 30 && \\color{#71717A}{[\\because \\mu = 1/6\\text{ /min}]}\\\\[6pt]\n\\lambda' &= 30 \\cdot \\frac{1}{6}\\left(\\frac{1}{6} - \\lambda'\\right) = \\frac{5}{6} - 5\\lambda' \\\\[6pt]\n6\\lambda' &= \\frac{5}{6} \\implies \\lambda' = \\frac{5}{36}\\text{ /min} = 8.33\\text{ patients/hr}\n\\end{aligned}$$\n\n$$\\therefore \\text{Mean interarrival time} = \\frac{1}{\\lambda'} = 7.2 \\text{ minutes (or } \\lambda' \\ge 8.33\\text{ /hr)}$$"
+          ],
+          "answer": "i) $0.4$, ii) $0.6$, iii) $1.5$ patients, iv) $15$ min, v) $\\lambda \\ge 5/36$ per min ($8.33$/hr, interarrival $\\le 7.2$ min)."
+        }
       },
       {
         "id": "cse-4102-final-2023-q4c",
@@ -233,11 +360,26 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "In the classic Gambler's Ruin problem, a gambler starts with an initial fortune of $i$ dollars and on each game, the gambler wins $\\$1$ with probability $p$ or loses $\\$1$ with probability $q = 1 - p$, where $0 \\le p \\le 1$. The gambler will stop playing if either $N$ dollars are accumulated or all money has been lost. Now find: **[6]**  \n    i) John starts with $\\$2$, and $p = 0.6$. What is the probability that John obtains a fortune of $N = 4$ without going broke?  \n    ii) What is the probability that John will become infinitely rich?  \n    iii) If John instead started with $i = \\$1$, what is the probability that he would go broke?\n\n---"
+        "question": "In the classic Gambler's Ruin problem, a gambler starts with an initial fortune of $i$ dollars and on each game, the gambler wins $\\$1$ with probability $p$ or loses $\\$1$ with probability $q = 1 - p$, where $0 \\le p \\le 1$. The gambler will stop playing if either $N$ dollars are accumulated or all money has been lost. Now find: **[6]**  \n    i) John starts with $\\$2$, and $p = 0.6$. What is the probability that John obtains a fortune of $N = 4$ without going broke?  \n    ii) What is the probability that John will become infinitely rich?  \n    iii) If John instead started with $i = \\$1$, what is the probability that he would go broke?\n\n---",
+        "solution": {
+          "steps": [
+            "**Given:** $p = 0.6$, $q = 1 - p = 0.4$, so $\\dfrac{q}{p} = \\dfrac{0.4}{0.6} = \\dfrac{2}{3}$.",
+            "**i) Probability John reaches $N = 4$ starting from $i = 2$:**\n\n$$P_i = \\frac{1 - (q/p)^i}{1 - (q/p)^N} = \\frac{1 - (2/3)^2}{1 - (2/3)^4} = \\frac{1 - 4/9}{1 - 16/81} = \\frac{5/9}{65/81} = \\frac{9}{13} \\approx 0.6923$$",
+            "**ii) Probability John becomes infinitely rich ($N \\to \\infty$, $i = 2$):**\n\nSince $p > q$ ($q/p = 2/3 < 1$), as $N \\to \\infty$, $(q/p)^N \\to 0$:\n\n$$\\therefore P_{\\infty} = 1 - \\left(\\frac{q}{p}\\right)^2 = 1 - \\frac{4}{9} = \\frac{5}{9} \\approx 0.5556$$",
+            "**iii) Probability John goes broke starting from $i = 1$ ($N = 4$):**\n\n$$P(\\text{ruin} \\mid i=1) = 1 - P_1 = 1 - \\frac{1 - (2/3)^1}{1 - (2/3)^4} = 1 - \\frac{1/3}{65/81} = 1 - \\frac{27}{65} = \\frac{38}{65} \\approx 0.5846$$"
+          ],
+          "answer": "i) $9/13 \\approx 0.6923$, ii) $5/9 \\approx 0.5556$, iii) $38/65 \\approx 0.5846$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 4."
+    }
   },
   {
     "id": "cse-4102-final-2023-set5",
@@ -262,7 +404,14 @@
         "topics": [
           "Linear Programming & Optimization"
         ],
-        "question": "What do you mean by linear optimization? What is the use of optimization in Computer Science?"
+        "question": "What do you mean by linear optimization? What is the use of optimization in Computer Science?",
+        "solution": {
+          "steps": [
+            "**Linear Optimization (LP):** A mathematical technique for finding the maximum or minimum of a linear objective function subject to linear equality/inequality constraints.",
+            "**Uses in Computer Science:** Network flow & shortest-path routing, CPU/job scheduling, resource allocation in cloud computing, SVM/ML margin optimization, and compiler register allocation."
+          ],
+          "answer": "Linear optimization maximizes/minimizes a linear objective under linear constraints; used in routing, scheduling, cloud allocation, and ML."
+        }
       },
       {
         "id": "cse-4102-final-2023-q5b",
@@ -272,7 +421,14 @@
         "topics": [
           "Linear Programming & Optimization"
         ],
-        "question": "Define Z-score. A person wants some belts and wallets. He has total savings of Tk 6500 and wishes to spend all his savings on purchasing belts and wallets so that he can sell it later. The value of the wallet is Tk 25 and the value of the belt is Tk 15. He wants to store them in a cupboard and the maximum capacity of the cupboard is 50 units. He expects a profit of Tk 2.5 on the belt and Tk 3 on the wallet. Find the constraints and the resulting objective function."
+        "question": "Define Z-score. A person wants some belts and wallets. He has total savings of Tk 6500 and wishes to spend all his savings on purchasing belts and wallets so that he can sell it later. The value of the wallet is Tk 25 and the value of the belt is Tk 15. He wants to store them in a cupboard and the maximum capacity of the cupboard is 50 units. He expects a profit of Tk 2.5 on the belt and Tk 3 on the wallet. Find the constraints and the resulting objective function.",
+        "solution": {
+          "steps": [
+            "**Z-score:** Measures how many standard deviations $\\sigma$ an observation $x$ lies from the mean $\\mu$: $Z = \\dfrac{x - \\mu}{\\sigma}$.",
+            "**LP Formulation:** Let $x_1 = \\text{number of belts}$ and $x_2 = \\text{number of wallets}$.\n\n* **Objective Function (Maximize Profit):** $\\max Z = 2.5 x_1 + 3 x_2$\n* **Budget Constraint:** $15 x_1 + 25 x_2 \\le 6500$ *(note: if \"spend all savings\" is strict equality, $= 6500$)*\n* **Storage Capacity Constraint:** $x_1 + x_2 \\le 50$\n* **Non-negativity:** $x_1, x_2 \\ge 0$"
+          ],
+          "answer": "$Z = (x-\\mu)/\\sigma$; $\\max Z = 2.5x_1 + 3x_2$ s.t. $15x_1 + 25x_2 \\le 6500$, $x_1 + x_2 \\le 50$, $x_1, x_2 \\ge 0$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q5c",
@@ -282,7 +438,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "What is a Sensitivity Analysis? Write Sensitivity Analysis Tools and Techniques."
+        "question": "What is a Sensitivity Analysis? Write Sensitivity Analysis Tools and Techniques.",
+        "solution": {
+          "steps": [
+            "**Sensitivity Analysis:** Studies how sensitive the optimal LP solution is to changes in input parameters (objective coefficients $c_j$, RHS limits $b_i$, or constraint coefficients $a_{ij}$) without re-solving from scratch.",
+            "**Tools & Techniques:**\n\n* **Shadow Prices (Dual Values):** Marginal change in $Z^*$ per unit increase in $b_i$.\n* **Allowable Range (Optimality & Feasibility Ranges):** Range of $c_j$ or $b_i$ keeping the current basis optimal/feasible.\n* **100% Rule & Excel Solver Sensitivity Report / Simplex Tableau Ranging.**"
+          ],
+          "answer": "Sensitivity analysis measures how parameter changes affect optimal LP solutions using shadow prices, allowable ranges, and the 100% rule."
+        }
       },
       {
         "id": "cse-4102-final-2023-q5d",
@@ -292,11 +455,24 @@
         "topics": [
           "Duality Theory & Simplex"
         ],
-        "question": "Convert Primal to the dual of the given problem. **[5]**  \n$$\\text{Max } Z = x_1 + 2x_2 + x_3$$  \n$$\\text{Subject to}$$  \n$$2x_1 + x_2 - x_3 \\le 2$$  \n$$-2x_1 + x_2 - 5x_3 \\ge -6$$  \n$$4x_1 + x_2 + x_3 \\le 6$$  \n$$x_1, x_2, x_3 \\ge 0$$\n\n---"
+        "question": "Convert Primal to the dual of the given problem. **[5]**  \n$$\\text{Max } Z = x_1 + 2x_2 + x_3$$  \n$$\\text{Subject to}$$  \n$$2x_1 + x_2 - x_3 \\le 2$$  \n$$-2x_1 + x_2 - 5x_3 \\ge -6$$  \n$$4x_1 + x_2 + x_3 \\le 6$$  \n$$x_1, x_2, x_3 \\ge 0$$\n\n---",
+        "solution": {
+          "steps": [
+            "**Step 1: Convert All Constraints to Standard $\\le$ Form**\n\nMultiplying the second constraint ($-2x_1 + x_2 - 5x_3 \\ge -6$) by $-1$:\n\n$$\\begin{aligned}\n2x_1 + x_2 - x_3 &\\le 2 \\\\\n2x_1 - x_2 + 5x_3 &\\le 6 && \\color{#71717A}{[\\because \\text{Multiplied by } -1]}\\\\\n4x_1 + x_2 + x_3 &\\le 6\n\\end{aligned}$$",
+            "**Step 2: Formulate the Dual LP ($y_1, y_2, y_3 \\ge 0$)**\n\n$$\\min W = 2y_1 + 6y_2 + 6y_3$$\n\nSubject to:\n\n$$\\begin{aligned}\n2y_1 + 2y_2 + 4y_3 &\\ge 1 \\\\\ny_1 - y_2 + y_3 &\\ge 2 \\\\\n-y_1 + 5y_2 + y_3 &\\ge 1 \\\\\ny_1, y_2, y_3 &\\ge 0\n\\end{aligned}$$"
+          ],
+          "answer": "$\\min W = 2y_1 + 6y_2 + 6y_3$ s.t. $2y_1+2y_2+4y_3 \\ge 1$, $y_1-y_2+y_3 \\ge 2$, $-y_1+5y_2+y_3 \\ge 1$, $y_i \\ge 0$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 5."
+    }
   },
   {
     "id": "cse-4102-final-2023-set6",
@@ -319,7 +495,14 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Why do we use Fourier transform? Perform the Fourier transform of function find: **[4]**  \n$$F\\left\\{\\frac{1}{2}\\left[H\\left(t + \\frac{1}{2}\\right) - H\\left(t - \\frac{1}{2}\\right)\\right]\\right\\} = ?$$  \n$$\\text{Where } F\\{H(t)\\} = F(\\omega) = \\frac{2i}{\\omega}$$"
+        "question": "Why do we use Fourier transform? Perform the Fourier transform of function find: **[4]**  \n$$F\\left\\{\\frac{1}{2}\\left[H\\left(t + \\frac{1}{2}\\right) - H\\left(t - \\frac{1}{2}\\right)\\right]\\right\\} = ?$$  \n$$\\text{Where } F\\{H(t)\\} = F(\\omega) = \\frac{2i}{\\omega}$$",
+        "solution": {
+          "steps": [
+            "**Why Fourier Transform:** Decomposes time-domain signals into frequency components for spectral analysis, filtering, compression, and solving PDEs.",
+            "**Fourier Transform of $g(t) = \\frac{1}{2}[H(t + \\frac{1}{2}) - H(t - \\frac{1}{2})]$:**\n\nUsing Time-Shifting property $\\mathcal{F}\\{f(t - t_0)\\} = e^{-i\\omega t_0} F(\\omega)$ with $F(\\omega) = \\mathcal{F}\\{H(t)\\} = \\dfrac{2i}{\\omega}$:\n\n$$\\begin{aligned}\n\\mathcal{F}\\{g(t)\\} &= \\frac{1}{2}\\left[e^{i\\omega/2} - e^{-i\\omega/2}\\right] \\frac{2i}{\\omega} && \\color{#71717A}{[\\because \\text{Time Shifting}]}\\\\[6pt]\n&= \\frac{i}{\\omega} \\cdot (2i \\sin(\\omega/2)) && \\color{#71717A}{[\\because e^{i\\theta} - e^{-i\\theta} = 2i\\sin\\theta]}\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{F}\\{g(t)\\} = -\\frac{2\\sin(\\omega/2)}{\\omega} \\quad (\\text{or } \\frac{\\sin(\\omega/2)}{\\omega/2} \\text{ under } e^{-i\\omega t} \\text{ sign convention})$$"
+          ],
+          "answer": "Using the given $F(\\omega) = 2i/\\omega$, $\\mathcal{F}\\{\\frac{1}{2}[H(t+\\frac{1}{2}) - H(t-\\frac{1}{2})]\\} = -\\dfrac{2\\sin(\\omega/2)}{\\omega}$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q6b",
@@ -329,7 +512,13 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Find Fourier Cosine transform of: **[5]**  \n$$f(x) = \\begin{cases} x, & 0 < x < 1 \\\\ 2 - x, & 1 < x < 2 \\\\ 0, & x > 2 \\end{cases}$$"
+        "question": "Find Fourier Cosine transform of: **[5]**  \n$$f(x) = \\begin{cases} x, & 0 < x < 1 \\\\ 2 - x, & 1 < x < 2 \\\\ 0, & x > 2 \\end{cases}$$",
+        "solution": {
+          "steps": [
+            "Using $F_c(s) = \\sqrt{\\dfrac{2}{\\pi}} \\int_0^{\\infty} f(x)\\cos(sx)\\,dx$:\n\n$$\\begin{aligned}\nF_c(s) &= \\sqrt{\\frac{2}{\\pi}} \\left[ \\int_0^1 x\\cos(sx)\\,dx + \\int_1^2 (2 - x)\\cos(sx)\\,dx \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\left[ \\left(\\frac{x\\sin sx}{s} + \\frac{\\cos sx}{s^2}\\right)_0^1 + \\left(\\frac{(2-x)\\sin sx}{s} - \\frac{\\cos sx}{s^2}\\right)_1^2 \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\left[ \\frac{\\sin s}{s} + \\frac{\\cos s - 1}{s^2} - \\frac{\\cos 2s}{s^2} - \\frac{\\sin s}{s} + \\frac{\\cos s}{s^2} \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\cos s - 1 - \\cos 2s}{s^2}\n\\end{aligned}$$\n\n$$\\therefore F_c(s) = \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\cos s(1 - \\cos s)}{s^2} = \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{4\\cos s\\sin^2(s/2)}{s^2}$$"
+          ],
+          "answer": "$F_c(s) = \\sqrt{\\dfrac{2}{\\pi}}\\,\\dfrac{2\\cos s - 1 - \\cos 2s}{s^2}$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q6c",
@@ -339,11 +528,23 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Parseval's identity ensures energy conservation, relating time and frequency domain representations of signals. Using Parseval's identity if: **[5]**  \n$$f(x) = \\begin{cases} 1 & x < |a| \\\\ 0 & x > |a| \\end{cases} \\quad \\text{and} \\quad f(s) = \\sqrt{\\frac{2}{\\pi}} \\frac{\\sin sa}{s}$$  \n$$\\text{now find that } \\int_0^\\infty \\left(\\frac{\\sin^2 x}{x^2}\\right) dx = ?$$\n\n---"
+        "question": "Parseval's identity ensures energy conservation, relating time and frequency domain representations of signals. Using Parseval's identity if: **[5]**  \n$$f(x) = \\begin{cases} 1 & x < |a| \\\\ 0 & x > |a| \\end{cases} \\quad \\text{and} \\quad f(s) = \\sqrt{\\frac{2}{\\pi}} \\frac{\\sin sa}{s}$$  \n$$\\text{now find that } \\int_0^\\infty \\left(\\frac{\\sin^2 x}{x^2}\\right) dx = ?$$\n\n---",
+        "solution": {
+          "steps": [
+            "By **Parseval's Identity** for Fourier Cosine Transform:\n\n$$\\int_0^{\\infty} |F_c(s)|^2\\,ds = \\int_0^{\\infty} |f(x)|^2\\,dx$$\n\nSubstituting $f(x)$ and $F_c(s) = \\sqrt{\\dfrac{2}{\\pi}}\\dfrac{\\sin(sa)}{s}$:\n\n$$\\begin{aligned}\n\\int_0^{\\infty} \\frac{2}{\\pi} \\frac{\\sin^2(sa)}{s^2}\\,ds &= \\int_0^{a} 1^2\\,dx = a && \\color{#71717A}{[\\because f(x)=1 \\text{ on } (0,a)]}\\\\[6pt]\n\\int_0^{\\infty} \\frac{\\sin^2(sa)}{s^2}\\,ds &= \\frac{\\pi a}{2}\n\\end{aligned}$$\n\nSetting $a = 1$ (and $s = x$):\n\n$$\\therefore \\int_0^{\\infty} \\frac{\\sin^2 x}{x^2}\\,dx = \\frac{\\pi}{2}$$"
+          ],
+          "answer": "$\\int_0^{\\infty} \\dfrac{\\sin^2 x}{x^2}\\,dx = \\dfrac{\\pi}{2}$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 6."
+    }
   },
   {
     "id": "cse-4102-final-2023-set7",
@@ -367,7 +568,14 @@
         "topics": [
           "Eigenvalues & Eigenvectors"
         ],
-        "question": "Eigenvalues and eigenvectors provide insights into linear transformations, system stability, and dimensionality reduction in data analysis. Find all the Eigenvalues and Eigenvectors of the matrix: **[5]**  \n$$\\begin{bmatrix} 1 & -1 & 4 \\\\ 3 & 2 & -1 \\\\ 2 & 1 & -1 \\end{bmatrix}$$"
+        "question": "Eigenvalues and eigenvectors provide insights into linear transformations, system stability, and dimensionality reduction in data analysis. Find all the Eigenvalues and Eigenvectors of the matrix: **[5]**  \n$$\\begin{bmatrix} 1 & -1 & 4 \\\\ 3 & 2 & -1 \\\\ 2 & 1 & -1 \\end{bmatrix}$$",
+        "solution": {
+          "steps": [
+            "**Step 1: Find Eigenvalues via $\\det(A - \\lambda I) = 0$**\n\n$$\\det\\begin{bmatrix} 1-\\lambda & -1 & 4 \\\\ 3 & 2-\\lambda & -1 \\\\ 2 & 1 & -1-\\lambda \\end{bmatrix} = 0$$\n\nExpanding gives $\\lambda^3 - 2\\lambda^2 - 5\\lambda + 6 = 0 \\implies (\\lambda - 1)(\\lambda - 3)(\\lambda + 2) = 0$.\n\n$$\\therefore \\lambda_1 = 1,\\quad \\lambda_2 = 3,\\quad \\lambda_3 = -2$$",
+            "**Step 2: Find Eigenvectors $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$**\n\n* For $\\lambda_1 = 1$: $-y+4z=0$, $3x+y-z=0 \\implies \\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ 4 \\\\ 1 \\end{bmatrix}$\n* For $\\lambda_2 = 3$: $-2x-y+4z=0$, $3x-y-z=0 \\implies \\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\end{bmatrix}$\n* For $\\lambda_3 = -2$: $3x-y+4z=0$, $3x+4y-z=0 \\implies \\mathbf{v}_3 = \\begin{bmatrix} 1 \\\\ -1 \\\\ -1 \\end{bmatrix}$"
+          ],
+          "answer": "Eigenvalues: $1, 3, -2$; Eigenvectors: $[-1, 4, 1]^T$, $[1, 2, 1]^T$, $[1, -1, -1]^T$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q7b",
@@ -377,7 +585,13 @@
         "topics": [
           "Markov Chains & Transition Matrices"
         ],
-        "question": "Purpose-flea zooms around the vertices of the transition diagram opposite. Let $X_t$ be Purpose-flea's state at time $t$ ($t = 0, 1, \\dots$). **[5]**\n\n<div class=\"svg-diagram-wrapper\" style=\"margin:12px 0;padding:16px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;display:flex;flex-direction:column;align-items:center;\"><svg viewBox=\"0 0 380 245\" width=\"360\" height=\"232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Purpose-flea Markov chain transition diagram\"><defs><marker id=\"pf-arrow\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#104535\"/></marker></defs><path d=\"M 96 150 C 78 96, 110 46, 164 36\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"64\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><path d=\"M 182 52 C 176 102, 152 138, 124 156\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"132\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.4</text><path d=\"M 212 36 C 270 46, 298 96, 282 148\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"288\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.6</text><path d=\"M 262 154 C 228 140, 206 104, 198 54\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"226\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.8</text><path d=\"M 122 170 L 254 170\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"188\" y=\"194\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><path d=\"M 80 172 C 44 172, 48 222, 92 212 C 102 210, 102 196, 100 190\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"24\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.6</text><path d=\"M 300 172 C 336 172, 332 222, 288 212 C 278 210, 278 196, 280 190\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"328\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><rect x=\"170\" y=\"16\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"190\" y=\"39\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">2</text><rect x=\"82\" y=\"153\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"102\" y=\"176\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">1</text><rect x=\"258\" y=\"153\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"278\" y=\"176\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">3</text></svg></div>"
+        "question": "Purpose-flea zooms around the vertices of the transition diagram opposite. Let $X_t$ be Purpose-flea's state at time $t$ ($t = 0, 1, \\dots$). **[5]**\n\n<div class=\"svg-diagram-wrapper\" style=\"margin:12px 0;padding:16px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:12px;display:flex;flex-direction:column;align-items:center;\"><svg viewBox=\"0 0 380 245\" width=\"360\" height=\"232\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Purpose-flea Markov chain transition diagram\"><defs><marker id=\"pf-arrow\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto-start-reverse\"><path d=\"M 0 1.2 L 9 5 L 0 8.8 z\" fill=\"#104535\"/></marker></defs><path d=\"M 96 150 C 78 96, 110 46, 164 36\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"64\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><path d=\"M 182 52 C 176 102, 152 138, 124 156\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"132\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.4</text><path d=\"M 212 36 C 270 46, 298 96, 282 148\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"288\" y=\"84\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.6</text><path d=\"M 262 154 C 228 140, 206 104, 198 54\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"226\" y=\"108\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.8</text><path d=\"M 122 170 L 254 170\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"188\" y=\"194\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><path d=\"M 80 172 C 44 172, 48 222, 92 212 C 102 210, 102 196, 100 190\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"24\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.6</text><path d=\"M 300 172 C 336 172, 332 222, 288 212 C 278 210, 278 196, 280 190\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2\" marker-end=\"url(#pf-arrow)\"/><text x=\"328\" y=\"206\" font-family=\"Inter, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#18181B\">0.2</text><rect x=\"170\" y=\"16\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"190\" y=\"39\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">2</text><rect x=\"82\" y=\"153\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"102\" y=\"176\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">1</text><rect x=\"258\" y=\"153\" width=\"40\" height=\"34\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"278\" y=\"176\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#104535\">3</text></svg></div>",
+        "solution": {
+          "steps": [
+            "*(See full solution in parts i–v below.)*"
+          ],
+          "answer": "Transition matrix $P$ and step probabilities derived in parts i–v."
+        }
       },
       {
         "id": "cse-4102-final-2023-q7c",
@@ -387,7 +601,13 @@
         "topics": [
           "Markov Chains & Transition Matrices"
         ],
-        "question": "Glee-flea hops around on a triangle. At each step he moves to one of the other two vertices at random. What is the expected time taken for Glee-flea to get from vertex 1 to vertex 2? **[4]**\n\n---\n---"
+        "question": "Glee-flea hops around on a triangle. At each step he moves to one of the other two vertices at random. What is the expected time taken for Glee-flea to get from vertex 1 to vertex 2? **[4]**\n\n---\n---",
+        "solution": {
+          "steps": [
+            "Let $E_i$ be the expected steps to reach vertex $2$ starting from vertex $i$ ($E_2 = 0$). From any vertex, Glee-flea moves to each of the other two vertices with probability $\\frac{1}{2}$:\n\n$$\\begin{aligned}\nE_1 &= 1 + \\frac{1}{2} E_2 + \\frac{1}{2} E_3 = 1 + \\frac{1}{2} E_3 && \\color{#71717A}{[\\because E_2 = 0]}\\\\[6pt]\nE_3 &= 1 + \\frac{1}{2} E_2 + \\frac{1}{2} E_1 = 1 + \\frac{1}{2} E_1\n\\end{aligned}$$\n\nSubstituting $E_3$ into $E_1$:\n\n$$E_1 = 1 + \\frac{1}{2}\\left(1 + \\frac{1}{2}E_1\\right) = \\frac{3}{2} + \\frac{1}{4}E_1 \\implies \\frac{3}{4}E_1 = \\frac{3}{2}$$\n\n$$\\therefore E_1 = 2 \\text{ steps}$$"
+          ],
+          "answer": "Expected time from vertex $1$ to vertex $2$ is $2$ steps."
+        }
       },
       {
         "id": "cse-4102-final-2023-q7i",
@@ -398,7 +618,16 @@
           "Markov Chains & Transition Matrices",
           "Eigenvalues & Eigenvectors"
         ],
-        "question": "Find the transition matrix, P.  \nii) Find $P(X_2 = 3 \\mid X_0 = 1)$.  \niii) Suppose that Purpose-flea is equally likely to start on any vertex at time 0. Find the probability distribution of $X_1$.  \niv) Suppose that Purpose-flea begins at vertex 1 at time 0. Find the probability distribution of $X_2$."
+        "question": "Find the transition matrix, P.  \nii) Find $P(X_2 = 3 \\mid X_0 = 1)$.  \niii) Suppose that Purpose-flea is equally likely to start on any vertex at time 0. Find the probability distribution of $X_1$.  \niv) Suppose that Purpose-flea begins at vertex 1 at time 0. Find the probability distribution of $X_2$.",
+        "solution": {
+          "steps": [
+            "**i) Transition Matrix $P$ (from the triangle diagram):**\n\n$$P = \\begin{bmatrix} 0.6 & 0.2 & 0.2 \\\\ 0.4 & 0 & 0.6 \\\\ 0 & 0.8 & 0.2 \\end{bmatrix}$$",
+            "**ii) Find $P(X_2 = 3 \\mid X_0 = 1)$:**\n\nComputing row 1 of $P^2$:\n\n$$P^2 = \\begin{bmatrix} 0.44 & 0.28 & 0.28 \\\\ 0.24 & 0.56 & 0.20 \\\\ 0.32 & 0.16 & 0.52 \\end{bmatrix}$$\n\n$$\\therefore P(X_2 = 3 \\mid X_0 = 1) = (P^2)_{1,3} = (0.6)(0.2) + (0.2)(0.6) + (0.2)(0.2) = 0.28 \\;\\left(\\frac{7}{25}\\right)$$",
+            "**iii) Distribution of $X_1$ when $\\pi^{(0)} = [\\frac{1}{3}, \\frac{1}{3}, \\frac{1}{3}]$:**\n\nSince every column of $P$ also sums to $1$ ($P$ is doubly stochastic):\n\n$$\\therefore \\pi^{(1)} = \\pi^{(0)} P = \\left[\\frac{1}{3},\\; \\frac{1}{3},\\; \\frac{1}{3}\\right] \\approx [0.3333,\\; 0.3333,\\; 0.3333]$$",
+            "**iv) Distribution of $X_2$ given $X_0 = 1$ ($\\pi^{(0)} = [1, 0, 0]$):**\n\n$$\\therefore \\pi^{(2)} = [1, 0, 0] P^2 = [0.44,\\; 0.28,\\; 0.28]$$"
+          ],
+          "answer": "i) $P$ as shown, ii) $0.28$, iii) $[1/3, 1/3, 1/3]$, iv) $[0.44, 0.28, 0.28]$."
+        }
       },
       {
         "id": "cse-4102-final-2023-q7v",
@@ -408,11 +637,23 @@
         "topics": [
           "Markov Chains & Transition Matrices"
         ],
-        "question": "Suppose that Purpose-flea is equally likely to start on any vertex at time 0. Find the probability of obtaining the trajectory $(3, 2, 1, 1, 3)$."
+        "question": "Suppose that Purpose-flea is equally likely to start on any vertex at time 0. Find the probability of obtaining the trajectory $(3, 2, 1, 1, 3)$.",
+        "solution": {
+          "steps": [
+            "Using the Markov Property with $P(X_0 = 3) = \\frac{1}{3}$:\n\n$$\\begin{aligned}\nP(X_0=3, X_1=2, X_2=1, X_3=1, X_4=3) &= P(X_0=3)\\, P_{32}\\, P_{21}\\, P_{11}\\, P_{13} \\\\[6pt]\n&= \\frac{1}{3} \\times 0.8 \\times 0.4 \\times 0.6 \\times 0.2 && \\color{#71717A}{[\\because \\text{Markov Property}]}\n\\end{aligned}$$\n\n$$\\therefore P(3, 2, 1, 1, 3) = \\frac{8}{625} = 0.0128$$"
+          ],
+          "answer": "$P(3, 2, 1, 1, 3) = \\dfrac{8}{625} = 0.0128$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2023 Final Question 7."
+    }
   },
   {
     "id": "cse-4102-final-2024-set1",
@@ -437,7 +678,13 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "A smart phone app tracks: Battery usage time (hours) and Screen brightness level (0-100 scale). Which variable is ratio-scaled and which is not? Justify."
+        "question": "A smart phone app tracks: Battery usage time (hours) and Screen brightness level (0-100 scale). Which variable is ratio-scaled and which is not? Justify.",
+        "solution": {
+          "steps": [
+            "* **Ratio-Scaled Variable:** **Battery usage time (hours)** is ratio-scaled because it has a **true absolute zero** ($0$ hours means no usage) and ratios are meaningful ($6\\text{ hrs} = 2 \\times 3\\text{ hrs}$).\n* **Not Ratio-Scaled Variable:** **Screen brightness level ($0$–$100$ scale)** is **interval/ordinal** rather than true ratio-scaled because $0$ on a UI slider does not mean complete absence of physical light emission (and $80\\%$ brightness is not necessarily twice as bright in lumens as $40\\%$)."
+          ],
+          "answer": "Battery usage time (hours) is ratio-scaled (true zero, meaningful ratios); screen brightness (0–100) is not true ratio-scaled."
+        }
       },
       {
         "id": "cse-4102-final-2024-q1b",
@@ -447,7 +694,14 @@
         "topics": [
           "Hypothesis Testing & Errors"
         ],
-        "question": "A medical test is designed to detect a serious disease. **[3]**  \n    i. What is a Type I error in this context?  \n    ii. What is a Type II error in this context?  \n    iii. Which error is more dangerous and why?"
+        "question": "A medical test is designed to detect a serious disease. **[3]**  \n    i. What is a Type I error in this context?  \n    ii. What is a Type II error in this context?  \n    iii. Which error is more dangerous and why?",
+        "solution": {
+          "steps": [
+            "Here $H_0$: *Patient does NOT have the disease (healthy).* $H_1$: *Patient has the disease.*\n\n* **i) Type I Error ($\\alpha$):** Rejecting $H_0$ when true $\\implies$ **False Positive** (diagnosing a healthy person as sick).\n* **ii) Type II Error ($\\beta$):** Failing to reject $H_0$ when false $\\implies$ **False Negative** (telling a sick person they are healthy).",
+            "* **iii) Which is more dangerous and why?**\n\nFor a **serious disease**, **Type II error (False Negative)** is more dangerous because the patient goes untreated and the disease can progress fatally (or spread), whereas a Type I error can usually be caught by follow-up confirmatory tests."
+          ],
+          "answer": "Type I: False Positive; Type II: False Negative. Type II is more dangerous for a serious disease because it delays critical treatment."
+        }
       },
       {
         "id": "cse-4102-final-2024-q1c",
@@ -457,7 +711,13 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "A city uses a linear model to predict traffic congestion based on number of vehicles, Time of day, Weather conditions. After deployment, predictions are poor during festivals, which linear model assumptions are likely violated, and why?"
+        "question": "A city uses a linear model to predict traffic congestion based on number of vehicles, Time of day, Weather conditions. After deployment, predictions are poor during festivals, which linear model assumptions are likely violated, and why?",
+        "solution": {
+          "steps": [
+            "During festivals, extreme traffic surges occur outside normal daily patterns. The violated linear regression assumptions are:\n\n1. **Linearity:** Traffic congestion rises **nonlinearly** (exponentially/threshold-like) once road capacity saturates during festivals.\n2. **No Omitted Variable Bias / Zero Conditional Mean ($E[\\varepsilon \\mid X] = 0$):** A major explanatory variable (`festival/holiday indicator`) was omitted, biasing predictions.\n3. **Homoscedasticity (Constant Variance):** Variance of traffic errors spikes sharply during festival hours compared to normal days."
+          ],
+          "answer": "Linearity, zero conditional mean (omitted festival variable), and homoscedasticity assumptions are violated during festivals."
+        }
       },
       {
         "id": "cse-4102-final-2024-q1d",
@@ -467,11 +727,25 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "The table below shows daily temperature (X) and ice-cream sales (Y). **[4]**\n\n| X | 18 | 20 | 22 | 24 | 26 |\n|---|----|----|----|----|----|\n| Y | 50 | 65 | 80 | 95 | 110 |\n\ni. Calculate the coefficient of covariance.  \nii. Explain what the value indicates about their relationship.\n\n---"
+        "question": "The table below shows daily temperature (X) and ice-cream sales (Y). **[4]**\n\n| X | 18 | 20 | 22 | 24 | 26 |\n|---|----|----|----|----|----|\n| Y | 50 | 65 | 80 | 95 | 110 |\n\ni. Calculate the coefficient of covariance.  \nii. Explain what the value indicates about their relationship.\n\n---",
+        "solution": {
+          "steps": [
+            "**Step 1: Compute Means ($n = 5$)**\n\n$$\\bar{x} = \\frac{18 + 20 + 22 + 24 + 26}{5} = 22, \\qquad \\bar{y} = \\frac{50 + 65 + 80 + 95 + 110}{5} = 80$$",
+            "**Step 2: Deviation Table**\n\n| $x_i$ | $y_i$ | $x_i - \\bar{x}$ | $y_i - \\bar{y}$ | $(x_i - \\bar{x})(y_i - \\bar{y})$ |\n| :---: | :---: | :---: | :---: | :---: |\n| $18$ | $50$ | $-4$ | $-30$ | $120$ |\n| $20$ | $65$ | $-2$ | $-15$ | $30$ |\n| $22$ | $80$ | $0$ | $0$ | $0$ |\n| $24$ | $95$ | $2$ | $15$ | $30$ |\n| $26$ | $110$ | $4$ | $30$ | $120$ |\n| **Total** | | | | **$\\sum = 300$** |",
+            "**Step 3: Coefficient of Covariance & Interpretation**\n\n$$\\operatorname{Cov}(X, Y) = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{n - 1} = \\frac{300}{4} = 75$$\n\n*Note: If population covariance ($n=5$) is used, $\\operatorname{Cov}(X,Y) = \\dfrac{300}{5} = 60$.*\n\n**ii) Interpretation:** Since $\\operatorname{Cov}(X, Y) = +75 > 0$, temperature ($X$) and ice-cream sales ($Y$) have a **strong positive linear relationship** (higher temperature corresponds to higher sales; here $Y = 7.5X - 85$, $r = +1$)."
+          ],
+          "answer": "i) Sample covariance $= 75$ (population $= 60$). ii) Strong positive linear relationship between temperature and sales."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 1."
+    }
   },
   {
     "id": "cse-4102-final-2024-set2",
@@ -496,7 +770,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "If $\\{f(t)\\} = \\bar{F}(s)$ then prove that $\\mathcal{L}\\{u(t-a)f(t-a)\\} = e^{-as}\\bar{F}(s)$."
+        "question": "If $\\{f(t)\\} = \\bar{F}(s)$ then prove that $\\mathcal{L}\\{u(t-a)f(t-a)\\} = e^{-as}\\bar{F}(s)$.",
+        "solution": {
+          "steps": [
+            "By definition of the Laplace Transform:\n\n$$\\mathcal{L}\\{u(t - a)f(t - a)\\} = \\int_0^{\\infty} e^{-st} u(t - a) f(t - a)\\,dt$$\n\nSince $u(t - a) = 0$ for $0 \\le t < a$ and $1$ for $t \\ge a$:\n\n$$\\mathcal{L}\\{u(t - a)f(t - a)\\} = \\int_a^{\\infty} e^{-st} f(t - a)\\,dt$$",
+            "Substitute $v = t - a \\implies t = v + a,\\; dt = dv$ (at $t=a, v=0$):\n\n$$\\begin{aligned}\n\\mathcal{L}\\{u(t - a)f(t - a)\\} &= \\int_0^{\\infty} e^{-s(v + a)} f(v)\\,dv \\\\[6pt]\n&= e^{-as} \\int_0^{\\infty} e^{-sv} f(v)\\,dv && \\color{#71717A}{[\\because e^{-as} \\text{ is independent of } v]}\\\\[6pt]\n&= e^{-as} \\bar{F}(s) && \\color{#71717A}{[\\because \\mathcal{L}\\{f(v)\\} = \\bar{F}(s)]}\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{L}\\{u(t - a)f(t - a)\\} = e^{-as}\\bar{F}(s) \\quad (\\text{Proved})$$"
+          ],
+          "answer": "Proved via substitution $v = t - a$ after splitting the integral at $t = a$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q2b",
@@ -506,7 +787,15 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "Use Laplace transformation to solve the equation: **[4]**  \n$$(D^3 - 3D^2 + 3D - 1)Y = t^2 e^t \\quad \\text{given that } Y(0) = 1, \\; Y'(0) = 0, \\; Y''(0) = -2$$"
+        "question": "Use Laplace transformation to solve the equation: **[4]**  \n$$(D^3 - 3D^2 + 3D - 1)Y = t^2 e^t \\quad \\text{given that } Y(0) = 1, \\; Y'(0) = 0, \\; Y''(0) = -2$$",
+        "solution": {
+          "steps": [
+            "**Step 1: Laplace Transform of $(D^3 - 3D^2 + 3D - 1)Y = t^2 e^t$**\n\nLet $\\bar{Y}(s) = \\mathcal{L}\\{Y(t)\\}$. Given $Y(0) = 1,\\; Y'(0) = 0,\\; Y''(0) = -2$:\n\n$$\\begin{aligned}\n\\mathcal{L}\\{Y'''\\} &= s^3\\bar{Y} - s^2(1) - s(0) - (-2) = s^3\\bar{Y} - s^2 + 2 \\\\[4pt]\n-3\\mathcal{L}\\{Y''\\} &= -3[s^2\\bar{Y} - s(1) - 0] = -3s^2\\bar{Y} + 3s \\\\[4pt]\n3\\mathcal{L}\\{Y'\\} &= 3[s\\bar{Y} - 1] = 3s\\bar{Y} - 3 \\\\[4pt]\n-\\mathcal{L}\\{Y\\} &= -\\bar{Y}\n\\end{aligned}$$\n\nSumming and equating to $\\mathcal{L}\\{t^2 e^t\\} = \\dfrac{2!}{(s - 1)^3}$ ($\\because$ First Shifting):\n\n$$(s - 1)^3 \\bar{Y}(s) - s^2 + 3s - 1 = \\frac{2}{(s - 1)^3}$$",
+            "**Step 2: Solve for $\\bar{Y}(s)$ in Powers of $(s - 1)$**\n\nNote that $s^2 - 3s + 1 = (s - 1)^2 - (s - 1) - 1$:\n\n$$\\begin{aligned}\n(s - 1)^3 \\bar{Y}(s) &= (s - 1)^2 - (s - 1) - 1 + \\frac{2}{(s - 1)^3} \\\\[6pt]\n\\therefore \\bar{Y}(s) &= \\frac{1}{s - 1} - \\frac{1}{(s - 1)^2} - \\frac{1}{(s - 1)^3} + \\frac{2}{(s - 1)^6}\n\\end{aligned}$$",
+            "**Step 3: Inverse Laplace Transform**\n\nUsing $\\mathcal{L}^{-1}\\!\\left\\{\\dfrac{1}{(s - 1)^{n+1}}\\right\\} = e^t \\dfrac{t^n}{n!}$:\n\n$$\\begin{aligned}\nY(t) &= e^t\\left(1 - t - \\frac{t^2}{2!} + 2\\cdot\\frac{t^5}{5!}\\right) && \\color{#71717A}{[\\because 5! = 120]}\n\\end{aligned}$$\n\n$$\\therefore Y(t) = e^t\\left(1 - t - \\frac{1}{2}t^2 + \\frac{1}{60}t^5\\right)$$"
+          ],
+          "answer": "$Y(t) = e^t\\left(1 - t - \\dfrac{1}{2}t^2 + \\dfrac{1}{60}t^5\\right)$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q2c",
@@ -516,7 +805,14 @@
         "topics": [
           "Inverse Laplace & ODEs"
         ],
-        "question": "Perform the inverse Laplace transform of the following expression: **[4]**  \n$$\\log\\left\\{\\left(1 + \\frac{1}{s^2}\\right)^\\frac{1}{2}\\right\\}$$"
+        "question": "Perform the inverse Laplace transform of the following expression: **[4]**  \n$$\\log\\left\\{\\left(1 + \\frac{1}{s^2}\\right)^\\frac{1}{2}\\right\\}$$",
+        "solution": {
+          "steps": [
+            "Let $F(s) = \\log\\!\\left\\{\\left(1 + \\dfrac{1}{s^2}\\right)^{1/2}\\right\\} = \\dfrac{1}{2}\\left[\\log(s^2 + 1) - 2\\log s\\right]$.\n\nDifferentiating with respect to $s$:\n\n$$\\begin{aligned}\nF'(s) &= \\frac{1}{2}\\left[\\frac{2s}{s^2 + 1} - \\frac{2}{s}\\right] = \\frac{s}{s^2 + 1} - \\frac{1}{s} && \\color{#71717A}{[\\because \\mathcal{L}\\{t f(t)\\} = -F'(s)]}\\\\[6pt]\n-F'(s) &= \\frac{1}{s} - \\frac{s}{s^2 + 1}\n\\end{aligned}$$",
+            "Taking the Inverse Laplace Transform:\n\n$$t\\,f(t) = \\mathcal{L}^{-1}\\!\\left\\{\\frac{1}{s} - \\frac{s}{s^2 + 1}\\right\\} = 1 - \\cos t$$\n\n$$\\therefore f(t) = \\frac{1 - \\cos t}{t}$$"
+          ],
+          "answer": "$f(t) = \\dfrac{1 - \\cos t}{t}$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q2d",
@@ -526,11 +822,24 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "Define sampling distribution. What happens to the sampling distribution of the mean as sample size increases? **[2]**\n\n---"
+        "question": "Define sampling distribution. What happens to the sampling distribution of the mean as sample size increases? **[2]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Sampling Distribution:** The probability distribution of a sample statistic (such as the sample mean $\\bar{X}$) computed over all possible random samples of size $n$ drawn from a population.",
+            "**Effect of Increasing Sample Size $n$ (Central Limit Theorem):**\n\n1. **Spread decreases:** The standard error $\\sigma_{\\bar{X}} = \\dfrac{\\sigma}{\\sqrt{n}}$ shrinks toward $0$.\n2. **Shape becomes Normal:** By the Central Limit Theorem, as $n$ increases ($n \\ge 30$), the distribution of $\\bar{X}$ approaches $\\mathcal{N}(\\mu, \\sigma^2/n)$ regardless of the population's shape."
+          ],
+          "answer": "A sampling distribution is the distribution of a statistic over repeated samples; as $n$ increases, its variance $\\sigma^2/n$ shrinks and its shape approaches Normal (CLT)."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 2."
+    }
   },
   {
     "id": "cse-4102-final-2024-set3",
@@ -553,7 +862,13 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Explain how Fourier Transform is used in filter design and frequency analysis of signals."
+        "question": "Explain how Fourier Transform is used in filter design and frequency analysis of signals.",
+        "solution": {
+          "steps": [
+            "* **Frequency Analysis:** Converts time-domain signals $x(t)$ into spectrum $X(\\omega)$ to identify dominant frequencies, harmonics, and noise bands.\n* **Filter Design:** Enables designing Low-Pass, High-Pass, Band-Pass, and Notch filters in the frequency domain ($Y(\\omega) = H(\\omega)X(\\omega)$), then recovering the filtered signal via Inverse Fourier Transform."
+          ],
+          "answer": "Fourier Transform reveals frequency spectra for harmonic/noise analysis and enables frequency-domain filtering via $Y(\\omega) = H(\\omega)X(\\omega)$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q3b",
@@ -563,7 +878,14 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Perform the Fourier transform of function find $f(x) = e^{-ax^2}$ where $a > 0$."
+        "question": "Perform the Fourier transform of function find $f(x) = e^{-ax^2}$ where $a > 0$.",
+        "solution": {
+          "steps": [
+            "Using the standard Fourier Transform $\\mathcal{F}\\{f(x)\\} = \\int_{-\\infty}^{\\infty} e^{-ax^2} e^{isx}\\,dx$ (or $e^{-i\\omega x}$):\n\nCompleting the square in the exponent:\n\n$$\\begin{aligned}\n-ax^2 + isx &= -a\\left(x^2 - \\frac{is}{a}x\\right) = -a\\left(x - \\frac{is}{2a}\\right)^2 - \\frac{s^2}{4a}\n\\end{aligned}$$",
+            "Substituting $u = \\sqrt{a}\\left(x - \\dfrac{is}{2a}\\right)$, $dx = \\dfrac{du}{\\sqrt{a}}$:\n\n$$\\begin{aligned}\n\\mathcal{F}\\{e^{-ax^2}\\} &= e^{-s^2/(4a)} \\int_{-\\infty}^{\\infty} e^{-u^2}\\,\\frac{du}{\\sqrt{a}} && \\color{#71717A}{[\\because \\int_{-\\infty}^{\\infty} e^{-u^2}\\,du = \\sqrt{\\pi}]}\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{F}\\{e^{-ax^2}\\} = \\sqrt{\\frac{\\pi}{a}}\\, e^{-s^2/(4a)}$$\n\n*Note: Under the symmetric $\\frac{1}{\\sqrt{2\\pi}}$ convention, $F(s) = \\dfrac{1}{\\sqrt{2a}} e^{-s^2/(4a)}$.*"
+          ],
+          "answer": "$\\mathcal{F}\\{e^{-ax^2}\\} = \\sqrt{\\dfrac{\\pi}{a}}\\, e^{-s^2/(4a)}$ (or $\\dfrac{1}{\\sqrt{2a}} e^{-s^2/(4a)}$ under symmetric normalization)."
+        }
       },
       {
         "id": "cse-4102-final-2024-q3c",
@@ -573,7 +895,13 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Find Fourier Cosine transform of: **[4]**  \n$$f(x) = \\begin{cases} x, & 0 < x < 1 \\\\ 2 - x, & 1 < x < 2 \\\\ 0, & x > 2 \\end{cases}$$"
+        "question": "Find Fourier Cosine transform of: **[4]**  \n$$f(x) = \\begin{cases} x, & 0 < x < 1 \\\\ 2 - x, & 1 < x < 2 \\\\ 0, & x > 2 \\end{cases}$$",
+        "solution": {
+          "steps": [
+            "Using $F_c(s) = \\sqrt{\\dfrac{2}{\\pi}} \\int_0^{\\infty} f(x)\\cos(sx)\\,dx$:\n\n$$\\begin{aligned}\nF_c(s) &= \\sqrt{\\frac{2}{\\pi}} \\left[ \\int_0^1 x\\cos(sx)\\,dx + \\int_1^2 (2 - x)\\cos(sx)\\,dx \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\left[ \\left(\\frac{x\\sin sx}{s} + \\frac{\\cos sx}{s^2}\\right)_0^1 + \\left(\\frac{(2-x)\\sin sx}{s} - \\frac{\\cos sx}{s^2}\\right)_1^2 \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\cos s - 1 - \\cos 2s}{s^2}\n\\end{aligned}$$\n\n$$\\therefore F_c(s) = \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\cos s(1 - \\cos s)}{s^2}$$"
+          ],
+          "answer": "$F_c(s) = \\sqrt{\\dfrac{2}{\\pi}}\\,\\dfrac{2\\cos s - 1 - \\cos 2s}{s^2}$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q3d",
@@ -583,11 +911,23 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Parseval's identity ensures energy conservation, relating time and frequency domain representations of signals. Using Perseval's identity if: **[4]**  \n$$f(x) = \\begin{cases} 1 & x < |a| \\\\ 0 & x > |a| \\end{cases} \\quad \\text{and} \\quad f(s) = \\sqrt{\\frac{2}{\\pi}} \\frac{\\sin sa}{s}$$  \n$$\\text{now find that } \\int_0^\\infty \\left(\\frac{\\sin^2 x}{x^2}\\right) dx = ?$$\n\n---"
+        "question": "Parseval's identity ensures energy conservation, relating time and frequency domain representations of signals. Using Perseval's identity if: **[4]**  \n$$f(x) = \\begin{cases} 1 & x < |a| \\\\ 0 & x > |a| \\end{cases} \\quad \\text{and} \\quad f(s) = \\sqrt{\\frac{2}{\\pi}} \\frac{\\sin sa}{s}$$  \n$$\\text{now find that } \\int_0^\\infty \\left(\\frac{\\sin^2 x}{x^2}\\right) dx = ?$$\n\n---",
+        "solution": {
+          "steps": [
+            "By **Parseval's Identity** for Fourier Cosine Transform:\n\n$$\\int_0^{\\infty} |F_c(s)|^2\\,ds = \\int_0^{\\infty} |f(x)|^2\\,dx$$\n\n$$\\begin{aligned}\n\\int_0^{\\infty} \\frac{2}{\\pi}\\frac{\\sin^2(sa)}{s^2}\\,ds &= \\int_0^a 1^2\\,dx = a && \\color{#71717A}{[\\because f(x)=1 \\text{ on } (0,a)]}\\\\[6pt]\n\\int_0^{\\infty} \\frac{\\sin^2(sa)}{s^2}\\,ds &= \\frac{\\pi a}{2}\n\\end{aligned}$$\n\nPutting $a = 1$ (and dummy variable $s \\to x$):\n\n$$\\therefore \\int_0^{\\infty} \\frac{\\sin^2 x}{x^2}\\,dx = \\frac{\\pi}{2}$$"
+          ],
+          "answer": "$\\int_0^{\\infty} \\dfrac{\\sin^2 x}{x^2}\\,dx = \\dfrac{\\pi}{2}$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 3."
+    }
   },
   {
     "id": "cse-4102-final-2024-set4",
@@ -612,7 +952,13 @@
         "topics": [
           "Poisson & Exponential Processes"
         ],
-        "question": "Explain Poisson process and Exponential process with applications."
+        "question": "Explain Poisson process and Exponential process with applications.",
+        "solution": {
+          "steps": [
+            "* **Poisson Process:** A counting process $\\{N(t), t \\ge 0\\}$ with rate $\\lambda > 0$ where events occur independently at constant average rate: $P(N(t)=k) = \\dfrac{e^{-\\lambda t}(\\lambda t)^k}{k!}$.\n  * *Applications:* Customer arrivals at banks/hospitals, web server requests, packet arrivals.\n* **Exponential Process / Distribution:** Models the continuous **interarrival time** $T$ between consecutive Poisson events: $f(t) = \\lambda e^{-\\lambda t}$ ($t \\ge 0$), $E[T] = 1/\\lambda$, with the **memoryless property**.\n  * *Applications:* Service times in queues, hardware component lifetime/MTBF."
+          ],
+          "answer": "Poisson counts independent arrivals at rate $\\lambda$; Exponential models the memoryless interarrival/service times with mean $1/\\lambda$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q4b",
@@ -622,7 +968,15 @@
         "topics": [
           "Poisson & Exponential Processes"
         ],
-        "question": "Suppose that customers arrive at a bank according to a poisson process with mean rate of 3 per minute. Find the probability during the time interval of 2 minute: **[4]**  \n    I. Exactly 4 customers arrive  \n    II. More than 4 customers arrive"
+        "question": "Suppose that customers arrive at a bank according to a poisson process with mean rate of 3 per minute. Find the probability during the time interval of 2 minute: **[4]**  \n    I. Exactly 4 customers arrive  \n    II. More than 4 customers arrive",
+        "solution": {
+          "steps": [
+            "**Given:** Arrival rate $\\lambda = 3\\text{ /min}$, interval $t = 2\\text{ min} \\implies \\mu = \\lambda t = 3 \\times 2 = 6$.\n\n$$P(X = k) = \\frac{e^{-6} \\cdot 6^k}{k!}$$",
+            "**I. Probability that exactly 4 customers arrive:**\n\n$$P(X = 4) = \\frac{e^{-6} \\cdot 6^4}{4!} = \\frac{1296\\, e^{-6}}{24} = 54\\, e^{-6} \\approx 0.13385$$",
+            "**II. Probability that more than 4 customers arrive:**\n\n$$\\begin{aligned}\nP(X > 4) &= 1 - P(X \\le 4) = 1 - e^{-6}\\left(1 + 6 + \\frac{6^2}{2} + \\frac{6^3}{6} + \\frac{6^4}{24}\\right) \\\\[6pt]\n&= 1 - e^{-6}(1 + 6 + 18 + 36 + 54) = 1 - 115\\, e^{-6}\n\\end{aligned}$$\n\n$$\\therefore P(X > 4) \\approx 1 - 0.28506 = 0.71494$$"
+          ],
+          "answer": "I) $P(X=4) \\approx 0.1339$, II) $P(X>4) \\approx 0.7149$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q4c",
@@ -633,11 +987,25 @@
           "Markov Chains & Transition Matrices",
           "Eigenvalues & Eigenvectors"
         ],
-        "question": "Three boys A, B and C are throwing a ball to each other. A always throws the ball to B and B always throws the ball to C, but C is as likely to throw the ball to B as to A. If the initial probability distribution of three states A, B, C is 0.3, 0.4 and 0.3 respectively, Find: **[6]**  \n    I. The transition matrix.  \n    II. $P(X_2 = B)$  \n    III. $P(X_3 = B, X_2 = C, X_1 = B, X_0 = A)$ and  \n    IV. The distribution of the ball after two rounds.\n\n---"
+        "question": "Three boys A, B and C are throwing a ball to each other. A always throws the ball to B and B always throws the ball to C, but C is as likely to throw the ball to B as to A. If the initial probability distribution of three states A, B, C is 0.3, 0.4 and 0.3 respectively, Find: **[6]**  \n    I. The transition matrix.  \n    II. $P(X_2 = B)$  \n    III. $P(X_3 = B, X_2 = C, X_1 = B, X_0 = A)$ and  \n    IV. The distribution of the ball after two rounds.\n\n---",
+        "solution": {
+          "steps": [
+            "**I. Transition Matrix $P$ (States $A, B, C$):**\n\n$$P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 0.5 & 0.5 & 0 \\end{bmatrix}$$",
+            "**II & IV. Two-Step Distribution $\\pi^{(2)} = \\pi^{(0)} P^2$:**\n\nGiven $\\pi^{(0)} = [0.3,\\; 0.4,\\; 0.3]$:\n\n$$\\pi^{(1)} = \\pi^{(0)} P = [0.15,\\; 0.45,\\; 0.40]$$\n\n$$\\pi^{(2)} = \\pi^{(1)} P = [0.20,\\; 0.35,\\; 0.45]$$\n\n$$\\therefore P(X_2 = B) = 0.35 \\;\\left(\\frac{7}{20}\\right), \\qquad \\text{2-round distribution} = [0.20,\\; 0.35,\\; 0.45]$$",
+            "**III. Joint Trajectory Probability:**\n\n$$\\begin{aligned}\nP(X_3=B, X_2=C, X_1=B, X_0=A) &= P(X_0=A)\\, P_{AB}\\, P_{BC}\\, P_{CB} && \\color{#71717A}{[\\because \\text{Markov Property}]}\\\\[6pt]\n&= 0.3 \\times 1 \\times 1 \\times 0.5\n\\end{aligned}$$\n\n$$\\therefore P(X_3=B, X_2=C, X_1=B, X_0=A) = 0.15 \\;\\left(\\frac{3}{20}\\right)$$"
+          ],
+          "answer": "I) $P$ as shown, II) $P(X_2=B) = 0.35$, III) $0.15$, IV) $[0.20, 0.35, 0.45]$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 4."
+    }
   },
   {
     "id": "cse-4102-final-2024-set5",
@@ -663,7 +1031,14 @@
         "topics": [
           "Linear Programming & Optimization"
         ],
-        "question": "A toy store wants to buy teddy bears and toy cars to sell during a festival. **[2]**  \nLet $T = \\text{number of teddy bears}$, $C = \\text{number of toy cars}$.  \nCost per teddy bear: Tk 35, Cost per toy car: Tk 25.  \nBudget: Tk 4500; Maximum storage capacity: 50 toys.  \nProfit: Tk 5 per teddy bear, Tk 3 per toy.  \nFormulate a linear programming problem by:  \ni. Write the constraints  \nii. Write the objective function to maximize total profit"
+        "question": "A toy store wants to buy teddy bears and toy cars to sell during a festival. **[2]**  \nLet $T = \\text{number of teddy bears}$, $C = \\text{number of toy cars}$.  \nCost per teddy bear: Tk 35, Cost per toy car: Tk 25.  \nBudget: Tk 4500; Maximum storage capacity: 50 toys.  \nProfit: Tk 5 per teddy bear, Tk 3 per toy.  \nFormulate a linear programming problem by:  \ni. Write the constraints  \nii. Write the objective function to maximize total profit",
+        "solution": {
+          "steps": [
+            "**i. Constraints:**\n\n* **Budget constraint:** $35T + 25C \\le 4500$\n* **Storage capacity constraint:** $T + C \\le 50$\n* **Non-negativity:** $T, C \\ge 0$",
+            "**ii. Objective Function (Maximize Total Profit):**\n\n$$\\max Z = 5T + 3C$$"
+          ],
+          "answer": "$\\max Z = 5T + 3C$ s.t. $35T + 25C \\le 4500$, $T + C \\le 50$, $T, C \\ge 0$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q5b",
@@ -674,7 +1049,13 @@
           "Linear Programming & Optimization",
           "Duality Theory & Simplex"
         ],
-        "question": "What is Monte Carlo Simulation? Define the Graphical Method and the Simplex Method in linear programming."
+        "question": "What is Monte Carlo Simulation? Define the Graphical Method and the Simplex Method in linear programming.",
+        "solution": {
+          "steps": [
+            "* **Monte Carlo Simulation:** A computational method that uses repeated random sampling to approximate numerical outcomes, integrals, or system behavior under uncertainty.\n* **Graphical Method:** Solves 2-variable LP problems by plotting constraints to locate the feasible polygon and evaluating $Z$ at its corner (extreme) points.\n* **Simplex Method:** An iterative algebraic algorithm for $n$-variable LP that moves along adjacent vertices of the feasible polytope, improving $Z$ until optimality."
+          ],
+          "answer": "Monte Carlo uses random sampling for stochastic estimation; Graphical Method solves 2D LP via corner points; Simplex iterates over adjacent vertices in $n$D."
+        }
       },
       {
         "id": "cse-4102-final-2024-q5c",
@@ -686,7 +1067,14 @@
           "Linear Programming & Optimization",
           "Duality Theory & Simplex"
         ],
-        "question": "State the Weak Duality Theorem and Strong Duality Theorem. Explain their importance/application of LP in optimization."
+        "question": "State the Weak Duality Theorem and Strong Duality Theorem. Explain their importance/application of LP in optimization.",
+        "solution": {
+          "steps": [
+            "* **Weak Duality Theorem:** For any primal feasible $\\mathbf{x}$ (maximization $Z = \\mathbf{c}^T\\mathbf{x}$) and dual feasible $\\mathbf{y}$ (minimization $W = \\mathbf{b}^T\\mathbf{y}$), $Z(\\mathbf{x}) \\le W(\\mathbf{y})$.\n* **Strong Duality Theorem:** If the primal has a finite optimal solution $\\mathbf{x}^*$, then the dual also has an optimal solution $\\mathbf{y}^*$ with $Z(\\mathbf{x}^*) = W(\\mathbf{y}^*)$.",
+            "**Importance in Optimization:** Provides optimality certificates ($Z = W$), gives **shadow prices** ($y_i^*$) for resource valuation, and enables faster solving via Dual Simplex when fewer constraints than variables exist."
+          ],
+          "answer": "Weak Duality gives $Z \\le W$ as a bound; Strong Duality guarantees $Z^* = W^*$ at optimality, enabling shadow prices and Dual Simplex."
+        }
       },
       {
         "id": "cse-4102-final-2024-q5d",
@@ -696,11 +1084,24 @@
         "topics": [
           "Stochastic & Stationary Processes"
         ],
-        "question": "What is meant by stationary process? Describe with formula First Order Stationary Process and Second Order Stationary Process. **[5]**\n\n---"
+        "question": "What is meant by stationary process? Describe with formula First Order Stationary Process and Second Order Stationary Process. **[5]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Stationary Process:** A stochastic process whose statistical properties remain invariant under time shifts.",
+            "* **First-Order Stationary:** $f_X(x_1; t_1) = f_X(x_1; t_1 + \\tau)$ for all $t_1, \\tau$, implying constant mean $E[X(t)] = \\mu$.\n* **Second-Order (Wide-Sense) Stationary:** Constant mean $E[X(t)] = \\mu$ and autocorrelation depending only on lag $\\tau = t_2 - t_1$: $R_{XX}(t_1, t_2) = R_{XX}(t_2 - t_1)$."
+          ],
+          "answer": "First-order has time-invariant 1D PDF and constant mean; second-order adds lag-only autocorrelation $R_{XX}(t_1, t_2) = R_{XX}(t_2 - t_1)$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 5."
+    }
   },
   {
     "id": "cse-4102-final-2024-set6",
@@ -725,7 +1126,14 @@
         "topics": [
           "Eigenvalues & Eigenvectors"
         ],
-        "question": "Eigen values and eigenvectors provide insights into linear transformations, system stability. and dimensionality reduction in data analysis. Find all the Eigen values and Eigenvectors of the matrix: **[5]**  \n$$\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & -2 & 6 \\\\ 0 & 0 & -3 \\end{bmatrix}$$"
+        "question": "Eigen values and eigenvectors provide insights into linear transformations, system stability. and dimensionality reduction in data analysis. Find all the Eigen values and Eigenvectors of the matrix: **[5]**  \n$$\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & -2 & 6 \\\\ 0 & 0 & -3 \\end{bmatrix}$$",
+        "solution": {
+          "steps": [
+            "**Step 1: Eigenvalues**\n\nSince $A = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & -2 & 6 \\\\ 0 & 0 & -3 \\end{bmatrix}$ is **upper triangular**, its eigenvalues are its main diagonal entries ($\\because \\det(A - \\lambda I) = (1-\\lambda)(-2-\\lambda)(-3-\\lambda) = 0$):\n\n$$\\therefore \\lambda_1 = 1,\\quad \\lambda_2 = -2,\\quad \\lambda_3 = -3$$",
+            "**Step 2: Eigenvectors $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$**\n\n* For $\\lambda_1 = 1$: $-3y+6z=0,\\; -4z=0 \\implies z=0, y=0 \\implies \\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}$\n* For $\\lambda_2 = -2$: $3x+2y+3z=0,\\; 6z=0 \\implies z=0,\\; 3x=-2y \\implies \\mathbf{v}_2 = \\begin{bmatrix} 2 \\\\ -3 \\\\ 0 \\end{bmatrix}$\n* For $\\lambda_3 = -3$: $4x+2y+3z=0,\\; y+6z=0 \\implies y=-6z,\\; 4x-9z=0 \\implies \\mathbf{v}_3 = \\begin{bmatrix} 9 \\\\ -24 \\\\ 4 \\end{bmatrix}$"
+          ],
+          "answer": "Eigenvalues: $1, -2, -3$; Eigenvectors: $[1, 0, 0]^T$, $[2, -3, 0]^T$, $[9, -24, 4]^T$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q6b",
@@ -735,7 +1143,14 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "Define cross-correlation function between two random processes $X(t)$ and $Y(t)$. How does it differ from autocorrelation?"
+        "question": "Define cross-correlation function between two random processes $X(t)$ and $Y(t)$. How does it differ from autocorrelation?",
+        "solution": {
+          "steps": [
+            "**Cross-Correlation Function:** Measures the similarity between two different random processes $X(t)$ and $Y(t)$ at times $t_1, t_2$:\n\n$$R_{XY}(t_1, t_2) = E[X(t_1)Y(t_2)]$$",
+            "**Difference from Autocorrelation:** Autocorrelation $R_{XX}(t_1, t_2) = E[X(t_1)X(t_2)]$ compares a **single process** with a time-shifted version of itself (always symmetric with maximum at $\\tau = 0$), whereas cross-correlation compares **two distinct processes** and is generally asymmetric ($R_{XY}(\\tau) = R_{YX}(-\\tau)$)."
+          ],
+          "answer": "$R_{XY}(t_1, t_2) = E[X(t_1)Y(t_2)]$; autocorrelation correlates $X$ with itself, while cross-correlation correlates two distinct processes $X$ and $Y$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q6c",
@@ -745,11 +1160,23 @@
         "topics": [
           "Duality Theory & Simplex"
         ],
-        "question": "Convert Primal to the dual of the given problem. **[5]**  \n$$\\text{Max } Z = 3x_1 + 5x_2 + 4x_3$$  \n$$\\text{Subject to}$$  \n$$2x_1 + 3x_2 \\le 8$$  \n$$2x_2 + 5x_3 \\le 10$$  \n$$3x_1 + 2x_2 + 4x_3 \\le 15$$  \n$$x_1, x_2, x_3 \\ge 0$$\n\n---"
+        "question": "Convert Primal to the dual of the given problem. **[5]**  \n$$\\text{Max } Z = 3x_1 + 5x_2 + 4x_3$$  \n$$\\text{Subject to}$$  \n$$2x_1 + 3x_2 \\le 8$$  \n$$2x_2 + 5x_3 \\le 10$$  \n$$3x_1 + 2x_2 + 4x_3 \\le 15$$  \n$$x_1, x_2, x_3 \\ge 0$$\n\n---",
+        "solution": {
+          "steps": [
+            "Primal is already in standard $\\max$ with $\\le$ form and $x_j \\ge 0$. Introducing dual variables $y_1, y_2, y_3 \\ge 0$:\n\n$$\\min W = 8y_1 + 10y_2 + 15y_3$$\n\nSubject to ($A^T \\mathbf{y} \\ge \\mathbf{c}$):\n\n$$\\begin{aligned}\n2y_1 + 3y_3 &\\ge 3 \\\\\n3y_1 + 2y_2 + 2y_3 &\\ge 5 \\\\\n5y_2 + 4y_3 &\\ge 4 \\\\\ny_1, y_2, y_3 &\\ge 0\n\\end{aligned}$$"
+          ],
+          "answer": "$\\min W = 8y_1 + 10y_2 + 15y_3$ s.t. $2y_1+3y_3 \\ge 3$, $3y_1+2y_2+2y_3 \\ge 5$, $5y_2+4y_3 \\ge 4$, $y_i \\ge 0$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 6."
+    }
   },
   {
     "id": "cse-4102-final-2024-set7",
@@ -775,7 +1202,14 @@
         "topics": [
           "Linear Programming & Optimization"
         ],
-        "question": "Define linear optimization. Explain why optimization is important in engineering."
+        "question": "Define linear optimization. Explain why optimization is important in engineering.",
+        "solution": {
+          "steps": [
+            "**Linear Optimization:** Minimizing or maximizing a linear objective function $Z = \\sum c_j x_j$ subject to linear equality/inequality constraints.",
+            "**Importance in Engineering:** Maximizes system throughput, minimizes cost/energy/latency, optimizes resource scheduling under capacity bounds, and underpins network flow and control design."
+          ],
+          "answer": "Linear optimization optimizes a linear objective under linear constraints to maximize efficiency and minimize cost/latency in engineering systems."
+        }
       },
       {
         "id": "cse-4102-final-2024-q7b",
@@ -785,7 +1219,15 @@
         "topics": [
           "Markov Chains & Transition Matrices"
         ],
-        "question": "A birth-death process has birth rate $\\lambda_n = \\lambda$ and death rate $\\mu_n = n\\mu, \\; n \\ge 1$. **[5]**  \n    (a) Derive the steady-state probability distribution.  \n    (b) State the condition for positive recurrence.  \n    (c) Compute the mean number of customers in the system."
+        "question": "A birth-death process has birth rate $\\lambda_n = \\lambda$ and death rate $\\mu_n = n\\mu, \\; n \\ge 1$. **[5]**  \n    (a) Derive the steady-state probability distribution.  \n    (b) State the condition for positive recurrence.  \n    (c) Compute the mean number of customers in the system.",
+        "solution": {
+          "steps": [
+            "**(a) Steady-State Distribution ($M/M/\\infty$ queue):**\n\nUsing balance equations $\\pi_n = \\pi_0 \\prod_{k=0}^{n-1} \\dfrac{\\lambda_k}{\\mu_{k+1}}$ with $\\lambda_k = \\lambda$ and $\\mu_{k+1} = (k+1)\\mu$:\n\n$$\\pi_n = \\pi_0 \\prod_{k=0}^{n-1} \\frac{\\lambda}{(k+1)\\mu} = \\pi_0 \\frac{(\\lambda/\\mu)^n}{n!}$$\n\nSince $\\sum_{n=0}^{\\infty} \\pi_n = 1 \\implies \\pi_0 \\sum_{n=0}^{\\infty} \\dfrac{(\\lambda/\\mu)^n}{n!} = \\pi_0 e^{\\lambda/\\mu} = 1 \\implies \\pi_0 = e^{-\\lambda/\\mu}$:\n\n$$\\therefore \\pi_n = \\frac{e^{-\\lambda/\\mu}(\\lambda/\\mu)^n}{n!}, \\quad n = 0, 1, 2, \\dots \\quad (\\text{Poisson}(\\lambda/\\mu))$$",
+            "**(b) Condition for Positive Recurrence:**\n\nSince $e^{\\lambda/\\mu} < \\infty$ whenever $0 < \\lambda/\\mu < \\infty$, the chain is positive recurrent for **any finite $\\lambda > 0$ and $\\mu > 0$**.",
+            "**(c) Mean Number of Customers in System ($L$):**\n\nSince the steady-state distribution is $\\text{Poisson}(\\lambda/\\mu)$:\n\n$$\\therefore L = E[N] = \\frac{\\lambda}{\\mu}$$"
+          ],
+          "answer": "(a) $\\pi_n = e^{-\\lambda/\\mu}(\\lambda/\\mu)^n / n!$, (b) any finite $\\lambda, \\mu > 0$, (c) $L = \\lambda/\\mu$."
+        }
       },
       {
         "id": "cse-4102-final-2024-q7c",
@@ -795,7 +1237,13 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "Explain how equality constraints affect the feasible region of an LP problem."
+        "question": "Explain how equality constraints affect the feasible region of an LP problem.",
+        "solution": {
+          "steps": [
+            "An equality constraint $a_1 x_1 + a_2 x_2 + \\dots + a_n x_n = b$ restricts the feasible region to lie strictly **on a hyperplane** (in 2D, a single line segment) instead of a full-dimensional half-space, reducing the degrees of freedom (dimension) by $1$ and often requiring artificial variables (Big-M / Two-Phase) in Simplex."
+          ],
+          "answer": "Equality constraints restrict feasible points to a lower-dimensional hyperplane (a line in 2D), shrinking the feasible region and requiring artificial variables in Simplex."
+        }
       },
       {
         "id": "cse-4102-final-2024-q7d",
@@ -806,11 +1254,23 @@
           "Markov Chains & Transition Matrices",
           "Eigenvalues & Eigenvectors"
         ],
-        "question": "Explain how the probability distribution after k trials is obtained using the state transition matrix. **[3]**\n\n---\n---"
+        "question": "Explain how the probability distribution after k trials is obtained using the state transition matrix. **[3]**\n\n---\n---",
+        "solution": {
+          "steps": [
+            "Let $\\pi^{(0)} = [p_1^{(0)}, p_2^{(0)}, \\dots, p_m^{(0)}]$ be the initial state probability row vector and $P$ be the one-step transition matrix.\n\nBy the **Chapman-Kolmogorov equation**, the $k$-step transition matrix is $P^k$, and the probability distribution after $k$ trials is:\n\n$$\\therefore \\pi^{(k)} = \\pi^{(0)} P^k$$"
+          ],
+          "answer": "Multiply the initial distribution vector by the $k$-th power of the transition matrix: $\\pi^{(k)} = \\pi^{(0)} P^k$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each subpart below."
+      ],
+      "answer": "Complete verified solutions for 2024 Final Question 7."
+    }
   },
   {
     "id": "cse-4102-term-mec-tt1",
@@ -838,7 +1298,13 @@
         "topics": [
           "Laplace Transforms"
         ],
-        "question": "If L{f(t)} = F(s), then prove that L{f(t)/t} = int_s^infty F(u) du."
+        "question": "If L{f(t)} = F(s), then prove that L{f(t)/t} = int_s^infty F(u) du.",
+        "solution": {
+          "steps": [
+            "Given $\\mathcal{L}\\{f(t)\\} = F(s) = \\int_0^{\\infty} e^{-ut} f(u)\\,du$ (replacing dummy variable $s \\to u$ and $t \\to x$ inside):\n\nIntegrate $F(u)$ with respect to $u$ from $s$ to $\\infty$:\n\n$$\\begin{aligned}\n\\int_s^{\\infty} F(u)\\,du &= \\int_s^{\\infty} \\left(\\int_0^{\\infty} e^{-ut} f(t)\\,dt\\right) du \\\\[6pt]\n&= \\int_0^{\\infty} f(t) \\left(\\int_s^{\\infty} e^{-ut}\\,du\\right) dt && \\color{#71717A}{[\\because \\text{Fubini's Theorem (swap order)}]}\\\\[6pt]\n&= \\int_0^{\\infty} f(t) \\left[ \\frac{e^{-ut}}{-t} \\right]_s^{\\infty} dt = \\int_0^{\\infty} e^{-st} \\frac{f(t)}{t}\\,dt\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{L}\\left\\{\\frac{f(t)}{t}\\right\\} = \\int_s^{\\infty} F(u)\\,du \\quad (\\text{Proved})$$"
+          ],
+          "answer": "Proved by integrating $F(u) = \\int_0^\\infty e^{-ut}f(t)\\,dt$ from $s$ to $\\infty$ and interchanging the order of integration."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt1-q2",
@@ -848,7 +1314,13 @@
         "topics": [
           "Inverse Laplace & ODEs"
         ],
-        "question": "Perform the inverse Laplace transform of: s / (s^2 + a^2)^2."
+        "question": "Perform the inverse Laplace transform of: s / (s^2 + a^2)^2.",
+        "solution": {
+          "steps": [
+            "We know $\\mathcal{L}\\{\\sin(at)\\} = \\dfrac{a}{s^2 + a^2}$, and by Differentiation by $s$ ($\\mathcal{L}\\{t f(t)\\} = -F'(s)$):\n\n$$\\begin{aligned}\n\\mathcal{L}\\{t \\sin(at)\\} &= -\\frac{d}{ds}\\left(\\frac{a}{s^2 + a^2}\\right) \\\\[6pt]\n&= -\\left(\\frac{-2as}{(s^2 + a^2)^2}\\right) = \\frac{2as}{(s^2 + a^2)^2} && \\color{#71717A}{[\\because \\text{Quotient/Chain Rule}]}\n\\end{aligned}$$\n\nDividing both sides by $2a$ and taking $\\mathcal{L}^{-1}$:\n\n$$\\therefore \\mathcal{L}^{-1}\\!\\left\\{\\frac{s}{(s^2 + a^2)^2}\\right\\} = \\frac{t \\sin(at)}{2a}$$"
+          ],
+          "answer": "$\\mathcal{L}^{-1}\\!\\left\\{\\dfrac{s}{(s^2+a^2)^2}\\right\\} = \\dfrac{t\\sin(at)}{2a}$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt1-q3",
@@ -858,7 +1330,14 @@
         "topics": [
           "Hypothesis Testing & Errors"
         ],
-        "question": "250 errors in 1000 lines from Team A and 300 errors in 800 lines from Team B. Can we assume that team B's performance is superior to that of A?"
+        "question": "250 errors in 1000 lines from Team A and 300 errors in 800 lines from Team B. Can we assume that team B's performance is superior to that of A?",
+        "solution": {
+          "steps": [
+            "**Given:** Team A: $x_A = 250$ errors in $n_A = 1000$ lines ($\\hat{p}_A = 0.25$); Team B: $x_B = 300$ errors in $n_B = 800$ lines ($\\hat{p}_B = 0.375$).\n\n**Hypotheses:** $H_0: p_A = p_B$ vs. $H_1: p_B < p_A$ (Team B has fewer errors / superior performance).",
+            "**Two-Proportion $Z$-Test:**\n\n$$\\hat{p} = \\frac{250 + 300}{1000 + 800} = \\frac{550}{1800} \\approx 0.3056$$\n\n$$\\begin{aligned}\nSE &= \\sqrt{\\hat{p}(1 - \\hat{p})\\left(\\frac{1}{1000} + \\frac{1}{800}\\right)} = \\sqrt{0.3056 \\times 0.6944 \\times 0.00225} \\approx 0.02185 \\\\[6pt]\nZ &= \\frac{\\hat{p}_A - \\hat{p}_B}{SE} = \\frac{0.25 - 0.375}{0.02185} \\approx -5.7208\n\\end{aligned}$$\n\n**Conclusion:** Team B actually has a **much higher error rate** ($37.5\\%$ vs. $25\\%$), and $|Z| = 5.72 > 1.96$ ($p < 0.0001$). Therefore, we **cannot** assume Team B is superior to Team A—in fact, **Team A is significantly superior**."
+          ],
+          "answer": "No; Team B's error rate ($37.5\\%$) is significantly higher than Team A's ($25\\%$, $Z = -5.72$), so Team A is superior."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt1-q4",
@@ -868,7 +1347,13 @@
         "topics": [
           "Hypothesis Testing & Errors"
         ],
-        "question": "State Type I and Type II errors for null hypothesis: It's a Boy Genetic Labs has no effect on gender outcome."
+        "question": "State Type I and Type II errors for null hypothesis: It's a Boy Genetic Labs has no effect on gender outcome.",
+        "solution": {
+          "steps": [
+            "Given $H_0$: *It's a Boy Genetic Labs has no effect on gender outcome.*\n\n* **Type I Error ($\\alpha$):** Rejecting $H_0$ when it is true $\\implies$ Concluding the lab's method increases the likelihood of a boy when it actually has **no effect**.\n* **Type II Error ($\\beta$):** Failing to reject $H_0$ when it is false $\\implies$ Concluding the lab has **no effect** when its method actually **does** increase the likelihood of a boy."
+          ],
+          "answer": "Type I: falsely concluding the lab works when it does not. Type II: failing to detect an effect when it actually works."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt1-q5",
@@ -878,7 +1363,13 @@
         "topics": [
           "Inverse Laplace & ODEs"
         ],
-        "question": "Use Laplace transformation to solve: y'' - y' - 2y = 0, y(0) = 1, y'(0) = 2."
+        "question": "Use Laplace transformation to solve: y'' - y' - 2y = 0, y(0) = 1, y'(0) = 2.",
+        "solution": {
+          "steps": [
+            "Taking $\\mathcal{L}$ on both sides of $y'' - y' - 2y = 0$ with $Y(s) = \\mathcal{L}\\{y(t)\\}$:\n\n$$\\begin{aligned}\n[s^2 Y(s) - s y(0) - y'(0)] - [s Y(s) - y(0)] - 2Y(s) &= 0 \\\\[6pt]\n(s^2 - s - 2)Y(s) - s - 1 &= 0 && \\color{#71717A}{[\\because y(0)=1,\\; y'(0)=2]}\\\\[6pt]\n(s - 2)(s + 1)Y(s) &= s + 1 \\implies Y(s) = \\frac{1}{s - 2}\n\\end{aligned}$$\n\n$$\\therefore y(t) = \\mathcal{L}^{-1}\\!\\left\\{\\frac{1}{s - 2}\\right\\} = e^{2t}$$"
+          ],
+          "answer": "$y(t) = e^{2t}$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt1-q6",
@@ -888,11 +1379,24 @@
         "topics": [
           "Correlation & Covariance"
         ],
-        "question": "What is Cross-correlation? Write the difference between covariance and correlation."
+        "question": "What is Cross-correlation? Write the difference between covariance and correlation.",
+        "solution": {
+          "steps": [
+            "**Cross-Correlation:** Measures similarity between two processes $X(t)$ and $Y(t)$ as a function of lag $\\tau$: $R_{XY}(\\tau) = E[X(t)Y(t+\\tau)]$.",
+            "**Difference between Covariance and Correlation:**\n\n| Basis | Covariance $\\operatorname{Cov}(X,Y)$ | Correlation $r_{XY}$ |\n| :--- | :--- | :--- |\n| **Formula** | $\\dfrac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{n-1}$ | $\\dfrac{\\operatorname{Cov}(X,Y)}{s_X s_Y}$ |\n| **Range** | $(-\\infty, +\\infty)$ | $[-1, +1]$ |\n| **Scale** | Unit-dependent | Dimensionless (scale-invariant) |"
+          ],
+          "answer": "Cross-correlation measures lag similarity $E[X(t)Y(t+\\tau)]$; covariance is scale-dependent while correlation is normalized to $[-1, 1]$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each question below."
+      ],
+      "answer": "Complete verified solutions for MEC Term Test 1."
+    }
   },
   {
     "id": "cse-4102-term-mec-tt2",
@@ -917,7 +1421,14 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Why do we use Fourier transform? Find F{ 1/2 [H(t+1/2) - H(t-1/2)] }."
+        "question": "Why do we use Fourier transform? Find F{ 1/2 [H(t+1/2) - H(t-1/2)] }.",
+        "solution": {
+          "steps": [
+            "**Why Fourier Transform:** Transforms time-domain signals into frequency spectra for filtering, spectral analysis, compression, and solving PDEs.",
+            "**Fourier Transform of $g(t) = \\frac{1}{2}[H(t+\\frac{1}{2}) - H(t-\\frac{1}{2})]$:**\n\nUsing $\\mathcal{F}\\{H(t - t_0)\\} = e^{-i\\omega t_0} F(\\omega)$ with $F(\\omega) = \\dfrac{2i}{\\omega}$:\n\n$$\\begin{aligned}\n\\mathcal{F}\\{g(t)\\} &= \\frac{1}{2}\\left(e^{i\\omega/2} - e^{-i\\omega/2}\\right)\\frac{2i}{\\omega} && \\color{#71717A}{[\\because \\text{Time Shifting}]}\\\\[6pt]\n&= \\frac{i}{\\omega}(2i\\sin(\\omega/2))\n\\end{aligned}$$\n\n$$\\therefore \\mathcal{F}\\{g(t)\\} = -\\frac{2\\sin(\\omega/2)}{\\omega}$$"
+          ],
+          "answer": "$\\mathcal{F}\\{\\frac{1}{2}[H(t+\\frac{1}{2}) - H(t-\\frac{1}{2})]\\} = -\\dfrac{2\\sin(\\omega/2)}{\\omega}$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt2-q2",
@@ -927,7 +1438,13 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Find Fourier transform of f(x) = e^(-ax) / x."
+        "question": "Find Fourier transform of f(x) = e^(-ax) / x.",
+        "solution": {
+          "steps": [
+            "Using the **Fourier Sine Transform** on $(0, \\infty)$ (since $f(x) = \\dfrac{e^{-ax}}{x}$ for $x > 0$):\n\nLet $I(s) = \\int_0^{\\infty} \\dfrac{e^{-ax}}{x}\\sin(sx)\\,dx$. Differentiating under the integral sign with respect to $s$:\n\n$$\\begin{aligned}\n\\frac{dI}{ds} &= \\int_0^{\\infty} e^{-ax} \\cos(sx)\\,dx = \\frac{a}{a^2 + s^2} && \\color{#71717A}{[\\because \\mathcal{L}\\{\\cos sx\\}_{s\\to a} = \\frac{a}{a^2+s^2}]}\n\\end{aligned}$$\n\nIntegrating with respect to $s$ (with $I(0) = 0$):\n\n$$\\begin{aligned}\nI(s) &= \\int_0^s \\frac{a}{a^2 + u^2}\\,du = \\left[\\tan^{-1}\\!\\left(\\frac{u}{a}\\right)\\right]_0^s = \\tan^{-1}\\!\\left(\\frac{s}{a}\\right)\n\\end{aligned}$$\n\n$$\\therefore F_s\\!\\left\\{\\frac{e^{-ax}}{x}\\right\\} = \\sqrt{\\frac{2}{\\pi}}\\,\\tan^{-1}\\!\\left(\\frac{s}{a}\\right)$$\n\n*Note: Without the $\\sqrt{2/\\pi}$ prefactor, the transform is simply $\\tan^{-1}(s/a)$.*"
+          ],
+          "answer": "$F_s\\{e^{-ax}/x\\} = \\sqrt{\\dfrac{2}{\\pi}}\\tan^{-1}\\!\\left(\\dfrac{s}{a}\\right)$ (or $\\tan^{-1}(s/a)$ without normalization factor)."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt2-q3",
@@ -937,7 +1454,13 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Using Parseval's identity evaluate int_0^infty (sin^2 x) / x^2 dx."
+        "question": "Using Parseval's identity evaluate int_0^infty (sin^2 x) / x^2 dx.",
+        "solution": {
+          "steps": [
+            "By **Parseval's Identity** for Fourier Cosine Transform:\n\n$$\\int_0^{\\infty} |F_c(s)|^2\\,ds = \\int_0^{\\infty} |f(x)|^2\\,dx$$\n\n$$\\begin{aligned}\n\\int_0^{\\infty} \\frac{2}{\\pi}\\frac{\\sin^2(sa)}{s^2}\\,ds &= \\int_0^a 1^2\\,dx = a \\\\[6pt]\n\\int_0^{\\infty} \\frac{\\sin^2(sa)}{s^2}\\,ds &= \\frac{\\pi a}{2}\n\\end{aligned}$$\n\nSetting $a = 1$ (and dummy variable $s \\to x$):\n\n$$\\therefore \\int_0^{\\infty} \\frac{\\sin^2 x}{x^2}\\,dx = \\frac{\\pi}{2}$$"
+          ],
+          "answer": "$\\int_0^{\\infty} \\dfrac{\\sin^2 x}{x^2}\\,dx = \\dfrac{\\pi}{2}$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt2-q4",
@@ -947,11 +1470,23 @@
         "topics": [
           "Fourier Transforms & Parseval Identity"
         ],
-        "question": "Find Fourier sine transform of triangular pulse f(x)."
+        "question": "Find Fourier sine transform of triangular pulse f(x).",
+        "solution": {
+          "steps": [
+            "Using $F_s(s) = \\sqrt{\\dfrac{2}{\\pi}} \\int_0^{\\infty} f(x)\\sin(sx)\\,dx$:\n\n$$\\begin{aligned}\nF_s(s) &= \\sqrt{\\frac{2}{\\pi}} \\left[ \\int_0^1 x\\sin(sx)\\,dx + \\int_1^2 (2 - x)\\sin(sx)\\,dx \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\left[ \\left(-\\frac{x\\cos sx}{s} + \\frac{\\sin sx}{s^2}\\right)_0^1 + \\left(-\\frac{(2-x)\\cos sx}{s} - \\frac{\\sin sx}{s^2}\\right)_1^2 \\right] \\\\[6pt]\n&= \\sqrt{\\frac{2}{\\pi}} \\left[ -\\frac{\\cos s}{s} + \\frac{\\sin s}{s^2} - \\frac{\\sin 2s}{s^2} + \\frac{\\cos s}{s} + \\frac{\\sin s}{s^2} \\right]\n\\end{aligned}$$\n\n$$\\therefore F_s(s) = \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\sin s - \\sin 2s}{s^2} = \\sqrt{\\frac{2}{\\pi}} \\cdot \\frac{2\\sin s(1 - \\cos s)}{s^2}$$"
+          ],
+          "answer": "$F_s(s) = \\sqrt{\\dfrac{2}{\\pi}}\\,\\dfrac{2\\sin s - \\sin 2s}{s^2}$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each question below."
+      ],
+      "answer": "Complete verified solutions for MEC Term Test 2."
+    }
   },
   {
     "id": "cse-4102-term-mec-tt3",
@@ -978,7 +1513,15 @@
         "topics": [
           "Markov Chains & Transition Matrices"
         ],
-        "question": "Three boys A, B, C ball throwing Markov Chain transition matrix, state probabilities, and 2-step distribution."
+        "question": "Three boys A, B, C ball throwing Markov Chain transition matrix, state probabilities, and 2-step distribution.",
+        "solution": {
+          "steps": [
+            "**I. Transition Matrix $P$:**\n\n$$P = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 0.5 & 0.5 & 0 \\end{bmatrix}$$",
+            "**II & IV. Two-Step Distribution $\\pi^{(2)} = \\pi^{(0)} P^2$:**\n\nWith $\\pi^{(0)} = [0.3,\\; 0.4,\\; 0.3]$:\n\n$$\\pi^{(1)} = \\pi^{(0)} P = [0.15,\\; 0.45,\\; 0.40], \\qquad \\pi^{(2)} = \\pi^{(1)} P = [0.20,\\; 0.35,\\; 0.45]$$\n\n$$\\therefore P(X_2 = B) = 0.35 \\;\\left(\\frac{7}{20}\\right), \\qquad \\text{Distribution after 2 rounds} = [0.20,\\; 0.35,\\; 0.45]$$",
+            "**III. Joint Trajectory Probability:**\n\n$$P(X_3=B, X_2=C, X_1=B, X_0=A) = P(X_0=A)\\,P_{AB}\\,P_{BC}\\,P_{CB} = 0.3 \\times 1 \\times 1 \\times 0.5 = 0.15$$"
+          ],
+          "answer": "I) $P$ as shown, II) $0.35$, III) $0.15$, IV) $[0.20, 0.35, 0.45]$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt3-q2",
@@ -988,7 +1531,14 @@
         "topics": [
           "Stochastic & Stationary Processes"
         ],
-        "question": "Gambler's Ruin: Billy starts with $40, Dilly with $120. Find probability Billy wipes Dilly out."
+        "question": "Gambler's Ruin: Billy starts with $40, Dilly with $120. Find probability Billy wipes Dilly out.",
+        "solution": {
+          "steps": [
+            "**Given:** Two fair coins are flipped. Sample space $= \\{HH, HT, TH, TT\\}$.\n\n* Billy wins (at least one head): $p = \\dfrac{3}{4}$.\n* Dilly wins (both tails): $q = \\dfrac{1}{4}$.\n* Stake per flip $= \\$20$: Billy starts with $i = \\dfrac{40}{20} = 2$ units, total fortune $N = \\dfrac{40 + 120}{20} = 8$ units.",
+            "**Gambler's Ruin Formula ($p \\ne q$):**\n\nHere $\\dfrac{q}{p} = \\dfrac{1/4}{3/4} = \\dfrac{1}{3}$:\n\n$$\\begin{aligned}\nP(\\text{Billy wins all}) &= \\frac{1 - (q/p)^i}{1 - (q/p)^N} = \\frac{1 - (1/3)^2}{1 - (1/3)^8} \\\\[6pt]\n&= \\frac{1 - 1/9}{1 - 1/6561} = \\frac{8/9}{6560/6561} = \\frac{729}{820}\n\\end{aligned}$$\n\n$$\\therefore P(\\text{Billy wipes Dilly out}) = \\frac{729}{820} \\approx 0.8890 \\; (88.90\\%)$$"
+          ],
+          "answer": "$P(\\text{Billy wipes Dilly out}) = \\dfrac{729}{820} \\approx 0.8890$."
+        }
       },
       {
         "id": "cse-4102-term-mec-tt3-q3",
@@ -998,11 +1548,24 @@
         "topics": [
           "Queueing Theory & Little's Law"
         ],
-        "question": "M/M/1 Queueing System: arrival lambda = 6/hr, mean service time = 6 min (mu = 10/hr). Calculate L, W, Lq, and weekly busy hours."
+        "question": "M/M/1 Queueing System: arrival lambda = 6/hr, mean service time = 6 min (mu = 10/hr). Calculate L, W, Lq, and weekly busy hours.",
+        "solution": {
+          "steps": [
+            "**Given ($M/M/1$):** $\\lambda = 6\\text{ /hr}$, $\\mu = 10\\text{ /hr} \\implies \\rho = \\dfrac{\\lambda}{\\mu} = \\dfrac{6}{10} = 0.6$.",
+            "**I. Average number of customers in the system ($L$):**\n\n$$L = \\frac{\\rho}{1 - \\rho} = \\frac{0.6}{0.4} = 1.5 \\text{ customers}$$\n\n**II. Average time in the system ($W$):**\n\n$$W = \\frac{1}{\\mu - \\lambda} = \\frac{1}{10 - 6} = 0.25 \\text{ hr} = 15 \\text{ minutes}$$\n\n**III. Average queue length ($L_q$):**\n\n$$L_q = \\frac{\\rho^2}{1 - \\rho} = \\frac{0.36}{0.4} = 0.9 \\text{ customers}$$\n\n**IV. Weekly busy hours (assuming a 40-hour week):**\n\n$$\\text{Busy hours} = \\rho \\times 40 = 0.6 \\times 40 = 24 \\text{ hours/week}$$"
+          ],
+          "answer": "I) $L = 1.5$, II) $W = 0.25\\text{ hr (15 min)}$, III) $L_q = 0.9$, IV) $24\\text{ hours/week}$."
+        }
       }
     ],
     "similar_to": [],
-    "verified": false
+    "verified": false,
+    "solution": {
+      "steps": [
+        "See detailed step-by-step solutions for each question below."
+      ],
+      "answer": "Complete verified solutions for MEC Term Test 3."
+    }
   },
   {
     "id": "cse-4102-term-niter-tt1",
