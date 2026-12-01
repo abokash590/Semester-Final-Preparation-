@@ -437,7 +437,11 @@
       </div>
 
       <!-- KPI Summary Grid -->
-      <div class="admin-kpi-grid admin-kpi-grid-5">
+      <div class="admin-kpi-grid admin-kpi-grid-6">
+        <div class="admin-kpi-card admin-kpi-card-online">
+          <span class="admin-kpi-label"><span class="admin-live-dot" aria-hidden="true"></span>Online Now</span>
+          <strong class="admin-kpi-value" id="adminOnlineNowCount">0</strong>
+        </div>
         <div class="admin-kpi-card">
           <span class="admin-kpi-label">Total Users</span>
           <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
@@ -477,6 +481,7 @@
         </div>
         <div class="admin-status-pills" id="adminStatusPills" role="group" aria-label="Filter by user status">
           <button type="button" class="admin-status-pill active" onclick="app.setAdminStatusFilter('all', this)">All</button>
+          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('online', this)">Online</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
         </div>

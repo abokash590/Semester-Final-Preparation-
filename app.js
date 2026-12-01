@@ -56,6 +56,10 @@ class CodexApp {
     this._adminUsersCache = [];
     this._adminStatusFilter = "all";
     this._userDocUnsub = null;
+    this._adminUsersUnsub = null;
+    this._presenceTimer = null;
+    this._onlineTickTimer = null;
+    this._presenceListenersBound = false;
     this._wastedTimer = null;
     this._wastedBannerTimer = null;
     this._solutionHtmlCache = {};
@@ -86,6 +90,7 @@ class CodexApp {
       adminDashboardSection: document.getElementById("adminDashboardSection"),
       wastedCourseOverlay: document.getElementById("wastedCourseOverlay"),
       adminUsersList: document.getElementById("adminUsersList"),
+      adminOnlineNowCount: document.getElementById("adminOnlineNowCount"),
       adminUsersCount: document.getElementById("adminUsersCount"),
       adminActiveTodayCount: document.getElementById("adminActiveTodayCount"),
       adminTotalLoginsCount: document.getElementById("adminTotalLoginsCount"),
@@ -390,6 +395,7 @@ class CodexApp {
           this.syncOpenSolutionDrawers();
           this.saveUserToFirestore(user);
           this.watchCurrentUserBanStatus(user);
+          this.startPresenceTracking();
           this.closeLoginPromptModal(false);
           if (this._pendingCourseCode) {
             const pending = this._pendingCourseCode;
@@ -397,6 +403,7 @@ class CodexApp {
             this.enterCourse(pending);
           }
         } else {
+          this.stopPresenceTracking(false);
           this.currentUser = null;
           if (resolveAuthReady) {
             resolveAuthReady();
@@ -449,6 +456,8 @@ class CodexApp {
   async signOut() {
     if (!this._auth) return;
     try {
+      await this.sendPresenceHeartbeat(false);
+      this.stopPresenceTracking(false);
       await this._auth.signOut();
     } catch (err) {
       console.error("Sign-out error:", err);
@@ -483,9 +492,76 @@ class CodexApp {
     try {
       await this._db.collection("users").doc(this.currentUser.uid).set({
         lastCourse: courseCode,
+        currentPage: courseCode,
+        isOnline: true,
+        lastHeartbeat: firebase.firestore.FieldValue.serverTimestamp(),
         lastActive: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
     } catch { }
+  }
+
+  getCurrentPageLabel() {
+    if (this.dom.adminDashboardSection && !this.dom.adminDashboardSection.hidden) {
+      return "Admin";
+    }
+    if (this.isHomeActive) {
+      return "Home";
+    }
+    return this.activeCourse?.code || "Course";
+  }
+
+  async sendPresenceHeartbeat(isOnline = true) {
+    if (!this._db || !this.currentUser) return;
+    try {
+      await this._db.collection("users").doc(this.currentUser.uid).set({
+        isOnline: Boolean(isOnline),
+        currentPage: this.getCurrentPageLabel(),
+        lastHeartbeat: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    } catch { }
+  }
+
+  startPresenceTracking() {
+    if (this._presenceTimer) {
+      clearInterval(this._presenceTimer);
+      this._presenceTimer = null;
+    }
+    if (document.visibilityState === "visible") {
+      this.sendPresenceHeartbeat(true);
+    }
+    this._presenceTimer = setInterval(() => {
+      if (this.currentUser && document.visibilityState === "visible") {
+        this.sendPresenceHeartbeat(true);
+      }
+    }, 40000);
+
+    if (!this._presenceListenersBound) {
+      this._presenceListenersBound = true;
+      document.addEventListener("visibilitychange", () => {
+        if (!this.currentUser) return;
+        this.sendPresenceHeartbeat(document.visibilityState === "visible");
+      });
+      window.addEventListener("pagehide", () => {
+        if (this.currentUser) {
+          this.sendPresenceHeartbeat(false);
+        }
+      });
+    }
+  }
+
+  stopPresenceTracking(markOffline = true) {
+    if (this._presenceTimer) {
+      clearInterval(this._presenceTimer);
+      this._presenceTimer = null;
+    }
+    if (markOffline && this.currentUser) {
+      this.sendPresenceHeartbeat(false);
+    }
+  }
+
+  isUserOnline(u) {
+    if (!u || !u.isOnline || !u.lastHeartbeatMs) return false;
+    return (Date.now() - u.lastHeartbeatMs) <= 95000;
   }
 
   escapeAuthText(str) {
@@ -627,6 +703,7 @@ class CodexApp {
 
   openAdminDashboard(updateHistory = true) {
     if (!this.isAdminUser() || !this.dom.adminDashboardSection) return;
+    this.stopAdminDashboardListeners();
     this.clearWastedEffect();
     this.isHomeActive = false;
     document.documentElement.classList.remove("direct-course-route");
@@ -641,7 +718,19 @@ class CodexApp {
       history.pushState(null, "", window.location.pathname + "#admin");
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+    this.sendPresenceHeartbeat(true);
     this.loadAdminUsers();
+  }
+
+  stopAdminDashboardListeners() {
+    if (this._adminUsersUnsub) {
+      this._adminUsersUnsub();
+      this._adminUsersUnsub = null;
+    }
+    if (this._onlineTickTimer) {
+      clearInterval(this._onlineTickTimer);
+      this._onlineTickTimer = null;
+    }
   }
 
   setAdminStatusFilter(status, btnEl) {
@@ -651,11 +740,12 @@ class CodexApp {
     this.renderAdminUsersList();
   }
 
-  async loadAdminUsers() {
+  loadAdminUsers() {
     if (!this._db || !this.isAdminUser() || !this.dom.adminUsersList) return;
-    this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">Loading dashboard data...</p>`;
-    try {
-      const snap = await this._db.collection("users").orderBy("lastLogin", "desc").get();
+    this.stopAdminDashboardListeners();
+    this.dom.adminUsersList.innerHTML = `<p class="admin-loading-text">Loading live dashboard data...</p>`;
+
+    this._adminUsersUnsub = this._db.collection("users").orderBy("lastLogin", "desc").onSnapshot((snap) => {
       this._adminUsersCache = [];
       snap.forEach(doc => {
         const u = doc.data() || {};
@@ -666,8 +756,11 @@ class CodexApp {
           photoURL: u.photoURL || "assets/avatar_clean.webp",
           loginCount: Number(u.loginCount || 1),
           lastCourse: u.lastCourse || "-",
+          currentPage: u.currentPage || "-",
           device: u.device || "Unknown",
           banned: Boolean(u.banned),
+          isOnline: Boolean(u.isOnline),
+          lastHeartbeatMs: u.lastHeartbeat?.toMillis ? u.lastHeartbeat.toMillis() : 0,
           firstLoginMs: u.firstLogin?.toMillis ? u.firstLogin.toMillis() : 0,
           firstLoginDate: u.firstLogin?.toDate ? u.firstLogin.toDate() : null,
           lastLoginMs: u.lastLogin?.toMillis ? u.lastLogin.toMillis() : 0,
@@ -677,16 +770,24 @@ class CodexApp {
 
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
-    } catch (err) {
+    }, (err) => {
       console.error("Admin users fetch error:", err);
       this.dom.adminUsersList.innerHTML = `<p class="admin-error-text">Could not load users (${this.escapeAuthText(err?.code || "error")}). Make sure Firestore Rules allow read for ${this.escapeAuthText(this.ADMIN_EMAIL)}.</p>`;
-    }
+    });
+
+    this._onlineTickTimer = setInterval(() => {
+      if (this.dom.adminDashboardSection && !this.dom.adminDashboardSection.hidden) {
+        this.renderAdminDashboardStats();
+        this.renderAdminUsersList();
+      }
+    }, 15000);
   }
 
   renderAdminDashboardStats() {
     const users = this._adminUsersCache || [];
     const now = Date.now();
     const dayMs = 24 * 60 * 60 * 1000;
+    const onlineNow = users.filter(u => this.isUserOnline(u)).length;
     const activeToday = users.filter(u => u.lastLoginMs && (now - u.lastLoginMs) <= dayMs).length;
     const totalLogins = users.reduce((sum, u) => sum + (u.loginCount || 1), 0);
     const bannedCount = users.filter(u => u.banned).length;
@@ -703,6 +804,7 @@ class CodexApp {
     const sortedCourses = Object.entries(courseCounts).sort((a, b) => b[1] - a[1]);
     const topCourse = sortedCourses[0]?.[0] || "-";
 
+    if (this.dom.adminOnlineNowCount) this.dom.adminOnlineNowCount.textContent = String(onlineNow);
     if (this.dom.adminUsersCount) this.dom.adminUsersCount.textContent = String(users.length);
     if (this.dom.adminActiveTodayCount) this.dom.adminActiveTodayCount.textContent = String(activeToday);
     if (this.dom.adminTotalLoginsCount) this.dom.adminTotalLoginsCount.textContent = String(totalLogins);
@@ -766,7 +868,9 @@ class CodexApp {
     const sortBy = this.dom.adminUserSortSelect?.value || "recent";
 
     let list = [...(this._adminUsersCache || [])];
-    if (this._adminStatusFilter === "banned") {
+    if (this._adminStatusFilter === "online") {
+      list = list.filter(u => this.isUserOnline(u));
+    } else if (this._adminStatusFilter === "banned") {
       list = list.filter(u => u.banned);
     } else if (this._adminStatusFilter === "active") {
       list = list.filter(u => !u.banned);
@@ -800,6 +904,8 @@ class CodexApp {
       const photo = this.escapeAuthText(u.photoURL);
       const course = this.escapeAuthText(u.lastCourse);
       const device = this.escapeAuthText(u.device);
+      const currentPage = this.escapeAuthText(u.currentPage || "-");
+      const onlineNow = this.isUserOnline(u);
       const isAdminRow = u.email.toLowerCase() === this.ADMIN_EMAIL.toLowerCase();
       const when = u.lastLoginDate
         ? u.lastLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
@@ -814,23 +920,28 @@ class CodexApp {
           ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
           : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`);
       return `
-        <div class="admin-user-row${u.banned ? " is-banned-row" : ""}">
-          <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="38" height="38">
+        <div class="admin-user-row${u.banned ? " is-banned-row" : (onlineNow ? " is-online-row" : "")}">
+          <div class="admin-avatar-wrap">
+            <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="38" height="38">
+            ${onlineNow ? '<span class="admin-avatar-online-dot" title="Tab currently open"></span>' : ""}
+          </div>
           <div class="admin-user-meta">
             <div class="admin-user-name-row">
               <span class="admin-user-name">${name}</span>
               ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
+              ${onlineNow ? '<span class="admin-online-tag">Online</span>' : ""}
               ${u.banned ? '<span class="admin-banned-tag">Banned</span>' : ""}
             </div>
             <div class="admin-user-email">${email}</div>
             <div class="admin-user-tags">
+              ${onlineNow && currentPage !== "-" ? `<span class="admin-meta-chip admin-reading-chip">On: ${currentPage}</span>` : ""}
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
               <span class="admin-meta-chip">Joined: ${this.escapeAuthText(firstWhen)}</span>
             </div>
           </div>
           <div class="admin-user-stats">
-            <span class="admin-user-time">Last: ${this.escapeAuthText(when)}</span>
+            <span class="admin-user-time">${onlineNow ? "Active now" : `Last: ${this.escapeAuthText(when)}`}</span>
             <div class="admin-user-actions-row">
               <span class="admin-user-logins">${u.loginCount}x logins</span>
               ${banBtnHtml}
@@ -860,10 +971,12 @@ class CodexApp {
   exportAdminUsersCsv() {
     if (!this.isAdminUser() || !this._adminUsersCache?.length) return;
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const header = ["Name", "Email", "Last Course", "Device", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
+    const header = ["Name", "Email", "Online", "Current Page", "Last Course", "Device", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
     const rows = this._adminUsersCache.map(u => [
       u.name,
       u.email,
+      this.isUserOnline(u) ? "Yes" : "No",
+      u.currentPage || "-",
       u.lastCourse,
       u.device,
       u.loginCount,
@@ -1131,8 +1244,10 @@ class CodexApp {
    * Displays the Nature Catalog Home Portal view (Navbar is completely hidden on Home page)
    */
   showHomePortal(updateHistory = true) {
+    this.stopAdminDashboardListeners();
     this.clearWastedEffect();
     this.isHomeActive = true;
+    this.sendPresenceHeartbeat(true);
     document.documentElement.classList.remove("direct-course-route");
     document.body.classList.add("is-home-view");
     if (this.dom.appHeader) this.dom.appHeader.hidden = true;
@@ -1157,6 +1272,7 @@ class CodexApp {
       this.openLoginPromptModal();
       return;
     }
+    this.stopAdminDashboardListeners();
     this.clearWastedEffect();
     this.isHomeActive = false;
     document.documentElement.classList.add("direct-course-route");
