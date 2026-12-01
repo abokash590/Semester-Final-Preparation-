@@ -5404,12 +5404,14 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 .user-chat-fab-avatar {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 44%, rgba(200, 217, 77, 0.38) 64%, transparent 74%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .user-chat-fab:hover {
@@ -5468,12 +5470,14 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 .user-chat-avatar {
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 44%, rgba(200, 217, 77, 0.38) 64%, transparent 74%);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
 }
 
 .user-chat-title {
