@@ -95,8 +95,6 @@ class CodexApp {
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
       bannedModal: document.getElementById("bannedModal"),
-      adminDirectMessageModal: document.getElementById("adminDirectMessageModal"),
-      adminDmBody: document.getElementById("adminDmBody"),
       adminDashboardSection: document.getElementById("adminDashboardSection"),
       wastedCourseOverlay: document.getElementById("wastedCourseOverlay"),
       adminUsersList: document.getElementById("adminUsersList"),
@@ -1220,8 +1218,8 @@ class CodexApp {
     this._userChatMetaUnsub = this._db.collection("chats").doc(uid).onSnapshot((doc) => {
       const data = doc.exists ? (doc.data() || {}) : {};
       const unread = Number(data.unreadByUser || 0);
-      if (data.pendingAdminPopup && data.lastAdminMessage) {
-        this.showAdminDirectPopup(data.lastAdminMessage);
+      if (data.pendingAdminPopup && this.dom.userChatDrawer?.hidden) {
+        this.toggleUserChatDrawer(true, false);
       }
       if (this.dom.userChatUnreadBadge) {
         const drawerOpen = this.dom.userChatDrawer && !this.dom.userChatDrawer.hidden;
@@ -1254,46 +1252,27 @@ class CodexApp {
       }, () => { });
   }
 
-  toggleUserChatDrawer(forceState = null) {
+  toggleUserChatDrawer(forceState = null, clearPendingOnOpen = true) {
     if (!this.dom.userChatDrawer) return;
     const willOpen = forceState !== null ? Boolean(forceState) : this.dom.userChatDrawer.hidden;
     this.dom.userChatDrawer.hidden = !willOpen;
     if (willOpen) {
       if (this.dom.userChatUnreadBadge) this.dom.userChatUnreadBadge.hidden = true;
       if (this._db && this.currentUser) {
-        this._db.collection("chats").doc(this.currentUser.uid).set({
-          unreadByUser: 0,
-          pendingAdminPopup: false
-        }, { merge: true }).catch(() => { });
+        const update = { unreadByUser: 0 };
+        if (clearPendingOnOpen) update.pendingAdminPopup = false;
+        this._db.collection("chats").doc(this.currentUser.uid).set(update, { merge: true }).catch(() => { });
       }
       if (this.dom.userChatMessages) {
         this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
       }
       setTimeout(() => this.dom.userChatInput?.focus(), 60);
-    }
-  }
-
-  showAdminDirectPopup(msgText) {
-    if (!this.dom.adminDirectMessageModal || !this.dom.adminDmBody) return;
-    this.dom.adminDmBody.textContent = msgText || "";
-    this.dom.adminDirectMessageModal.hidden = false;
-  }
-
-  dismissAdminDirectPopup() {
-    if (this.dom.adminDirectMessageModal) {
-      this.dom.adminDirectMessageModal.hidden = true;
-    }
-    if (this._db && this.currentUser) {
+    } else if (this._db && this.currentUser) {
       this._db.collection("chats").doc(this.currentUser.uid).set({
         pendingAdminPopup: false,
         unreadByUser: 0
       }, { merge: true }).catch(() => { });
     }
-  }
-
-  replyToAdminDirectPopup() {
-    this.dismissAdminDirectPopup();
-    this.toggleUserChatDrawer(true);
   }
 
   renderChatBubble(msg, viewerRole = "user") {
