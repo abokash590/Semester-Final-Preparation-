@@ -60,6 +60,7 @@ class CodexApp {
     this._presenceTimer = null;
     this._onlineTickTimer = null;
     this._presenceListenersBound = false;
+    this._lastStudyBeatAt = 0;
     this._wastedTimer = null;
     this._wastedBannerTimer = null;
     this._solutionHtmlCache = {};
@@ -98,6 +99,7 @@ class CodexApp {
       adminTopCourse: document.getElementById("adminTopCourse"),
       adminCourseBreakdown: document.getElementById("adminCourseBreakdown"),
       adminDeviceBreakdown: document.getElementById("adminDeviceBreakdown"),
+      adminCalculatedInsights: document.getElementById("adminCalculatedInsights"),
       adminUserSearchInput: document.getElementById("adminUserSearchInput"),
       adminUserSortSelect: document.getElementById("adminUserSortSelect")
     };
@@ -464,10 +466,62 @@ class CodexApp {
     }
   }
 
+  getClientTelemetry() {
+    const ua = navigator.userAgent || "";
+    const device = /Mobi|Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
+    let os = "Other";
+    if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Mac OS X/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "Browser";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/OPR|Opera/i.test(ua)) browser = "Opera";
+    else if (/Chrome|CriOS/i.test(ua)) browser = "Chrome";
+    else if (/Firefox|FxiOS/i.test(ua)) browser = "Firefox";
+    else if (/Safari/i.test(ua)) browser = "Safari";
+
+    const screenSize = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+    const ref = (document.referrer || "").toLowerCase();
+    let referrer = "Direct";
+    if (ref.includes("facebook") || ref.includes("fb.") || ref.includes("messenger")) referrer = "Facebook";
+    else if (ref.includes("whatsapp")) referrer = "WhatsApp";
+    else if (ref.includes("t.me") || ref.includes("telegram")) referrer = "Telegram";
+    else if (ref.includes("google")) referrer = "Google";
+    else if (ref && !ref.includes(window.location.hostname.toLowerCase())) referrer = "External";
+
+    return { device, osBrowser: `${os} · ${browser}`, screenSize, referrer };
+  }
+
+  getStudyPeriodLabel() {
+    const h = new Date().getHours();
+    if (h >= 23 || h < 5) return "Night Owl";
+    if (h >= 5 && h < 12) return "Morning";
+    if (h >= 12 && h < 17) return "Afternoon";
+    return "Evening";
+  }
+
+  async fetchApproxLocationOnce() {
+    if (!this._db || !this.currentUser) return;
+    try {
+      if (sessionStorage.getItem("codex_geo_sent")) return;
+      sessionStorage.setItem("codex_geo_sent", "1");
+      const res = await fetch("https://ipapi.co/json/", { signal: AbortSignal.timeout(3500) });
+      if (!res.ok) return;
+      const geo = await res.json();
+      const loc = [geo.city, geo.country_name].filter(Boolean).join(", ");
+      if (loc && this.currentUser) {
+        await this._db.collection("users").doc(this.currentUser.uid).set({ location: loc }, { merge: true });
+      }
+    } catch { }
+  }
+
   async saveUserToFirestore(user, extraFields = {}) {
     if (!this._db || !user) return;
     try {
-      const device = /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+      const { device, osBrowser, screenSize, referrer } = this.getClientTelemetry();
       const creationTime = user.metadata?.creationTime
         ? firebase.firestore.Timestamp.fromDate(new Date(user.metadata.creationTime))
         : firebase.firestore.FieldValue.serverTimestamp();
@@ -477,11 +531,16 @@ class CodexApp {
         email: user.email || "",
         photoURL: user.photoURL || "",
         device,
+        osBrowser,
+        screenSize,
+        referrer,
+        studyPeriod: this.getStudyPeriodLabel(),
         firstLogin: creationTime,
         lastLogin: firebase.firestore.FieldValue.serverTimestamp(),
         loginCount: firebase.firestore.FieldValue.increment(1),
         ...extraFields
       }, { merge: true });
+      this.fetchApproxLocationOnce();
     } catch (err) {
       console.warn("Could not save user profile to Firestore:", err);
     }
@@ -513,11 +572,25 @@ class CodexApp {
   async sendPresenceHeartbeat(isOnline = true) {
     if (!this._db || !this.currentUser) return;
     try {
-      await this._db.collection("users").doc(this.currentUser.uid).set({
+      const payload = {
         isOnline: Boolean(isOnline),
         currentPage: this.getCurrentPageLabel(),
+        studyPeriod: this.getStudyPeriodLabel(),
         lastHeartbeat: firebase.firestore.FieldValue.serverTimestamp()
-      }, { merge: true });
+      };
+      if (isOnline && document.visibilityState === "visible") {
+        const now = Date.now();
+        if (this._lastStudyBeatAt > 0) {
+          const elapsedSec = Math.min(60, Math.round((now - this._lastStudyBeatAt) / 1000));
+          if (elapsedSec >= 10) {
+            payload.studySeconds = firebase.firestore.FieldValue.increment(elapsedSec);
+          }
+        }
+        this._lastStudyBeatAt = now;
+      } else {
+        this._lastStudyBeatAt = 0;
+      }
+      await this._db.collection("users").doc(this.currentUser.uid).set(payload, { merge: true });
     } catch { }
   }
 
@@ -757,6 +830,14 @@ class CodexApp {
           lastCourse: u.lastCourse || "-",
           currentPage: u.currentPage || "-",
           device: u.device || "Unknown",
+          osBrowser: u.osBrowser || "",
+          screenSize: u.screenSize || "",
+          referrer: u.referrer || "Direct",
+          location: u.location || "",
+          studyPeriod: u.studyPeriod || "",
+          studySeconds: Number(u.studySeconds || 0),
+          solutionsViewed: Number(u.solutionsViewed || 0),
+          lastQuestion: u.lastQuestion || "",
           banned: Boolean(u.banned),
           isOnline: Boolean(u.isOnline),
           lastHeartbeatMs: u.lastHeartbeat?.toMillis ? u.lastHeartbeat.toMillis() : 0,
@@ -859,6 +940,47 @@ class CodexApp {
         <div class="admin-course-bars-grid">${barsHtml}</div>
       `;
     }
+
+    if (this.dom.adminCalculatedInsights) {
+      const totalSec = users.reduce((s, u) => s + (u.studySeconds || 0), 0);
+      const totalSol = users.reduce((s, u) => s + (u.solutionsViewed || 0), 0);
+      const avgMin = users.length ? Math.round((totalSec / 60) / users.length) : 0;
+      const nightOwls = users.filter(u => u.studyPeriod === "Night Owl").length;
+      const refCounts = {};
+      users.forEach(u => {
+        const r = u.referrer || "Direct";
+        refCounts[r] = (refCounts[r] || 0) + 1;
+      });
+      const topSource = Object.entries(refCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || "Direct";
+      this.dom.adminCalculatedInsights.innerHTML = `
+        <div class="admin-section-title">Calculated Study Insights</div>
+        <div class="admin-insights-row">
+          <div class="admin-insight-pill"><span>Total Study Time</span><strong>${this.formatDurationSec(totalSec)}</strong></div>
+          <div class="admin-insight-pill"><span>Avg / User</span><strong>${avgMin}m</strong></div>
+          <div class="admin-insight-pill"><span>Solutions Opened</span><strong>${totalSol}</strong></div>
+          <div class="admin-insight-pill"><span>Night Owls (11PM-5AM)</span><strong>${nightOwls}</strong></div>
+          <div class="admin-insight-pill"><span>Top Source</span><strong>${this.escapeAuthText(topSource)}</strong></div>
+        </div>
+      `;
+    }
+  }
+
+  formatDurationSec(sec) {
+    const s = Math.max(0, Math.round(sec || 0));
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    if (m < 60) return `${m}m`;
+    const h = Math.floor(m / 60);
+    const remM = m % 60;
+    return remM ? `${h}h ${remM}m` : `${h}h`;
+  }
+
+  getEngagementTier(u) {
+    const score = (u.loginCount || 1) * 2 + (u.solutionsViewed || 0) * 3 + Math.floor((u.studySeconds || 0) / 180);
+    if (score >= 25) return { label: "Top Grinder", cls: "tier-grinder" };
+    if (score >= 10) return { label: "Regular", cls: "tier-regular" };
+    if (score >= 4) return { label: "Casual", cls: "tier-casual" };
+    return { label: "New", cls: "tier-new" };
   }
 
   renderAdminUsersList() {
@@ -902,9 +1024,12 @@ class CodexApp {
       const email = this.escapeAuthText(u.email);
       const photo = this.escapeAuthText(u.photoURL);
       const course = this.escapeAuthText(u.lastCourse);
-      const device = this.escapeAuthText(u.device);
+      const device = this.escapeAuthText(u.osBrowser || u.device);
       const currentPage = this.escapeAuthText(u.currentPage || "-");
       const onlineNow = this.isUserOnline(u);
+      const tier = this.getEngagementTier(u);
+      const studyStr = this.formatDurationSec(u.studySeconds);
+      const avgSessionMin = Math.round(((u.studySeconds || 0) / 60) / Math.max(1, u.loginCount || 1));
       const isAdminRow = u.email.toLowerCase() === this.ADMIN_EMAIL.toLowerCase();
       const when = u.lastLoginDate
         ? u.lastLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
@@ -927,7 +1052,7 @@ class CodexApp {
           <div class="admin-user-meta">
             <div class="admin-user-name-row">
               <span class="admin-user-name">${name}</span>
-              ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
+              ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : `<span class="admin-tier-tag ${tier.cls}">${tier.label}</span>`}
               ${onlineNow ? '<span class="admin-online-tag">Online</span>' : ""}
               ${u.banned ? '<span class="admin-banned-tag">Banned</span>' : ""}
             </div>
@@ -936,6 +1061,12 @@ class CodexApp {
               ${onlineNow && currentPage !== "-" ? `<span class="admin-meta-chip admin-reading-chip">On: ${currentPage}</span>` : ""}
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
+              ${u.location ? `<span class="admin-meta-chip">${this.escapeAuthText(u.location)}</span>` : ""}
+              ${u.referrer && u.referrer !== "Direct" ? `<span class="admin-meta-chip">Via ${this.escapeAuthText(u.referrer)}</span>` : ""}
+              ${u.studyPeriod ? `<span class="admin-meta-chip">${this.escapeAuthText(u.studyPeriod)}</span>` : ""}
+              <span class="admin-meta-chip">Study: ${studyStr} (~${avgSessionMin}m/visit)</span>
+              <span class="admin-meta-chip">${u.solutionsViewed || 0} sols</span>
+              ${u.lastQuestion ? `<span class="admin-meta-chip">Last Q: ${this.escapeAuthText(u.lastQuestion)}</span>` : ""}
               <span class="admin-meta-chip">Joined: ${this.escapeAuthText(firstWhen)}</span>
             </div>
           </div>
@@ -970,14 +1101,20 @@ class CodexApp {
   exportAdminUsersCsv() {
     if (!this.isAdminUser() || !this._adminUsersCache?.length) return;
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const header = ["Name", "Email", "Online", "Current Page", "Last Course", "Device", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
+    const header = ["Name", "Email", "Tier", "Online", "Current Page", "Last Course", "OS/Browser", "Location", "Source", "Study Time", "Solutions Viewed", "Last Question", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
     const rows = this._adminUsersCache.map(u => [
       u.name,
       u.email,
+      this.getEngagementTier(u).label,
       this.isUserOnline(u) ? "Yes" : "No",
       u.currentPage || "-",
       u.lastCourse,
-      u.device,
+      u.osBrowser || u.device,
+      u.location || "-",
+      u.referrer || "Direct",
+      this.formatDurationSec(u.studySeconds),
+      u.solutionsViewed || 0,
+      u.lastQuestion || "-",
       u.loginCount,
       u.firstLoginDate ? u.firstLoginDate.toISOString() : "",
       u.lastLoginDate ? u.lastLoginDate.toISOString() : ""
@@ -2568,10 +2705,23 @@ class CodexApp {
         }
         this.renderMathOnContainer(solEl);
         this.renderDiagramsOnContainer(solEl);
+        this.trackSolutionView(qId);
       } else {
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
       }
     }
+  }
+
+  trackSolutionView(qId) {
+    if (!this._db || !this.currentUser) return;
+    try {
+      const qObj = this.rawQuestions?.find(q => q.id === qId);
+      const label = qObj ? `${this.activeCourse?.short_name || this.activeCourse?.code || ""} ${qObj.qno || qId}`.trim() : qId;
+      this._db.collection("users").doc(this.currentUser.uid).set({
+        solutionsViewed: firebase.firestore.FieldValue.increment(1),
+        lastQuestion: label
+      }, { merge: true }).catch(() => { });
+    } catch { }
   }
 
   markProgress(qId, status) {
