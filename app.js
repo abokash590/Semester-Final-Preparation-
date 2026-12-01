@@ -526,11 +526,9 @@ class CodexApp {
       clearInterval(this._presenceTimer);
       this._presenceTimer = null;
     }
-    if (document.visibilityState === "visible") {
-      this.sendPresenceHeartbeat(true);
-    }
+    this.sendPresenceHeartbeat(true);
     this._presenceTimer = setInterval(() => {
-      if (this.currentUser && document.visibilityState === "visible") {
+      if (this.currentUser) {
         this.sendPresenceHeartbeat(true);
       }
     }, 40000);
@@ -538,8 +536,9 @@ class CodexApp {
     if (!this._presenceListenersBound) {
       this._presenceListenersBound = true;
       document.addEventListener("visibilitychange", () => {
-        if (!this.currentUser) return;
-        this.sendPresenceHeartbeat(document.visibilityState === "visible");
+        if (this.currentUser && document.visibilityState === "visible") {
+          this.sendPresenceHeartbeat(true);
+        }
       });
       window.addEventListener("pagehide", () => {
         if (this.currentUser) {
