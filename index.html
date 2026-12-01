@@ -408,7 +408,7 @@
           </span>
           <div>
             <h2 class="admin-page-title">Admin Dashboard</h2>
-            <p class="admin-modal-subtitle">User activity, sessions, access control &amp; course telemetry</p>
+            <p class="admin-modal-subtitle">User activity, sessions, access control &amp; live messages</p>
           </div>
         </div>
         <div class="admin-modal-actions">
@@ -435,6 +435,28 @@
           </button>
         </div>
       </div>
+
+      <!-- Admin Section Tabs -->
+      <div class="admin-tabs-bar" role="tablist">
+        <button type="button" class="admin-tab-btn active" id="adminTabUsersBtn" role="tab" aria-selected="true" onclick="app.switchAdminTab('users')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Users &amp; Telemetry</span>
+        </button>
+        <button type="button" class="admin-tab-btn" id="adminTabMessagesBtn" role="tab" aria-selected="false" onclick="app.switchAdminTab('messages')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Messages</span>
+          <span class="admin-tab-badge" id="adminInboxUnreadBadge" hidden>0</span>
+        </button>
+      </div>
+
+      <div id="adminUsersTabPane" class="admin-tab-pane">
 
       <!-- KPI Summary Grid -->
       <div class="admin-kpi-grid admin-kpi-grid-6">
@@ -498,8 +520,70 @@
       <div class="admin-users-list" id="adminUsersList">
         <p class="admin-loading-text">Loading users...</p>
       </div>
+      </div><!-- /adminUsersTabPane -->
+
+      <!-- Admin Messages Inbox Pane -->
+      <div id="adminMessagesTabPane" class="admin-tab-pane" hidden>
+        <div class="admin-inbox-layout">
+          <aside class="admin-threads-sidebar">
+            <div class="admin-threads-header">Conversations</div>
+            <div class="admin-threads-list" id="adminChatThreadsList">
+              <p class="admin-loading-text">No conversations yet.</p>
+            </div>
+          </aside>
+          <div class="admin-chat-pane" id="adminChatThreadView">
+            <div class="admin-chat-empty">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <p>Select a student from the left or click <strong>Message</strong> on any user card.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- Floating User-to-Admin Chat Widget (Visible to logged-in non-admin users) -->
+  <div class="user-chat-widget" id="userChatWidget" hidden>
+    <div class="user-chat-drawer" id="userChatDrawer" hidden>
+      <div class="user-chat-header">
+        <div class="user-chat-header-info">
+          <img src="assets/avatar_clean.webp" alt="Abokash" class="user-chat-avatar" width="34" height="34">
+          <div>
+            <div class="user-chat-title" id="userChatHeaderTitle">Disturb Abokash</div>
+            <div class="user-chat-status">Direct message to Admin</div>
+          </div>
+        </div>
+        <button type="button" class="codex-modal-close static-close" onclick="app.toggleUserChatDrawer(false)" aria-label="Close chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="user-chat-messages" id="userChatMessages">
+        <p class="chat-empty-hint">Say hi or ask anything about the questions.</p>
+      </div>
+      <form class="user-chat-form" onsubmit="app.sendUserChatMessage(event)">
+        <input type="text" id="userChatInput" placeholder="Write a message..." autocomplete="off" maxlength="600">
+        <button type="submit" class="user-chat-send-btn" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="user-chat-fab" id="userChatFab" onclick="app.toggleUserChatDrawer()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span id="userChatLabel">Disturb Abokash</span>
+      <span class="user-chat-unread" id="userChatUnreadBadge" hidden>0</span>
+    </button>
+  </div>
 
   <!-- Firebase Compat SDKs (Auth + Firestore) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

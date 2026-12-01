@@ -51,12 +51,19 @@ class CodexApp {
 
     // Firebase Auth & Solution Gate State
     this.ADMIN_EMAIL = "ahmeds89thdoc@gmail.com";
+    this.VIP_CHAT_EMAIL = "marufaafroz90@gmail.com";
     this.currentUser = null;
     this._pendingCourseCode = null;
     this._adminUsersCache = [];
     this._adminStatusFilter = "all";
     this._userDocUnsub = null;
     this._adminUsersUnsub = null;
+    this._userChatUnsub = null;
+    this._userChatMetaUnsub = null;
+    this._adminChatsUnsub = null;
+    this._adminThreadMsgsUnsub = null;
+    this._activeAdminChatUid = null;
+    this._adminChatsCache = [];
     this._presenceTimer = null;
     this._onlineTickTimer = null;
     this._presenceListenersBound = false;
@@ -101,7 +108,21 @@ class CodexApp {
       adminDeviceBreakdown: document.getElementById("adminDeviceBreakdown"),
       adminCalculatedInsights: document.getElementById("adminCalculatedInsights"),
       adminUserSearchInput: document.getElementById("adminUserSearchInput"),
-      adminUserSortSelect: document.getElementById("adminUserSortSelect")
+      adminUserSortSelect: document.getElementById("adminUserSortSelect"),
+      adminUsersTabPane: document.getElementById("adminUsersTabPane"),
+      adminMessagesTabPane: document.getElementById("adminMessagesTabPane"),
+      adminTabUsersBtn: document.getElementById("adminTabUsersBtn"),
+      adminTabMessagesBtn: document.getElementById("adminTabMessagesBtn"),
+      adminInboxUnreadBadge: document.getElementById("adminInboxUnreadBadge"),
+      adminChatThreadsList: document.getElementById("adminChatThreadsList"),
+      adminChatThreadView: document.getElementById("adminChatThreadView"),
+      userChatWidget: document.getElementById("userChatWidget"),
+      userChatDrawer: document.getElementById("userChatDrawer"),
+      userChatLabel: document.getElementById("userChatLabel"),
+      userChatHeaderTitle: document.getElementById("userChatHeaderTitle"),
+      userChatUnreadBadge: document.getElementById("userChatUnreadBadge"),
+      userChatMessages: document.getElementById("userChatMessages"),
+      userChatInput: document.getElementById("userChatInput")
     };
   }
 
@@ -395,6 +416,7 @@ class CodexApp {
           }
           this.renderAuthUI();
           this.syncOpenSolutionDrawers();
+          this.syncUserChatWidget();
           this.saveUserToFirestore(user);
           this.watchCurrentUserBanStatus(user);
           this.startPresenceTracking();
@@ -413,6 +435,7 @@ class CodexApp {
           }
           this.renderAuthUI();
           this.syncOpenSolutionDrawers();
+          this.syncUserChatWidget();
           if (!this.isHomeActive) {
             this.showHomePortal();
           }
@@ -799,9 +822,31 @@ class CodexApp {
       this._adminUsersUnsub();
       this._adminUsersUnsub = null;
     }
+    if (this._adminChatsUnsub) {
+      this._adminChatsUnsub();
+      this._adminChatsUnsub = null;
+    }
+    if (this._adminThreadMsgsUnsub) {
+      this._adminThreadMsgsUnsub();
+      this._adminThreadMsgsUnsub = null;
+    }
     if (this._onlineTickTimer) {
       clearInterval(this._onlineTickTimer);
       this._onlineTickTimer = null;
+    }
+  }
+
+  switchAdminTab(tabName = "users") {
+    const isMsgs = tabName === "messages";
+    if (this.dom.adminUsersTabPane) this.dom.adminUsersTabPane.hidden = isMsgs;
+    if (this.dom.adminMessagesTabPane) this.dom.adminMessagesTabPane.hidden = !isMsgs;
+    if (this.dom.adminTabUsersBtn) {
+      this.dom.adminTabUsersBtn.classList.toggle("active", !isMsgs);
+      this.dom.adminTabUsersBtn.setAttribute("aria-selected", String(!isMsgs));
+    }
+    if (this.dom.adminTabMessagesBtn) {
+      this.dom.adminTabMessagesBtn.classList.toggle("active", isMsgs);
+      this.dom.adminTabMessagesBtn.setAttribute("aria-selected", String(isMsgs));
     }
   }
 
@@ -861,6 +906,8 @@ class CodexApp {
         this.renderAdminUsersList();
       }
     }, 15000);
+
+    this.subscribeAdminChatThreads();
   }
 
   renderAdminDashboardStats() {
@@ -1040,9 +1087,11 @@ class CodexApp {
       const safeUid = this.escapeAuthText(u.uid);
       const banBtnHtml = isAdminRow
         ? ""
-        : (u.banned
-          ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
-          : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`);
+        : `
+          <button type="button" class="admin-msg-btn" onclick="app.openAdminChatWithUser('${safeUid}')">Message</button>
+          ${u.banned
+            ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
+            : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`}`;
       return `
         <div class="admin-user-row${u.banned ? " is-banned-row" : (onlineNow ? " is-online-row" : "")}">
           <div class="admin-avatar-wrap">
@@ -1128,6 +1177,300 @@ class CodexApp {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+  }
+
+  /* ============================================================================
+   * REAL-TIME USER <-> ADMIN CHAT SYSTEM
+   * ============================================================================ */
+  getChatLabelForUser(user = this.currentUser) {
+    const email = (user?.email || "").toLowerCase();
+    return email === this.VIP_CHAT_EMAIL.toLowerCase()
+      ? "Chat with Abokash"
+      : "Disturb Abokash";
+  }
+
+  syncUserChatWidget() {
+    if (!this.dom.userChatWidget) return;
+
+    if (this._userChatUnsub) {
+      this._userChatUnsub();
+      this._userChatUnsub = null;
+    }
+    if (this._userChatMetaUnsub) {
+      this._userChatMetaUnsub();
+      this._userChatMetaUnsub = null;
+    }
+
+    if (!this.currentUser || this.isAdminUser()) {
+      this.dom.userChatWidget.hidden = true;
+      if (this.dom.userChatDrawer) this.dom.userChatDrawer.hidden = true;
+      return;
+    }
+
+    const label = this.getChatLabelForUser(this.currentUser);
+    if (this.dom.userChatLabel) this.dom.userChatLabel.textContent = label;
+    if (this.dom.userChatHeaderTitle) this.dom.userChatHeaderTitle.textContent = label;
+    this.dom.userChatWidget.hidden = false;
+
+    if (!this._db) return;
+    const uid = this.currentUser.uid;
+
+    this._userChatMetaUnsub = this._db.collection("chats").doc(uid).onSnapshot((doc) => {
+      const unread = doc.exists ? Number(doc.data()?.unreadByUser || 0) : 0;
+      if (this.dom.userChatUnreadBadge) {
+        const drawerOpen = this.dom.userChatDrawer && !this.dom.userChatDrawer.hidden;
+        if (unread > 0 && !drawerOpen) {
+          this.dom.userChatUnreadBadge.textContent = String(unread);
+          this.dom.userChatUnreadBadge.hidden = false;
+        } else {
+          this.dom.userChatUnreadBadge.hidden = true;
+          if (unread > 0 && drawerOpen) {
+            this._db.collection("chats").doc(uid).set({ unreadByUser: 0 }, { merge: true }).catch(() => { });
+          }
+        }
+      }
+    }, () => { });
+
+    this._userChatUnsub = this._db.collection("chats").doc(uid)
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limitToLast(60)
+      .onSnapshot((snap) => {
+        if (!this.dom.userChatMessages) return;
+        if (snap.empty) {
+          this.dom.userChatMessages.innerHTML = `<p class="chat-empty-hint">Say hi or ask anything about the questions.</p>`;
+          return;
+        }
+        const items = [];
+        snap.forEach(d => items.push(this.renderChatBubble(d.data(), "user")));
+        this.dom.userChatMessages.innerHTML = items.join("");
+        this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
+      }, () => { });
+  }
+
+  toggleUserChatDrawer(forceState = null) {
+    if (!this.dom.userChatDrawer) return;
+    const willOpen = forceState !== null ? Boolean(forceState) : this.dom.userChatDrawer.hidden;
+    this.dom.userChatDrawer.hidden = !willOpen;
+    if (willOpen) {
+      if (this.dom.userChatUnreadBadge) this.dom.userChatUnreadBadge.hidden = true;
+      if (this._db && this.currentUser) {
+        this._db.collection("chats").doc(this.currentUser.uid).set({ unreadByUser: 0 }, { merge: true }).catch(() => { });
+      }
+      if (this.dom.userChatMessages) {
+        this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
+      }
+      setTimeout(() => this.dom.userChatInput?.focus(), 60);
+    }
+  }
+
+  renderChatBubble(msg, viewerRole = "user") {
+    const isMe = msg?.sender === viewerRole;
+    const text = this.escapeAuthText(msg?.text || "");
+    const dt = msg?.createdAt?.toDate ? msg.createdAt.toDate() : null;
+    const time = dt ? dt.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "Just now";
+    return `
+      <div class="chat-msg-row ${isMe ? "is-me" : "is-other"}">
+        <div class="chat-msg-bubble">
+          <div class="chat-msg-text">${text}</div>
+          <div class="chat-msg-time">${this.escapeAuthText(time)}</div>
+        </div>
+      </div>`;
+  }
+
+  async sendUserChatMessage(e) {
+    if (e) e.preventDefault();
+    if (!this._db || !this.currentUser || !this.dom.userChatInput) return;
+    const text = this.dom.userChatInput.value.trim();
+    if (!text) return;
+    this.dom.userChatInput.value = "";
+
+    const uid = this.currentUser.uid;
+    const chatRef = this._db.collection("chats").doc(uid);
+    try {
+      await chatRef.set({
+        uid,
+        name: this.currentUser.displayName || "Student",
+        email: this.currentUser.email || "",
+        photoURL: this.currentUser.photoURL || "assets/avatar_clean.webp",
+        lastMessage: text,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        unreadByAdmin: firebase.firestore.FieldValue.increment(1),
+        unreadByUser: 0
+      }, { merge: true });
+      await chatRef.collection("messages").add({
+        sender: "user",
+        text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (err) {
+      console.error("Send chat error:", err);
+      alert(`Could not send message (${err?.code || "error"}). Make sure Firestore Rules allow chats.`);
+    }
+  }
+
+  subscribeAdminChatThreads() {
+    if (!this._db || !this.isAdminUser()) return;
+    if (this._adminChatsUnsub) {
+      this._adminChatsUnsub();
+      this._adminChatsUnsub = null;
+    }
+
+    this._adminChatsUnsub = this._db.collection("chats").orderBy("updatedAt", "desc").onSnapshot((snap) => {
+      this._adminChatsCache = [];
+      let totalUnread = 0;
+      snap.forEach(doc => {
+        const c = doc.data() || {};
+        const unread = Number(c.unreadByAdmin || 0);
+        totalUnread += unread;
+        this._adminChatsCache.push({
+          uid: doc.id,
+          name: c.name || "Student",
+          email: c.email || "",
+          photoURL: c.photoURL || "assets/avatar_clean.webp",
+          lastMessage: c.lastMessage || "",
+          unreadByAdmin: unread,
+          updatedAtDate: c.updatedAt?.toDate ? c.updatedAt.toDate() : null
+        });
+      });
+
+      if (this.dom.adminInboxUnreadBadge) {
+        if (totalUnread > 0) {
+          this.dom.adminInboxUnreadBadge.textContent = String(totalUnread);
+          this.dom.adminInboxUnreadBadge.hidden = false;
+        } else {
+          this.dom.adminInboxUnreadBadge.hidden = true;
+        }
+      }
+      this.renderAdminChatThreadsList();
+    }, () => { });
+  }
+
+  renderAdminChatThreadsList() {
+    if (!this.dom.adminChatThreadsList) return;
+    const threads = this._adminChatsCache || [];
+    if (threads.length === 0) {
+      this.dom.adminChatThreadsList.innerHTML = `<p class="admin-loading-text">No conversations yet.</p>`;
+      return;
+    }
+    this.dom.adminChatThreadsList.innerHTML = threads.map(t => {
+      const active = this._activeAdminChatUid === t.uid ? " active" : "";
+      const name = this.escapeAuthText(t.name);
+      const photo = this.escapeAuthText(t.photoURL);
+      const preview = this.escapeAuthText(t.lastMessage || "No messages yet");
+      const safeUid = this.escapeAuthText(t.uid);
+      return `
+        <button type="button" class="admin-thread-item${active}" onclick="app.openAdminChatWithUser('${safeUid}')">
+          <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+          <div class="admin-thread-meta">
+            <div class="admin-thread-top">
+              <span class="admin-thread-name">${name}</span>
+              ${t.unreadByAdmin > 0 ? `<span class="admin-thread-unread">${t.unreadByAdmin}</span>` : ""}
+            </div>
+            <div class="admin-thread-preview">${preview}</div>
+          </div>
+        </button>`;
+    }).join("");
+  }
+
+  openAdminChatWithUser(uid) {
+    if (!this.isAdminUser() || !uid) return;
+    this.switchAdminTab("messages");
+    this._activeAdminChatUid = uid;
+    this.renderAdminChatThreadsList();
+
+    const userObj = this._adminChatsCache.find(c => c.uid === uid)
+      || this._adminUsersCache.find(u => u.uid === uid)
+      || { uid, name: "Student", email: "", photoURL: "assets/avatar_clean.webp" };
+
+    if (this.dom.adminChatThreadView) {
+      const name = this.escapeAuthText(userObj.name || "Student");
+      const email = this.escapeAuthText(userObj.email || "");
+      const photo = this.escapeAuthText(userObj.photoURL || "assets/avatar_clean.webp");
+      const safeUid = this.escapeAuthText(uid);
+      this.dom.adminChatThreadView.innerHTML = `
+        <div class="admin-chat-header">
+          <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+          <div>
+            <div class="admin-chat-peer-name">${name}</div>
+            <div class="admin-chat-peer-email">${email}</div>
+          </div>
+        </div>
+        <div class="admin-chat-messages" id="adminChatMessages">
+          <p class="chat-empty-hint">Loading messages...</p>
+        </div>
+        <form class="user-chat-form" onsubmit="app.sendAdminChatMessage(event, '${safeUid}')">
+          <input type="text" id="adminChatInput" placeholder="Reply to ${name}..." autocomplete="off" maxlength="600">
+          <button type="submit" class="user-chat-send-btn" aria-label="Send reply">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      `;
+    }
+
+    if (!this._db) return;
+    if (this._adminThreadMsgsUnsub) {
+      this._adminThreadMsgsUnsub();
+      this._adminThreadMsgsUnsub = null;
+    }
+
+    this._db.collection("chats").doc(uid).set({ unreadByAdmin: 0 }, { merge: true }).catch(() => { });
+
+    this._adminThreadMsgsUnsub = this._db.collection("chats").doc(uid)
+      .collection("messages")
+      .orderBy("createdAt", "asc")
+      .limitToLast(100)
+      .onSnapshot((snap) => {
+        const box = document.getElementById("adminChatMessages");
+        if (!box) return;
+        if (snap.empty) {
+          box.innerHTML = `<p class="chat-empty-hint">No messages yet. Say hello to start the conversation.</p>`;
+          return;
+        }
+        const items = [];
+        snap.forEach(d => items.push(this.renderChatBubble(d.data(), "admin")));
+        box.innerHTML = items.join("");
+        box.scrollTop = box.scrollHeight;
+        this._db.collection("chats").doc(uid).set({ unreadByAdmin: 0 }, { merge: true }).catch(() => { });
+      }, () => { });
+  }
+
+  async sendAdminChatMessage(e, uid) {
+    if (e) e.preventDefault();
+    if (!this._db || !this.isAdminUser() || !uid) return;
+    const input = document.getElementById("adminChatInput");
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+
+    const userObj = this._adminChatsCache.find(c => c.uid === uid)
+      || this._adminUsersCache.find(u => u.uid === uid)
+      || {};
+    const chatRef = this._db.collection("chats").doc(uid);
+    try {
+      await chatRef.set({
+        uid,
+        name: userObj.name || "Student",
+        email: userObj.email || "",
+        photoURL: userObj.photoURL || "assets/avatar_clean.webp",
+        lastMessage: text,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+        unreadByUser: firebase.firestore.FieldValue.increment(1),
+        unreadByAdmin: 0
+      }, { merge: true });
+      await chatRef.collection("messages").add({
+        sender: "admin",
+        text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    } catch (err) {
+      console.error("Admin send chat error:", err);
+      alert(`Could not send reply (${err?.code || "error"}).`);
+    }
   }
 
   getLockedSolutionHtml(qId) {
