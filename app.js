@@ -95,6 +95,8 @@ class CodexApp {
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
       bannedModal: document.getElementById("bannedModal"),
+      adminDirectMessageModal: document.getElementById("adminDirectMessageModal"),
+      adminDmBody: document.getElementById("adminDmBody"),
       adminDashboardSection: document.getElementById("adminDashboardSection"),
       wastedCourseOverlay: document.getElementById("wastedCourseOverlay"),
       adminUsersList: document.getElementById("adminUsersList"),
@@ -1216,7 +1218,11 @@ class CodexApp {
     const uid = this.currentUser.uid;
 
     this._userChatMetaUnsub = this._db.collection("chats").doc(uid).onSnapshot((doc) => {
-      const unread = doc.exists ? Number(doc.data()?.unreadByUser || 0) : 0;
+      const data = doc.exists ? (doc.data() || {}) : {};
+      const unread = Number(data.unreadByUser || 0);
+      if (data.pendingAdminPopup && data.lastAdminMessage) {
+        this.showAdminDirectPopup(data.lastAdminMessage);
+      }
       if (this.dom.userChatUnreadBadge) {
         const drawerOpen = this.dom.userChatDrawer && !this.dom.userChatDrawer.hidden;
         if (unread > 0 && !drawerOpen) {
@@ -1255,13 +1261,39 @@ class CodexApp {
     if (willOpen) {
       if (this.dom.userChatUnreadBadge) this.dom.userChatUnreadBadge.hidden = true;
       if (this._db && this.currentUser) {
-        this._db.collection("chats").doc(this.currentUser.uid).set({ unreadByUser: 0 }, { merge: true }).catch(() => { });
+        this._db.collection("chats").doc(this.currentUser.uid).set({
+          unreadByUser: 0,
+          pendingAdminPopup: false
+        }, { merge: true }).catch(() => { });
       }
       if (this.dom.userChatMessages) {
         this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
       }
       setTimeout(() => this.dom.userChatInput?.focus(), 60);
     }
+  }
+
+  showAdminDirectPopup(msgText) {
+    if (!this.dom.adminDirectMessageModal || !this.dom.adminDmBody) return;
+    this.dom.adminDmBody.textContent = msgText || "";
+    this.dom.adminDirectMessageModal.hidden = false;
+  }
+
+  dismissAdminDirectPopup() {
+    if (this.dom.adminDirectMessageModal) {
+      this.dom.adminDirectMessageModal.hidden = true;
+    }
+    if (this._db && this.currentUser) {
+      this._db.collection("chats").doc(this.currentUser.uid).set({
+        pendingAdminPopup: false,
+        unreadByUser: 0
+      }, { merge: true }).catch(() => { });
+    }
+  }
+
+  replyToAdminDirectPopup() {
+    this.dismissAdminDirectPopup();
+    this.toggleUserChatDrawer(true);
   }
 
   renderChatBubble(msg, viewerRole = "user") {
@@ -1458,6 +1490,8 @@ class CodexApp {
         email: userObj.email || "",
         photoURL: userObj.photoURL || "assets/avatar_clean.webp",
         lastMessage: text,
+        lastAdminMessage: text,
+        pendingAdminPopup: true,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
         unreadByUser: firebase.firestore.FieldValue.increment(1),
         unreadByAdmin: 0
