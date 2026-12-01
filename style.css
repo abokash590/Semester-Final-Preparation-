@@ -5389,35 +5389,32 @@ html.direct-course-route #appLayout[hidden] {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 46px;
+  height: 44px;
   padding: 0 16px 0 10px;
   border-radius: 999px;
-  border: 1.5px solid #c8d94d;
-  background: #104535;
-  color: #ffffff;
+  border: 1.5px solid #104535;
+  background: #ffffff;
+  color: #104535;
   font-family: var(--font-sans, 'Inter', sans-serif);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(16, 69, 53, 0.28);
+  box-shadow: 0 6px 20px rgba(16, 69, 53, 0.14);
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .user-chat-fab-avatar {
-  width: 34px;
-  height: 34px;
-  padding: 2px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 44%, rgba(200, 217, 77, 0.38) 64%, transparent 74%);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .user-chat-fab:hover {
-  background: #0c3528;
+  background: #f8faf9;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(16, 69, 53, 0.34);
+  box-shadow: 0 10px 26px rgba(16, 69, 53, 0.2);
 }
 
 .user-chat-unread {
@@ -5459,8 +5456,9 @@ html.direct-course-route #appLayout[hidden] {
   align-items: center;
   justify-content: space-between;
   padding: 12px 14px;
-  background: linear-gradient(135deg, #104535 0%, #165b46 100%);
-  color: #ffffff;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e4e7;
+  color: #104535;
 }
 
 .user-chat-header-info {
@@ -5470,38 +5468,35 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 .user-chat-avatar {
-  width: 46px;
-  height: 46px;
-  padding: 3px;
+  width: 38px;
+  height: 38px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 44%, rgba(200, 217, 77, 0.38) 64%, transparent 74%);
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
 }
 
 .user-chat-title {
   font-family: 'Calistoga', Georgia, serif;
   font-size: 0.98rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #104535;
   line-height: 1.15;
 }
 
 .user-chat-status {
-  font-size: 0.7rem;
-  color: #c8d94d;
+  font-size: 0.72rem;
+  color: #71717a;
   font-weight: 600;
 }
 
 .user-chat-header .codex-modal-close {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: #f4f4f5;
+  color: #52525b;
 }
 
 .user-chat-header .codex-modal-close:hover {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: #e4e4e7;
+  color: #18181b;
 }
 
 .user-chat-messages {
