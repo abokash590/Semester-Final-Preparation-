@@ -3116,6 +3116,12 @@ class CodexApp {
         </span>
         <span class="end-tag-line"></span>
       </div>
+      <div class="solution-bottom-actions">
+        <button type="button" class="solution-toggle-btn solution-bottom-hide-btn" onclick="app.toggleSolution('${q.id}', true)">
+          <svg class="toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          <span>Hide Solution</span>
+        </button>
+      </div>
     `;
 
     const hasValidSolution = (Array.isArray(q.subparts) && q.subparts.some(s => s.solution?.steps?.length > 0)) ||
@@ -3180,7 +3186,7 @@ class CodexApp {
     return card;
   }
 
-  toggleSolution(qId) {
+  toggleSolution(qId, scrollBack = false) {
     const solEl = document.getElementById(`sol-${qId}`);
     if (!solEl) return;
     const btn = solEl.previousElementSibling;
@@ -3200,6 +3206,11 @@ class CodexApp {
         this.trackSolutionView(qId);
       } else {
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
+      }
+    } else if (scrollBack) {
+      const card = solEl.closest(".question-card");
+      if (card && card.getBoundingClientRect().top < 76) {
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
   }

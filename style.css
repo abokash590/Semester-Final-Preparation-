@@ -5592,6 +5592,12 @@ html.direct-course-route #appLayout[hidden] {
   color: #104535;
 }
 
+.solution-bottom-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+
 .user-chat-form {
   display: flex;
   align-items: center;
