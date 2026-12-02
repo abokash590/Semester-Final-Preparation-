@@ -64,6 +64,7 @@ class CodexApp {
     this._adminThreadMsgsUnsub = null;
     this._activeAdminChatUid = null;
     this._adminChatsCache = [];
+    this._chatMessagesCache = {};
     this._presenceTimer = null;
     this._onlineTickTimer = null;
     this._presenceListenersBound = false;
@@ -368,6 +369,7 @@ class CodexApp {
       }
       this._auth = firebase.auth();
       this._db = firebase.firestore();
+      this._db.enablePersistence({ synchronizeTabs: true }).catch(() => { });
 
       let resolveAuthReady;
       this._authReadyPromise = new Promise((resolve) => {
@@ -1238,18 +1240,62 @@ class CodexApp {
     this._userChatUnsub = this._db.collection("chats").doc(uid)
       .collection("messages")
       .orderBy("createdAt", "asc")
-      .limitToLast(60)
+      .limitToLast(40)
       .onSnapshot((snap) => {
         if (!this.dom.userChatMessages) return;
         if (snap.empty) {
           this.dom.userChatMessages.innerHTML = `<p class="chat-empty-hint">Say hi or ask anything about the questions.</p>`;
+          this.saveChatCache(uid, []);
           return;
         }
+        const rawList = [];
         const items = [];
-        snap.forEach(d => items.push(this.renderChatBubble(d.data(), "user")));
+        snap.forEach(d => {
+          const m = d.data() || {};
+          rawList.push({
+            sender: m.sender || "user",
+            text: m.text || "",
+            ts: m.createdAt?.toMillis ? m.createdAt.toMillis() : Date.now()
+          });
+          items.push(this.renderChatBubble(m, "user"));
+        });
+        this.saveChatCache(uid, rawList);
         this.dom.userChatMessages.innerHTML = items.join("");
         this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
       }, () => { });
+
+    // Instant render from local cache while Firestore syncs
+    const cachedUserMsgs = this.loadChatCache(uid);
+    if (cachedUserMsgs.length > 0 && this.dom.userChatMessages) {
+      this.dom.userChatMessages.innerHTML = cachedUserMsgs
+        .map(m => this.renderChatBubble({ sender: m.sender, text: m.text, createdAt: { toDate: () => new Date(m.ts) } }, "user"))
+        .join("");
+      this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
+    }
+  }
+
+  saveChatCache(uid, list) {
+    if (!uid) return;
+    this._chatMessagesCache[uid] = list;
+    try {
+      localStorage.setItem(`codex_chat_${uid}`, JSON.stringify(list.slice(-40)));
+    } catch { }
+  }
+
+  loadChatCache(uid) {
+    if (!uid) return [];
+    if (this._chatMessagesCache[uid]) return this._chatMessagesCache[uid];
+    try {
+      const raw = localStorage.getItem(`codex_chat_${uid}`);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          this._chatMessagesCache[uid] = parsed;
+          return parsed;
+        }
+      }
+    } catch { }
+    return [];
   }
 
   toggleUserChatDrawer(forceState = null, clearPendingOnOpen = true) {
@@ -1298,6 +1344,17 @@ class CodexApp {
 
     const uid = this.currentUser.uid;
     const chatRef = this._db.collection("chats").doc(uid);
+
+    // Optimistic UI render so sending feels instant
+    if (this.dom.userChatMessages) {
+      const hint = this.dom.userChatMessages.querySelector(".chat-empty-hint");
+      if (hint) hint.remove();
+      this.dom.userChatMessages.insertAdjacentHTML(
+        "beforeend",
+        this.renderChatBubble({ sender: "user", text, createdAt: { toDate: () => new Date() } }, "user")
+      );
+      this.dom.userChatMessages.scrollTop = this.dom.userChatMessages.scrollHeight;
+    }
     try {
       await chatRef.set({
         uid,
@@ -1394,6 +1451,11 @@ class CodexApp {
       || this._adminUsersCache.find(u => u.uid === uid)
       || { uid, name: "Student", email: "", photoURL: "assets/avatar_clean.webp" };
 
+    const cachedAdminMsgs = this.loadChatCache(uid);
+    const initialMsgsHtml = cachedAdminMsgs.length > 0
+      ? cachedAdminMsgs.map(m => this.renderChatBubble({ sender: m.sender, text: m.text, createdAt: { toDate: () => new Date(m.ts) } }, "admin")).join("")
+      : `<p class="chat-empty-hint">Loading messages...</p>`;
+
     if (this.dom.adminChatThreadView) {
       const name = this.escapeAuthText(userObj.name || "Student");
       const email = this.escapeAuthText(userObj.email || "");
@@ -1408,7 +1470,7 @@ class CodexApp {
           </div>
         </div>
         <div class="admin-chat-messages" id="adminChatMessages">
-          <p class="chat-empty-hint">Loading messages...</p>
+          ${initialMsgsHtml}
         </div>
         <form class="user-chat-form" onsubmit="app.sendAdminChatMessage(event, '${safeUid}')">
           <input type="text" id="adminChatInput" placeholder="Reply to ${name}..." autocomplete="off" maxlength="600">
@@ -1420,6 +1482,8 @@ class CodexApp {
           </button>
         </form>
       `;
+      const boxNow = document.getElementById("adminChatMessages");
+      if (boxNow) boxNow.scrollTop = boxNow.scrollHeight;
     }
 
     if (!this._db) return;
@@ -1433,16 +1497,27 @@ class CodexApp {
     this._adminThreadMsgsUnsub = this._db.collection("chats").doc(uid)
       .collection("messages")
       .orderBy("createdAt", "asc")
-      .limitToLast(100)
+      .limitToLast(40)
       .onSnapshot((snap) => {
         const box = document.getElementById("adminChatMessages");
         if (!box) return;
         if (snap.empty) {
           box.innerHTML = `<p class="chat-empty-hint">No messages yet. Say hello to start the conversation.</p>`;
+          this.saveChatCache(uid, []);
           return;
         }
+        const rawList = [];
         const items = [];
-        snap.forEach(d => items.push(this.renderChatBubble(d.data(), "admin")));
+        snap.forEach(d => {
+          const m = d.data() || {};
+          rawList.push({
+            sender: m.sender || "user",
+            text: m.text || "",
+            ts: m.createdAt?.toMillis ? m.createdAt.toMillis() : Date.now()
+          });
+          items.push(this.renderChatBubble(m, "admin"));
+        });
+        this.saveChatCache(uid, rawList);
         box.innerHTML = items.join("");
         box.scrollTop = box.scrollHeight;
         this._db.collection("chats").doc(uid).set({ unreadByAdmin: 0 }, { merge: true }).catch(() => { });
@@ -1462,6 +1537,16 @@ class CodexApp {
       || this._adminUsersCache.find(u => u.uid === uid)
       || {};
     const chatRef = this._db.collection("chats").doc(uid);
+    const box = document.getElementById("adminChatMessages");
+    if (box) {
+      const hint = box.querySelector(".chat-empty-hint");
+      if (hint) hint.remove();
+      box.insertAdjacentHTML(
+        "beforeend",
+        this.renderChatBubble({ sender: "admin", text, createdAt: { toDate: () => new Date() } }, "admin")
+      );
+      box.scrollTop = box.scrollHeight;
+    }
     try {
       await chatRef.set({
         uid,
