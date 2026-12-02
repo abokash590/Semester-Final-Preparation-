@@ -381,6 +381,12 @@ class CodexApp {
         setTimeout(resolve, 2500);
       });
 
+      this._auth.getRedirectResult().catch((err) => {
+        if (err && err.code !== "auth/popup-closed-by-user") {
+          console.warn("Redirect sign-in error:", err);
+        }
+      });
+
       this._auth.onAuthStateChanged(async (user) => {
         if (this._userDocUnsub) {
           this._userDocUnsub();
@@ -388,38 +394,23 @@ class CodexApp {
         }
 
         if (user) {
-          // Check ban status BEFORE granting access
-          let isBanned = false;
-          if (this._db && user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase()) {
-            try {
-              const snap = await this._db.collection("users").doc(user.uid).get();
-              if (snap.exists && snap.data()?.banned === true) {
-                isBanned = true;
-              }
-            } catch { }
-          }
-
-          if (isBanned) {
-            this.currentUser = null;
-            this._pendingCourseCode = null;
-            this.closeLoginPromptModal();
-            if (!this.isHomeActive) this.showHomePortal();
-            this.renderAuthUI();
-            this.syncOpenSolutionDrawers();
-            if (resolveAuthReady) {
-              resolveAuthReady();
-              resolveAuthReady = null;
-            }
-            try { await this._auth.signOut(); } catch { }
-            this.openBannedModal();
-            return;
-          }
-
           this.currentUser = user;
           if (resolveAuthReady) {
             resolveAuthReady();
             resolveAuthReady = null;
           }
+
+          // Restore pending course across redirect sign-ins if needed
+          if (!this._pendingCourseCode) {
+            try {
+              const savedPending = sessionStorage.getItem("codex_pending_course");
+              if (savedPending) {
+                this._pendingCourseCode = savedPending;
+                sessionStorage.removeItem("codex_pending_course");
+              }
+            } catch { }
+          }
+
           this.renderAuthUI();
           this.syncOpenSolutionDrawers();
           this.syncUserChatWidget();
@@ -431,6 +422,23 @@ class CodexApp {
             const pending = this._pendingCourseCode;
             this._pendingCourseCode = null;
             this.enterCourse(pending);
+          }
+
+          // Non-blocking ban check fallback (in case onSnapshot is delayed)
+          if (this._db && user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase()) {
+            this._db.collection("users").doc(user.uid).get().then(async (snap) => {
+              if (snap.exists && snap.data()?.banned === true) {
+                this.currentUser = null;
+                this._pendingCourseCode = null;
+                this.closeLoginPromptModal();
+                if (!this.isHomeActive) this.showHomePortal();
+                this.renderAuthUI();
+                this.syncOpenSolutionDrawers();
+                this.syncUserChatWidget();
+                try { await this._auth.signOut(); } catch { }
+                this.openBannedModal();
+              }
+            }).catch(() => { });
           }
         } else {
           this.stopPresenceTracking(false);
@@ -459,6 +467,12 @@ class CodexApp {
       alert("Google Sign-In is unavailable offline. Please open the live site over HTTPS.");
       return;
     }
+    if (/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent || "")) {
+      alert("Facebook/Messenger in-app browser blocks Google Sign-In. Please tap the menu (⋮) and select 'Open in Chrome / External Browser'.");
+      return;
+    }
+    if (this._signInInProgress) return;
+    this._signInInProgress = true;
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
@@ -471,16 +485,23 @@ class CodexApp {
       }
     } catch (err) {
       if (err?.code === "auth/popup-blocked") {
+        try {
+          if (this._pendingCourseCode) {
+            sessionStorage.setItem("codex_pending_course", this._pendingCourseCode);
+          }
+        } catch { }
         const provider = new firebase.auth.GoogleAuthProvider();
         await this._auth.signInWithRedirect(provider);
       } else if (err?.code === "auth/unauthorized-domain") {
         alert(`Domain "${window.location.hostname}" is not authorized in Firebase Console -> Authentication -> Settings -> Authorized domains.`);
       } else if (err?.code === "auth/operation-not-allowed") {
         alert("Google Sign-In is not enabled in Firebase Console -> Authentication -> Sign-in method.");
-      } else if (err?.code !== "auth/popup-closed-by-user") {
+      } else if (err?.code !== "auth/popup-closed-by-user" && err?.code !== "auth/cancelled-popup-request") {
         console.error("Google Sign-In error:", err);
         alert(`Sign-in error (${err?.code || "unknown"}): ${err?.message || err}`);
       }
+    } finally {
+      this._signInInProgress = false;
     }
   }
 
