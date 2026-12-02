@@ -1554,10 +1554,14 @@ class CodexApp {
     if (!lastMsg || lastMsg.sender !== "admin") return;
 
     const seenMs = chatMeta?.userLastSeenMs || 0;
-    const isSeen = Boolean(chatMeta && chatMeta.unreadByUser === 0 && seenMs >= (lastMsg.ts || 0));
+    const isSeen = Boolean(
+      chatMeta &&
+      chatMeta.unreadByUser === 0 &&
+      (seenMs === 0 || seenMs >= (lastMsg.ts || 0))
+    );
     if (!isSeen) return;
 
-    const seenTime = chatMeta.userLastSeenDate
+    const seenTime = (seenMs > 0 && chatMeta.userLastSeenDate)
       ? chatMeta.userLastSeenDate.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
       : "";
     box.insertAdjacentHTML("beforeend", `
