@@ -922,6 +922,7 @@ class CodexApp {
 
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
+      this.renderAdminChatThreadsList();
     }, (err) => {
       console.error("Admin users fetch error:", err);
       this.dom.adminUsersList.innerHTML = `<p class="admin-error-text">Could not load users (${this.escapeAuthText(err?.code || "error")}). Make sure Firestore Rules allow read for ${this.escapeAuthText(this.ADMIN_EMAIL)}.</p>`;
@@ -931,6 +932,7 @@ class CodexApp {
       if (this.dom.adminDashboardSection && !this.dom.adminDashboardSection.hidden) {
         this.renderAdminDashboardStats();
         this.renderAdminUsersList();
+        this.renderAdminChatThreadsList();
       }
     }, 15000);
 
@@ -1470,9 +1472,14 @@ class CodexApp {
       const photo = this.escapeAuthText(t.photoURL);
       const preview = this.escapeAuthText(t.lastMessage || "No messages yet");
       const safeUid = this.escapeAuthText(t.uid);
+      const userRec = (this._adminUsersCache || []).find(u => u.uid === t.uid);
+      const onlineNow = this.isUserOnline(userRec);
       return `
         <button type="button" class="admin-thread-item${active}" onclick="app.openAdminChatWithUser('${safeUid}')">
-          <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+          <div class="admin-avatar-wrap">
+            <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+            ${onlineNow ? '<span class="admin-avatar-online-dot" title="Online now"></span>' : ""}
+          </div>
           <div class="admin-thread-meta">
             <div class="admin-thread-top">
               <span class="admin-thread-name">${name}</span>
@@ -1504,11 +1511,16 @@ class CodexApp {
       const email = this.escapeAuthText(userObj.email || "");
       const photo = this.escapeAuthText(userObj.photoURL || "assets/avatar_clean.webp");
       const safeUid = this.escapeAuthText(uid);
+      const userRec = (this._adminUsersCache || []).find(u => u.uid === uid);
+      const onlineNow = this.isUserOnline(userRec);
       this.dom.adminChatThreadView.innerHTML = `
         <div class="admin-chat-header">
-          <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+          <div class="admin-avatar-wrap">
+            <img src="${photo}" alt="${name}" class="admin-thread-avatar" referrerpolicy="no-referrer" width="36" height="36">
+            ${onlineNow ? '<span class="admin-avatar-online-dot" title="Online now"></span>' : ""}
+          </div>
           <div>
-            <div class="admin-chat-peer-name">${name}</div>
+            <div class="admin-chat-peer-name">${name} ${onlineNow ? '<span class="admin-online-tag">Online</span>' : ""}</div>
             <div class="admin-chat-peer-email">${email}</div>
           </div>
         </div>
