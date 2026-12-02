@@ -5579,6 +5579,19 @@ html.direct-course-route #appLayout[hidden] {
   text-align: right;
 }
 
+.admin-seen-receipt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  align-self: flex-end;
+  margin-top: -2px;
+  padding-right: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #104535;
+}
+
 .user-chat-form {
   display: flex;
   align-items: center;

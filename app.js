@@ -1231,7 +1231,10 @@ class CodexApp {
         } else {
           this.dom.userChatUnreadBadge.hidden = true;
           if (unread > 0 && drawerOpen) {
-            this._db.collection("chats").doc(uid).set({ unreadByUser: 0 }, { merge: true }).catch(() => { });
+            this._db.collection("chats").doc(uid).set({
+              unreadByUser: 0,
+              userLastSeenAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true }).catch(() => { });
           }
         }
       }
@@ -1305,7 +1308,10 @@ class CodexApp {
     if (willOpen) {
       if (this.dom.userChatUnreadBadge) this.dom.userChatUnreadBadge.hidden = true;
       if (this._db && this.currentUser) {
-        const update = { unreadByUser: 0 };
+        const update = {
+          unreadByUser: 0,
+          userLastSeenAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
         if (clearPendingOnOpen) update.pendingAdminPopup = false;
         this._db.collection("chats").doc(this.currentUser.uid).set(update, { merge: true }).catch(() => { });
       }
@@ -1316,7 +1322,8 @@ class CodexApp {
     } else if (this._db && this.currentUser) {
       this._db.collection("chats").doc(this.currentUser.uid).set({
         pendingAdminPopup: false,
-        unreadByUser: 0
+        unreadByUser: 0,
+        userLastSeenAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true }).catch(() => { });
     }
   }
@@ -1398,9 +1405,20 @@ class CodexApp {
           photoURL: c.photoURL || "assets/avatar_clean.webp",
           lastMessage: c.lastMessage || "",
           unreadByAdmin: unread,
+          unreadByUser: Number(c.unreadByUser || 0),
+          userLastSeenMs: c.userLastSeenAt?.toMillis ? c.userLastSeenAt.toMillis() : 0,
+          userLastSeenDate: c.userLastSeenAt?.toDate ? c.userLastSeenAt.toDate() : null,
           updatedAtDate: c.updatedAt?.toDate ? c.updatedAt.toDate() : null
         });
       });
+
+      if (this._activeAdminChatUid && document.getElementById("adminChatMessages")) {
+        const activeMeta = this._adminChatsCache.find(c => c.uid === this._activeAdminChatUid);
+        const cached = this.loadChatCache(this._activeAdminChatUid);
+        if (activeMeta && cached.length > 0) {
+          this.renderAdminThreadSeenFooter(cached, activeMeta);
+        }
+      }
 
       if (this.dom.adminInboxUnreadBadge) {
         if (totalUnread > 0) {
@@ -1519,9 +1537,38 @@ class CodexApp {
         });
         this.saveChatCache(uid, rawList);
         box.innerHTML = items.join("");
+        const meta = this._adminChatsCache.find(c => c.uid === uid);
+        this.renderAdminThreadSeenFooter(rawList, meta);
         box.scrollTop = box.scrollHeight;
         this._db.collection("chats").doc(uid).set({ unreadByAdmin: 0 }, { merge: true }).catch(() => { });
       }, () => { });
+  }
+
+  renderAdminThreadSeenFooter(msgList, chatMeta) {
+    const box = document.getElementById("adminChatMessages");
+    if (!box || !Array.isArray(msgList) || msgList.length === 0) return;
+    const old = box.querySelector(".admin-seen-receipt");
+    if (old) old.remove();
+
+    const lastMsg = msgList[msgList.length - 1];
+    if (!lastMsg || lastMsg.sender !== "admin") return;
+
+    const seenMs = chatMeta?.userLastSeenMs || 0;
+    const isSeen = Boolean(chatMeta && chatMeta.unreadByUser === 0 && seenMs >= (lastMsg.ts || 0));
+    if (!isSeen) return;
+
+    const seenTime = chatMeta.userLastSeenDate
+      ? chatMeta.userLastSeenDate.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+      : "";
+    box.insertAdjacentHTML("beforeend", `
+      <div class="admin-seen-receipt">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 6 7 17 2 12"></polyline>
+          <polyline points="22 10 13 19 11 17"></polyline>
+        </svg>
+        <span>Seen${seenTime ? ` · ${this.escapeAuthText(seenTime)}` : ""}</span>
+      </div>
+    `);
   }
 
   async sendAdminChatMessage(e, uid) {
