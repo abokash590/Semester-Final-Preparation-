@@ -131,8 +131,12 @@ class CodexApp {
    * Initializes Application: Theme, Event Listeners, and Data Fetching
    */
   async init() {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
     this.initTheme();
     this.initAuth();
+    this.initScrollPositionSaver();
     this.initMermaid();
     this.bindEvents();
     this.initObserver();
@@ -1915,10 +1919,56 @@ class CodexApp {
         history.pushState(null, "", window.location.pathname + targetHash);
       }
     }
-    this.loadCourse(courseCode);
+    const loadPromise = this.loadCourse(courseCode);
     this.trackCourseVisit(courseCode);
     this.triggerWastedEffectIfPassed(courseCode);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (updateHistory) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      Promise.resolve(loadPromise).then(() => this.restoreCourseScroll(courseCode));
+    }
+  }
+
+  initScrollPositionSaver() {
+    let saveTimer = null;
+    window.addEventListener("scroll", () => {
+      if (this.isHomeActive || !this.activeCourse?.code) return;
+      if (this.dom.appLayout?.hidden) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        if (this.isHomeActive || !this.activeCourse?.code || this.dom.appLayout?.hidden) return;
+        try {
+          sessionStorage.setItem(`codex_scroll_${this.activeCourse.code}`, JSON.stringify({
+            y: Math.round(window.scrollY),
+            count: this.renderedCount || 0
+          }));
+        } catch { }
+      }, 120);
+    }, { passive: true });
+  }
+
+  restoreCourseScroll(courseCode) {
+    if (!courseCode || this.isHomeActive || this.dom.appLayout?.hidden) return;
+    try {
+      const raw = sessionStorage.getItem(`codex_scroll_${courseCode}`);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const targetY = Number(saved?.y || 0);
+      const targetCount = Number(saved?.count || 0);
+      if (targetCount > this.renderedCount && Array.isArray(this.filteredQuestions)) {
+        while (this.renderedCount < targetCount && this.renderedCount < this.filteredQuestions.length) {
+          this.renderNextChunk();
+        }
+      }
+      if (targetY > 0) {
+        requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: "instant" }));
+        setTimeout(() => {
+          if (!this.isHomeActive && this.activeCourse?.code === courseCode) {
+            window.scrollTo({ top: targetY, behavior: "instant" });
+          }
+        }, 160);
+      }
+    } catch { }
   }
 
   clearWastedEffect() {
