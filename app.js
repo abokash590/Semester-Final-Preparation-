@@ -3186,10 +3186,13 @@ class CodexApp {
     return card;
   }
 
-  toggleSolution(qId, scrollBack = false) {
+  toggleSolution(qId, anchorBottom = false) {
     const solEl = document.getElementById(`sol-${qId}`);
     if (!solEl) return;
     const btn = solEl.previousElementSibling;
+    const card = anchorBottom ? solEl.closest(".question-card") : null;
+    const bottomBefore = card ? card.getBoundingClientRect().bottom : null;
+
     const isOpen = solEl.classList.toggle("expanded");
     btn.setAttribute("aria-expanded", isOpen);
     btn.innerHTML = isOpen
@@ -3207,10 +3210,11 @@ class CodexApp {
       } else {
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
       }
-    } else if (scrollBack) {
-      const card = solEl.closest(".question-card");
-      if (card && card.getBoundingClientRect().top < 76) {
-        card.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (anchorBottom && card && bottomBefore !== null) {
+      const bottomAfter = card.getBoundingClientRect().bottom;
+      const delta = bottomAfter - bottomBefore;
+      if (delta !== 0) {
+        window.scrollBy({ top: delta, behavior: "instant" });
       }
     }
   }
