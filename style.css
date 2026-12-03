@@ -5669,7 +5669,7 @@ html.direct-course-route #appLayout[hidden] {
 
 
 /* ==========================================================================
-   INSTITUTION GATE: RAZOR-SHARP 3D MULTI-CARD CRUMPLE & REVERSE UNFOLD
+   INSTITUTION GATE: RAZOR-SHARP NOTEBOOK PAPER CRUMPLE & REVERSE UNFOLD
    ========================================================================== */
 
 body.page-crumpled,
@@ -5700,39 +5700,80 @@ body.page-unfolding .question-card,
 body.page-unfolding .question-set-body {
   transform-origin: center center;
   animation: none !important;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.4s ease, border-color 1.4s ease !important;
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 1.4s ease,
+    border-radius 1.4s ease !important;
+}
+
+body.page-unfolding .question-card {
+  clip-path: polygon(0% 0%, 25% 0%, 50% 0%, 75% 0%, 100% 0%, 100% 50%, 100% 100%, 75% 100%, 50% 100%, 25% 100%, 0% 100%, 0% 50%);
+}
+
+body.page-crumpled .question-card {
+  position: relative;
+  border-radius: 0 !important;
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.22) !important;
+}
+
+body.page-crumpled .question-card::after,
+body.page-unfolding .question-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.4s ease;
+}
+
+body.page-crumpled .question-card::after {
+  opacity: 1;
+  background:
+    linear-gradient(118deg, rgba(15, 23, 42, 0.16) 0%, transparent 24%, rgba(15, 23, 42, 0.22) 48%, rgba(255, 255, 255, 0.85) 49%, transparent 68%, rgba(15, 23, 42, 0.18) 100%),
+    linear-gradient(28deg, transparent 15%, rgba(15, 23, 42, 0.15) 36%, rgba(255, 255, 255, 0.7) 37%, transparent 58%, rgba(15, 23, 42, 0.18) 79%, transparent 92%),
+    linear-gradient(215deg, rgba(15, 23, 42, 0.12) 0%, transparent 32%, rgba(15, 23, 42, 0.2) 61%, rgba(255, 255, 255, 0.75) 62%, transparent 85%);
+}
+
+body.page-unfolding .question-card::after {
+  opacity: 0;
 }
 
 body.page-crumpled .app-header {
-  transform: perspective(700px) rotateX(16deg) rotateZ(-4deg) skew(14deg, -3deg) scale(0.92);
+  transform: perspective(600px) rotateX(22deg) rotateZ(-5deg) skew(18deg, -4deg) scale(0.86);
+  clip-path: polygon(2% 8%, 26% 0%, 52% 12%, 78% 2%, 98% 10%, 100% 88%, 74% 100%, 48% 86%, 22% 98%, 0% 84%);
 }
 
 body.page-crumpled .year-scrollspy-nav {
-  transform: perspective(600px) rotateY(20deg) rotateZ(10deg) skew(-12deg, 12deg) scale(0.84);
+  transform: perspective(500px) rotateY(26deg) rotateZ(12deg) skew(-14deg, 16deg) scale(0.78);
 }
 
 body.page-crumpled .exam-section-header {
-  transform: perspective(700px) rotateX(-14deg) rotateZ(5deg) skew(-18deg, 6deg) scale(0.86);
+  transform: perspective(600px) rotateX(-18deg) rotateZ(7deg) skew(-22deg, 8deg) scale(0.76);
+  clip-path: polygon(0% 14%, 22% 0%, 54% 18%, 82% 2%, 100% 16%, 96% 88%, 72% 100%, 44% 82%, 18% 96%, 2% 84%);
 }
 
-body.page-crumpled .question-card:nth-child(odd) {
-  transform: perspective(650px) translateX(-34px) rotateX(22deg) rotateY(-16deg) rotateZ(-10deg) skew(18deg, -9deg) scale(0.85) !important;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
-  border-color: #64748b;
+body.page-crumpled .question-card:nth-child(3n+1) {
+  transform: perspective(550px) translate(-18px, -14px) rotateX(26deg) rotateY(-22deg) rotateZ(-13deg) skew(20deg, -11deg) scale(0.72) !important;
+  clip-path: polygon(4% 10%, 24% 0%, 48% 14%, 76% 2%, 96% 14%, 90% 52%, 98% 88%, 72% 98%, 46% 84%, 22% 96%, 2% 86%, 10% 48%);
 }
 
-body.page-crumpled .question-card:nth-child(even) {
-  transform: perspective(650px) translateX(36px) rotateX(-20deg) rotateY(17deg) rotateZ(11deg) skew(-20deg, 10deg) scale(0.83) !important;
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
-  border-color: #64748b;
+body.page-crumpled .question-card:nth-child(3n+2) {
+  transform: perspective(550px) translate(22px, -36px) rotateX(-24deg) rotateY(24deg) rotateZ(14deg) skew(-22deg, 12deg) scale(0.68) !important;
+  clip-path: polygon(0% 16%, 28% 4%, 52% 0%, 78% 16%, 100% 6%, 94% 46%, 100% 90%, 76% 84%, 50% 100%, 26% 86%, 4% 94%, 8% 52%);
+}
+
+body.page-crumpled .question-card:nth-child(3n+3) {
+  transform: perspective(550px) translate(-12px, -58px) rotateX(20deg) rotateY(18deg) rotateZ(-16deg) skew(18deg, 14deg) scale(0.66) !important;
+  clip-path: polygon(6% 4%, 30% 14%, 56% 0%, 82% 12%, 98% 4%, 92% 54%, 96% 94%, 70% 86%, 44% 98%, 18% 88%, 0% 96%, 6% 48%);
 }
 
 body.page-crumpled .question-set-body {
-  transform: skewX(34deg) skewY(-6deg) scaleY(0.62);
+  transform: skewX(36deg) skewY(-8deg) scaleY(0.58);
 }
 
 body.page-crumpled .home-portal-section {
-  transform: perspective(700px) rotateX(14deg) rotateY(-12deg) rotateZ(-5deg) skew(14deg, -7deg) scale(0.86);
+  transform: perspective(600px) rotateX(18deg) rotateY(-16deg) rotateZ(-7deg) skew(16deg, -9deg) scale(0.78);
 }
 
 .inst-gate-backdrop {
