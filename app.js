@@ -144,6 +144,7 @@ class CodexApp {
     }
     this.initTheme();
     this.initAuth();
+    this.initCodexSelectListeners();
     this.initScrollPositionSaver();
     this.initMermaid();
     this.bindEvents();
@@ -906,6 +907,128 @@ class CodexApp {
     }
   }
 
+  initCodexSelectListeners() {
+    if (this._codexSelectBound) return;
+    this._codexSelectBound = true;
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".codex-select")) {
+        this.closeAllCodexSelects();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        this.closeAllCodexSelects();
+      }
+    });
+  }
+
+  closeAllCodexSelects(exceptId = null) {
+    document.querySelectorAll(".codex-select").forEach(wrap => {
+      if (exceptId && wrap.id === exceptId) return;
+      wrap.classList.remove("is-open");
+      const btn = wrap.querySelector(".codex-select-trigger");
+      const menu = wrap.querySelector(".codex-select-menu");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    });
+  }
+
+  toggleCodexSelect(wrapperId, event) {
+    if (event) event.stopPropagation();
+    const wrap = document.getElementById(wrapperId);
+    if (!wrap) return;
+    const willOpen = !wrap.classList.contains("is-open");
+    this.closeAllCodexSelects(willOpen ? wrapperId : null);
+    const btn = wrap.querySelector(".codex-select-trigger");
+    const menu = wrap.querySelector(".codex-select-menu");
+    wrap.classList.toggle("is-open", willOpen);
+    if (btn) btn.setAttribute("aria-expanded", String(willOpen));
+    if (menu) menu.hidden = !willOpen;
+  }
+
+  selectAdminInstFilter(val, btnEl) {
+    if (this.dom.adminInstitutionFilterSelect) {
+      this.dom.adminInstitutionFilterSelect.value = val;
+    }
+    const menu = document.getElementById("adminInstMenu");
+    if (menu) {
+      menu.querySelectorAll(".codex-select-option").forEach(o => o.classList.remove("selected"));
+    }
+    if (btnEl) btnEl.classList.add("selected");
+    this.updateAdminFilterCounts();
+    this.closeAllCodexSelects();
+    this.renderAdminUsersList();
+  }
+
+  selectAdminSortOption(val, label, btnEl) {
+    if (this.dom.adminUserSortSelect) {
+      this.dom.adminUserSortSelect.value = val;
+    }
+    const menu = document.getElementById("adminSortMenu");
+    if (menu) {
+      menu.querySelectorAll(".codex-select-option").forEach(o => o.classList.remove("selected"));
+    }
+    if (btnEl) btnEl.classList.add("selected");
+    const trigLabel = document.getElementById("adminSortTriggerLabel");
+    if (trigLabel) trigLabel.textContent = label;
+    this.closeAllCodexSelects();
+    this.renderAdminUsersList();
+  }
+
+  updateAdminFilterCounts() {
+    const users = this._adminUsersCache || [];
+    const counts = { all: users.length, none: 0 };
+    this.VALID_INSTITUTIONS.forEach(inst => { counts[inst] = 0; });
+    users.forEach(u => {
+      if (u.institution && Object.prototype.hasOwnProperty.call(counts, u.institution)) {
+        counts[u.institution] += 1;
+      } else {
+        counts.none += 1;
+      }
+    });
+
+    document.querySelectorAll("[data-inst-count]").forEach(el => {
+      const key = el.getAttribute("data-inst-count");
+      if (key && Object.prototype.hasOwnProperty.call(counts, key)) {
+        el.textContent = String(counts[key]);
+      }
+    });
+
+    const curVal = this.dom.adminInstitutionFilterSelect?.value || "all";
+    const labelMap = {
+      all: "All Institutions",
+      MEC: "MEC",
+      FEC: "FEC",
+      NITER: "NITER",
+      ShEC: "ShEC",
+      SIMT: "SIMT",
+      none: "Not Set"
+    };
+    const trigLabel = document.getElementById("adminInstTriggerLabel");
+    if (trigLabel) {
+      const base = labelMap[curVal] || "All Institutions";
+      const cnt = counts[curVal] ?? 0;
+      trigLabel.textContent = `${base} (${cnt})`;
+    }
+
+    const onlineCount = users.filter(u => this.isUserOnline(u)).length;
+    const bannedCount = users.filter(u => u.banned).length;
+    const activeCount = users.length - bannedCount;
+    const statusMap = {
+      all: `All (${users.length})`,
+      online: `Online (${onlineCount})`,
+      active: `Active (${activeCount})`,
+      banned: `Banned (${bannedCount})`
+    };
+    document.querySelectorAll("#adminStatusPills .admin-status-pill").forEach(pill => {
+      const onClick = pill.getAttribute("onclick") || "";
+      const m = onClick.match(/setAdminStatusFilter\('([^']+)'/);
+      if (m && statusMap[m[1]]) {
+        pill.textContent = statusMap[m[1]];
+      }
+    });
+  }
+
   setAdminStatusFilter(status, btnEl) {
     this._adminStatusFilter = status || "all";
     document.querySelectorAll(".admin-status-pill").forEach(p => p.classList.remove("active"));
@@ -1081,6 +1204,8 @@ class CodexApp {
         <div class="admin-inst-bars-grid">${instBarsHtml}</div>
       `;
     }
+
+    this.updateAdminFilterCounts();
 
     if (this.dom.adminCalculatedInsights) {
       const totalSec = users.reduce((s, u) => s + (u.studySeconds || 0), 0);

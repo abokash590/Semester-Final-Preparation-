@@ -559,21 +559,69 @@
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
         </div>
-        <select id="adminInstitutionFilterSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Filter by institution">
-          <option value="all">All Institutions</option>
-          <option value="MEC">MEC</option>
-          <option value="FEC">FEC</option>
-          <option value="NITER">NITER</option>
-          <option value="ShEC">ShEC</option>
-          <option value="SIMT">SIMT</option>
-          <option value="none">Not Set</option>
-        </select>
-        <select id="adminUserSortSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Sort users">
-          <option value="recent">Sort: Latest Login</option>
-          <option value="first">Sort: First Sign-In</option>
-          <option value="logins">Sort: Most Logins</option>
-          <option value="name">Sort: Name (A-Z)</option>
-        </select>
+        <div class="codex-select" id="adminInstitutionDropdown">
+          <input type="hidden" id="adminInstitutionFilterSelect" value="all">
+          <button type="button" class="codex-select-trigger" onclick="app.toggleCodexSelect('adminInstitutionDropdown', event)" aria-haspopup="listbox" aria-expanded="false">
+            <span class="codex-select-label" id="adminInstTriggerLabel">All Institutions</span>
+            <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="codex-select-menu" id="adminInstMenu" role="listbox" aria-label="Filter by institution" hidden>
+            <button type="button" class="codex-select-option selected" data-value="all" onclick="app.selectAdminInstFilter('all', this)">
+              <span class="codex-opt-text">All Institutions</span>
+              <span class="codex-opt-count" data-inst-count="all">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="MEC" onclick="app.selectAdminInstFilter('MEC', this)">
+              <span class="codex-opt-text">MEC</span>
+              <span class="codex-opt-count" data-inst-count="MEC">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="FEC" onclick="app.selectAdminInstFilter('FEC', this)">
+              <span class="codex-opt-text">FEC</span>
+              <span class="codex-opt-count" data-inst-count="FEC">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="NITER" onclick="app.selectAdminInstFilter('NITER', this)">
+              <span class="codex-opt-text">NITER</span>
+              <span class="codex-opt-count" data-inst-count="NITER">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="ShEC" onclick="app.selectAdminInstFilter('ShEC', this)">
+              <span class="codex-opt-text">ShEC</span>
+              <span class="codex-opt-count" data-inst-count="ShEC">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="SIMT" onclick="app.selectAdminInstFilter('SIMT', this)">
+              <span class="codex-opt-text">SIMT</span>
+              <span class="codex-opt-count" data-inst-count="SIMT">0</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="none" onclick="app.selectAdminInstFilter('none', this)">
+              <span class="codex-opt-text">Not Set</span>
+              <span class="codex-opt-count" data-inst-count="none">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="codex-select" id="adminSortDropdown">
+          <input type="hidden" id="adminUserSortSelect" value="recent">
+          <button type="button" class="codex-select-trigger" onclick="app.toggleCodexSelect('adminSortDropdown', event)" aria-haspopup="listbox" aria-expanded="false">
+            <span class="codex-select-label" id="adminSortTriggerLabel">Sort: Latest Login</span>
+            <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="codex-select-menu" id="adminSortMenu" role="listbox" aria-label="Sort users" hidden>
+            <button type="button" class="codex-select-option selected" data-value="recent" onclick="app.selectAdminSortOption('recent', 'Sort: Latest Login', this)">
+              <span class="codex-opt-text">Sort: Latest Login</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="first" onclick="app.selectAdminSortOption('first', 'Sort: First Sign-In', this)">
+              <span class="codex-opt-text">Sort: First Sign-In</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="logins" onclick="app.selectAdminSortOption('logins', 'Sort: Most Logins', this)">
+              <span class="codex-opt-text">Sort: Most Logins</span>
+            </button>
+            <button type="button" class="codex-select-option" data-value="name" onclick="app.selectAdminSortOption('name', 'Sort: Name (A-Z)', this)">
+              <span class="codex-opt-text">Sort: Name (A-Z)</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Users List -->
