@@ -1119,8 +1119,8 @@ class CodexApp {
         : `
           <button type="button" class="admin-msg-btn" onclick="app.openAdminChatWithUser('${safeUid}')">Message</button>
           ${u.banned
-            ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
-            : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`}`;
+          ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
+          : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`}`;
       return `
         <div class="admin-user-row${u.banned ? " is-banned-row" : (onlineNow ? " is-online-row" : "")}">
           <div class="admin-avatar-wrap">
@@ -1705,6 +1705,17 @@ class CodexApp {
   /**
    * Initializes Live Exam Countdown & Routine Popover
    */
+  getCourseAutoStatus(courseCode, now = new Date()) {
+    const schedule = this.examSchedule;
+    if (!Array.isArray(schedule) || schedule.length === 0) return null;
+    const item = schedule.find(e => e.code === courseCode);
+    if (!item) return null;
+    if (item.date <= now) return "passed";
+    const nextExam = schedule.find(e => e.date > now);
+    if (nextExam && nextExam.code === courseCode) return "next";
+    return "";
+  }
+
   initExamSchedule() {
     const SCHEDULE = [
       { code: "CSE-4101", short: "AI", name: "Artificial Intelligence", date: new Date(2026, 10, 29, 10, 0, 0), displayDate: "29 Nov", day: "Sunday" },
@@ -1713,6 +1724,7 @@ class CodexApp {
       { code: "SS-4103", short: "ENT", name: "Entrepreneurship for IT Business", date: new Date(2026, 11, 10, 10, 0, 0), displayDate: "10 Dec", day: "Thursday" },
       { code: "CSE-4126", short: "DS", name: "Introduction to Data Science", date: new Date(2026, 11, 15, 10, 0, 0), displayDate: "15 Dec", day: "Tuesday" }
     ];
+    this.examSchedule = SCHEDULE;
 
     const updateCountdown = () => {
       const now = new Date();
@@ -1855,8 +1867,10 @@ class CodexApp {
       const slotNum = idx + 1;
       const angle = angles[idx] ?? (-90 + idx * 72);
       const short = c.short_name || c.code.split("-")[1] || c.code;
-      const isPassed = c.status === "passed";
-      const isNext   = c.status === "next";
+      const autoStatus = this.getCourseAutoStatus(c.code);
+      const effectiveStatus = autoStatus !== null ? autoStatus : c.status;
+      const isPassed = effectiveStatus === "passed";
+      const isNext = effectiveStatus === "next";
 
       /* ── WASTED stamp overlay (passed courses) ─────────────────────── */
       const wastedOverlay = isPassed ? `
@@ -2024,7 +2038,8 @@ class CodexApp {
 
   triggerWastedEffectIfPassed(courseCode) {
     const course = this.manifest?.courses?.find(c => c.code === courseCode);
-    if (!course || course.status !== "passed") return;
+    const autoStatus = this.getCourseAutoStatus(courseCode) ?? course?.status;
+    if (autoStatus !== "passed") return;
 
     this._wastedTimer = setTimeout(() => {
       if (this.isHomeActive || this.activeCourse?.code !== courseCode) return;
@@ -2065,16 +2080,16 @@ class CodexApp {
   }
 
   async loadCourse(courseCode, customFile = null) {
-      const course = (this.manifest?.courses || []).find(c => c.code === courseCode) || {
-        code: courseCode,
-        name: courseCode,
-        file: customFile || `${courseCode.toLowerCase()}.json`,
-        years: [2023, 2024],
-        topics: []
-      };
+    const course = (this.manifest?.courses || []).find(c => c.code === courseCode) || {
+      code: courseCode,
+      name: courseCode,
+      file: customFile || `${courseCode.toLowerCase()}.json`,
+      years: [2023, 2024],
+      topics: []
+    };
 
-      this.activeCourse = course;
-      if(this.dom.courseSelect) this.dom.courseSelect.value = course.code;
+    this.activeCourse = course;
+    if (this.dom.courseSelect) this.dom.courseSelect.value = course.code;
     if (this.dom.activeCourseLabel) this.dom.activeCourseLabel.innerText = "with Abokash";
     document.title = `${course.code} — Ronaldo is the GOAT`;
     this.renderCourseNavbar();
@@ -2407,11 +2422,11 @@ class CodexApp {
     const colleges = ["MEC", "FEC", "NITER", "ShEC", "SIMT"];
     const collegeNodes = colleges.map(col => {
       const isColActive = this.activeTermCollege === col;
-      
+
       const colTermTests = isColActive
         ? this.rawQuestions.filter(q => q.exam === 'term' && (q.college === col || (!q.college && col === 'MEC')))
         : [];
-      
+
       const subNodesHtml = colTermTests.map(tt => {
         const num = String(tt.term_no || 1).padStart(2, "0");
         return `<button type="button" class="scrollspy-thread-node scrollspy-sub-tt-node scrollspy-q-dot" data-qid="${tt.id}" onclick="event.stopPropagation(); app.scrollToQuestion('${tt.id}')" title="${tt.qno}">Term Test ${num}</button>`;
@@ -3208,7 +3223,7 @@ class CodexApp {
     `;
 
     const hasValidSolution = (Array.isArray(q.subparts) && q.subparts.some(s => s.solution?.steps?.length > 0)) ||
-                             (q.solution?.steps?.length > 0);
+      (q.solution?.steps?.length > 0);
 
     const solutionContentHtml = hasValidSolution
       ? `<div class="subparts-solutions-wrapper">${subpartsSolutionsHtml}${endMarkerHtml}</div>`

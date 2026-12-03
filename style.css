@@ -1436,8 +1436,9 @@ body.is-home-view .app-header,
   margin-bottom: 10px;
 }
 
-/* On node-slot-2 (MSA, top-right), keep arrow pointing left toward the nest */
-.node-slot-2 .next-callout {
+/* On right-side nodes (MSA slot 2, ENT slot 3), keep arrow pointing left toward the nest */
+.node-slot-2 .next-callout,
+.node-slot-3 .next-callout {
   right: auto;
   left: 100%;
   top: -12%;
@@ -1447,13 +1448,15 @@ body.is-home-view .app-header,
   align-items: flex-start;
 }
 
-.node-slot-2 .next-callout-text {
+.node-slot-2 .next-callout-text,
+.node-slot-3 .next-callout-text {
   text-align: left;
   margin-bottom: 0;
   margin-top: 2px;
 }
 
-.node-slot-2 .next-callout-arrow {
+.node-slot-2 .next-callout-arrow,
+.node-slot-3 .next-callout-arrow {
   transform: none;
 }
 
