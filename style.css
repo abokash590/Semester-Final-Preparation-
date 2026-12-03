@@ -5669,7 +5669,7 @@ html.direct-course-route #appLayout[hidden] {
 
 
 /* ==========================================================================
-   INSTITUTION GATE: SVG DISPLACEMENT + MULTI-CARD CRUMPLE & REVERSE UNFOLD
+   INSTITUTION GATE: RAZOR-SHARP 3D MULTI-CARD CRUMPLE & REVERSE UNFOLD
    ========================================================================== */
 
 body.page-crumpled,
@@ -5687,65 +5687,58 @@ body.page-unfolding .home-portal-section,
 body.page-unfolding .user-chat-widget {
   pointer-events: none;
   user-select: none;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.4s ease, opacity 1.4s ease;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body.page-crumpled .year-scrollspy-rail,
+body.page-crumpled .year-scrollspy-nav,
 body.page-crumpled .exam-section-header,
 body.page-crumpled .question-card,
-body.page-unfolding .year-scrollspy-rail,
+body.page-crumpled .question-set-body,
+body.page-unfolding .year-scrollspy-nav,
 body.page-unfolding .exam-section-header,
-body.page-unfolding .question-card {
+body.page-unfolding .question-card,
+body.page-unfolding .question-set-body {
   transform-origin: center center;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
-}
-
-body.page-crumpled .app-header,
-body.page-crumpled .app-layout,
-body.page-crumpled .home-portal-section,
-body.page-crumpled .user-chat-widget {
-  filter: url(#paperCrumpleFilter);
-  opacity: 1;
-}
-
-body.page-unfolding .app-header,
-body.page-unfolding .app-layout,
-body.page-unfolding .home-portal-section,
-body.page-unfolding .user-chat-widget {
-  filter: url(#paperCrumpleFilter);
-  opacity: 1;
+  animation: none !important;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.4s ease, border-color 1.4s ease !important;
 }
 
 body.page-crumpled .app-header {
-  transform: perspective(700px) rotateX(12deg) rotateZ(-3.5deg) skew(10deg, -3deg) scale(0.93);
+  transform: perspective(700px) rotateX(16deg) rotateZ(-4deg) skew(14deg, -3deg) scale(0.92);
 }
 
-body.page-crumpled .year-scrollspy-rail {
-  transform: perspective(600px) rotateY(16deg) rotateZ(8deg) skew(-9deg, 10deg) scale(0.86);
+body.page-crumpled .year-scrollspy-nav {
+  transform: perspective(600px) rotateY(20deg) rotateZ(10deg) skew(-12deg, 12deg) scale(0.84);
 }
 
 body.page-crumpled .exam-section-header {
-  transform: perspective(700px) rotateX(-10deg) rotateZ(4deg) skew(-14deg, 5deg) scale(0.88);
+  transform: perspective(700px) rotateX(-14deg) rotateZ(5deg) skew(-18deg, 6deg) scale(0.86);
 }
 
 body.page-crumpled .question-card:nth-child(odd) {
-  transform: perspective(650px) translateX(-28px) rotateX(18deg) rotateY(-14deg) rotateZ(-9deg) skew(16deg, -8deg) scale(0.86);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
-  border-color: #94a3b8;
+  transform: perspective(650px) translateX(-34px) rotateX(22deg) rotateY(-16deg) rotateZ(-10deg) skew(18deg, -9deg) scale(0.85) !important;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+  border-color: #64748b;
 }
 
 body.page-crumpled .question-card:nth-child(even) {
-  transform: perspective(650px) translateX(30px) rotateX(-16deg) rotateY(15deg) rotateZ(10deg) skew(-18deg, 9deg) scale(0.84);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
-  border-color: #94a3b8;
+  transform: perspective(650px) translateX(36px) rotateX(-20deg) rotateY(17deg) rotateZ(11deg) skew(-20deg, 10deg) scale(0.83) !important;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16);
+  border-color: #64748b;
+}
+
+body.page-crumpled .question-set-body {
+  transform: skewX(34deg) skewY(-6deg) scaleY(0.62);
 }
 
 body.page-crumpled .home-portal-section {
-  transform: perspective(700px) rotateX(10deg) rotateY(-8deg) rotateZ(-4deg) skew(11deg, -6deg) scale(0.86);
+  transform: perspective(700px) rotateX(14deg) rotateY(-12deg) rotateZ(-5deg) skew(14deg, -7deg) scale(0.86);
 }
 
 .inst-gate-backdrop {
   background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   z-index: 3000;
 }
 
