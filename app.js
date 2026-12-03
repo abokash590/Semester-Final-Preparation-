@@ -1791,17 +1791,31 @@ class CodexApp {
 
   openInstitutionGateModal(qId = null) {
     if (!this.dom.institutionGateModal) return;
+    if (this._instModalShowTimer) {
+      clearTimeout(this._instModalShowTimer);
+      this._instModalShowTimer = null;
+    }
     this._pendingInstitutionQId = qId;
     this._selectedInstitutionDraft = null;
     document.querySelectorAll(".inst-option-btn").forEach(b => b.classList.remove("selected"));
     if (this.dom.instConfirmBtn) this.dom.instConfirmBtn.disabled = true;
+    this.dom.institutionGateModal.hidden = true;
     document.body.classList.remove("page-unfolding");
     document.body.classList.add("page-crumpled");
     this.animateCrumpleDisplacement(0, 95, 1400);
-    this.dom.institutionGateModal.hidden = false;
+    this._instModalShowTimer = setTimeout(() => {
+      this._instModalShowTimer = null;
+      if (document.body.classList.contains("page-crumpled") && this.dom.institutionGateModal) {
+        this.dom.institutionGateModal.hidden = false;
+      }
+    }, 1400);
   }
 
   closeInstitutionGateModal(immediate = false) {
+    if (this._instModalShowTimer) {
+      clearTimeout(this._instModalShowTimer);
+      this._instModalShowTimer = null;
+    }
     if (this.dom.institutionGateModal) {
       this.dom.institutionGateModal.hidden = true;
     }
