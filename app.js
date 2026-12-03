@@ -1802,7 +1802,7 @@ class CodexApp {
     this.dom.institutionGateModal.hidden = true;
     document.body.classList.remove("page-unfolding");
     document.body.classList.add("page-crumpled");
-    this.animateCrumpleDisplacement(0, 95, 1400);
+    this.animateCrumpleDisplacement(0, 120, 1400);
     this._instModalShowTimer = setTimeout(() => {
       this._instModalShowTimer = null;
       if (document.body.classList.contains("page-crumpled") && this.dom.institutionGateModal) {
@@ -1866,7 +1866,7 @@ class CodexApp {
 
     document.body.classList.remove("page-crumpled");
     document.body.classList.add("page-unfolding");
-    this.animateCrumpleDisplacement(95, 0, 1400);
+    this.animateCrumpleDisplacement(120, 0, 1400);
 
     setTimeout(() => {
       document.body.classList.remove("page-unfolding");

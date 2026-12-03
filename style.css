@@ -5704,15 +5704,15 @@ body.page-crumpled .app-header,
 body.page-crumpled .app-layout,
 body.page-crumpled .home-portal-section,
 body.page-crumpled .user-chat-widget {
-  filter: url(#paperCrumpleFilter) blur(1.8px) contrast(0.92);
-  opacity: 0.92;
+  filter: url(#paperCrumpleFilter);
+  opacity: 1;
 }
 
 body.page-unfolding .app-header,
 body.page-unfolding .app-layout,
 body.page-unfolding .home-portal-section,
 body.page-unfolding .user-chat-widget {
-  filter: url(#paperCrumpleFilter) blur(0px) contrast(1);
+  filter: url(#paperCrumpleFilter);
   opacity: 1;
 }
 
