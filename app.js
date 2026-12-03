@@ -1797,7 +1797,7 @@ class CodexApp {
     if (this.dom.instConfirmBtn) this.dom.instConfirmBtn.disabled = true;
     document.body.classList.remove("page-unfolding");
     document.body.classList.add("page-crumpled");
-    this.animateCrumpleDisplacement(0, 95, 700);
+    this.animateCrumpleDisplacement(0, 95, 1400);
     this.dom.institutionGateModal.hidden = false;
   }
 
@@ -1852,7 +1852,7 @@ class CodexApp {
 
     document.body.classList.remove("page-crumpled");
     document.body.classList.add("page-unfolding");
-    this.animateCrumpleDisplacement(95, 0, 700);
+    this.animateCrumpleDisplacement(95, 0, 1400);
 
     setTimeout(() => {
       document.body.classList.remove("page-unfolding");
@@ -1864,7 +1864,7 @@ class CodexApp {
           this.toggleSolution(pendingQId);
         }
       }
-    }, 720);
+    }, 1420);
   }
 
   syncOpenSolutionDrawers() {

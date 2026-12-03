@@ -5687,7 +5687,7 @@ body.page-unfolding .home-portal-section,
 body.page-unfolding .user-chat-widget {
   pointer-events: none;
   user-select: none;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease, opacity 0.7s ease;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 1.4s ease, opacity 1.4s ease;
 }
 
 body.page-crumpled .year-scrollspy-rail,
@@ -5697,7 +5697,7 @@ body.page-unfolding .year-scrollspy-rail,
 body.page-unfolding .exam-section-header,
 body.page-unfolding .question-card {
   transform-origin: center center;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease;
 }
 
 body.page-crumpled .app-header,
@@ -5741,22 +5741,7 @@ body.page-crumpled .home-portal-section {
 }
 
 .inst-gate-backdrop {
-  background:
-    repeating-linear-gradient(
-      -32deg,
-      rgba(15, 23, 42, 0.045) 0px,
-      rgba(15, 23, 42, 0.045) 1.5px,
-      transparent 1.5px,
-      transparent 34px
-    ),
-    repeating-linear-gradient(
-      48deg,
-      rgba(16, 69, 53, 0.04) 0px,
-      rgba(16, 69, 53, 0.04) 1.5px,
-      transparent 1.5px,
-      transparent 46px
-    ),
-    rgba(15, 23, 42, 0.14);
+  background: transparent;
   z-index: 3000;
 }
 
@@ -5768,7 +5753,7 @@ body.page-crumpled .home-portal-section {
   box-shadow:
     0 24px 60px rgba(15, 23, 42, 0.35),
     0 0 0 4px rgba(16, 69, 53, 0.14);
-  animation: instCardPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: instCardPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes instCardPopIn {
