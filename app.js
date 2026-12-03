@@ -52,7 +52,11 @@ class CodexApp {
     // Firebase Auth & Solution Gate State
     this.ADMIN_EMAIL = "ahmeds89thdoc@gmail.com";
     this.VIP_CHAT_EMAIL = "marufaafroz90@gmail.com";
+    this.VALID_INSTITUTIONS = ["MEC", "FEC", "NITER", "ShEC", "SIMT"];
     this.currentUser = null;
+    this.currentUserInstitution = null;
+    this._pendingInstitutionQId = null;
+    this._selectedInstitutionDraft = null;
     this._pendingCourseCode = null;
     this._adminUsersCache = [];
     this._adminStatusFilter = "all";
@@ -96,6 +100,8 @@ class CodexApp {
       navbarAuthSlot: document.getElementById("navbarAuthSlot"),
       loginPromptModal: document.getElementById("loginPromptModal"),
       bannedModal: document.getElementById("bannedModal"),
+      institutionGateModal: document.getElementById("institutionGateModal"),
+      instConfirmBtn: document.getElementById("instConfirmBtn"),
       adminDashboardSection: document.getElementById("adminDashboardSection"),
       wastedCourseOverlay: document.getElementById("wastedCourseOverlay"),
       adminUsersList: document.getElementById("adminUsersList"),
@@ -107,8 +113,10 @@ class CodexApp {
       adminTopCourse: document.getElementById("adminTopCourse"),
       adminCourseBreakdown: document.getElementById("adminCourseBreakdown"),
       adminDeviceBreakdown: document.getElementById("adminDeviceBreakdown"),
+      adminInstitutionBreakdown: document.getElementById("adminInstitutionBreakdown"),
       adminCalculatedInsights: document.getElementById("adminCalculatedInsights"),
       adminUserSearchInput: document.getElementById("adminUserSearchInput"),
+      adminInstitutionFilterSelect: document.getElementById("adminInstitutionFilterSelect"),
       adminUserSortSelect: document.getElementById("adminUserSortSelect"),
       adminUsersTabPane: document.getElementById("adminUsersTabPane"),
       adminMessagesTabPane: document.getElementById("adminMessagesTabPane"),
@@ -395,6 +403,7 @@ class CodexApp {
 
         if (user) {
           this.currentUser = user;
+          this.currentUserInstitution = null;
           if (resolveAuthReady) {
             resolveAuthReady();
             resolveAuthReady = null;
@@ -424,13 +433,21 @@ class CodexApp {
             this.enterCourse(pending);
           }
 
-          // Non-blocking ban check fallback (in case onSnapshot is delayed)
-          if (this._db && user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase()) {
+          // Non-blocking ban & institution check fallback (in case onSnapshot is delayed)
+          if (this._db) {
             this._db.collection("users").doc(user.uid).get().then(async (snap) => {
-              if (snap.exists && snap.data()?.banned === true) {
+              if (!snap.exists) return;
+              const data = snap.data() || {};
+              if (data.institution && this.VALID_INSTITUTIONS.includes(data.institution)) {
+                this.currentUserInstitution = data.institution;
+                this.syncOpenSolutionDrawers();
+              }
+              if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
                 this.currentUser = null;
+                this.currentUserInstitution = null;
                 this._pendingCourseCode = null;
                 this.closeLoginPromptModal();
+                this.closeInstitutionGateModal(true);
                 if (!this.isHomeActive) this.showHomePortal();
                 this.renderAuthUI();
                 this.syncOpenSolutionDrawers();
@@ -443,6 +460,8 @@ class CodexApp {
         } else {
           this.stopPresenceTracking(false);
           this.currentUser = null;
+          this.currentUserInstitution = null;
+          this.closeInstitutionGateModal(true);
           if (resolveAuthReady) {
             resolveAuthReady();
             resolveAuthReady = null;
@@ -800,20 +819,30 @@ class CodexApp {
   }
 
   watchCurrentUserBanStatus(user) {
-    if (!this._db || !user || user.email?.toLowerCase() === this.ADMIN_EMAIL.toLowerCase()) return;
+    if (!this._db || !user) return;
     if (this._userDocUnsub) {
       this._userDocUnsub();
       this._userDocUnsub = null;
     }
     this._userDocUnsub = this._db.collection("users").doc(user.uid).onSnapshot(async (snap) => {
-      if (snap.exists && snap.data()?.banned === true) {
+      if (!snap.exists) return;
+      const data = snap.data() || {};
+      if (data.institution && this.VALID_INSTITUTIONS.includes(data.institution)) {
+        if (this.currentUserInstitution !== data.institution) {
+          this.currentUserInstitution = data.institution;
+          this.syncOpenSolutionDrawers();
+        }
+      }
+      if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
         if (this._userDocUnsub) {
           this._userDocUnsub();
           this._userDocUnsub = null;
         }
         this.currentUser = null;
+        this.currentUserInstitution = null;
         this._pendingCourseCode = null;
         this.closeLoginPromptModal();
+        this.closeInstitutionGateModal(true);
         if (!this.isHomeActive) this.showHomePortal();
         this.renderAuthUI();
         this.syncOpenSolutionDrawers();
@@ -911,6 +940,7 @@ class CodexApp {
           solutionsViewed: Number(u.solutionsViewed || 0),
           lastQuestion: u.lastQuestion || "",
           banned: Boolean(u.banned),
+          institution: u.institution || "",
           isOnline: Boolean(u.isOnline),
           lastHeartbeatMs: u.lastHeartbeat?.toMillis ? u.lastHeartbeat.toMillis() : 0,
           firstLoginMs: u.firstLogin?.toMillis ? u.firstLogin.toMillis() : 0,
@@ -993,27 +1023,62 @@ class CodexApp {
       const courses = this.manifest?.courses || [];
       if (courses.length === 0) {
         this.dom.adminCourseBreakdown.innerHTML = "";
-        return;
+      } else {
+        const maxCount = Math.max(1, ...courses.map(c => courseCounts[c.code] || 0));
+        const barsHtml = courses.map(c => {
+          const count = courseCounts[c.code] || 0;
+          const pct = Math.round((count / maxCount) * 100);
+          const short = this.escapeAuthText(c.short_name || c.code);
+          return `
+            <div class="admin-course-bar-item">
+              <div class="admin-course-bar-top">
+                <span class="admin-course-bar-label">${short}</span>
+                <span class="admin-course-bar-val">${count}</span>
+              </div>
+              <div class="admin-course-bar-track">
+                <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>`;
+        }).join("");
+        this.dom.adminCourseBreakdown.innerHTML = `
+          <div class="admin-section-title">Course Activity (Last Visited)</div>
+          <div class="admin-course-bars-grid">${barsHtml}</div>
+        `;
       }
-      const maxCount = Math.max(1, ...courses.map(c => courseCounts[c.code] || 0));
-      const barsHtml = courses.map(c => {
-        const count = courseCounts[c.code] || 0;
-        const pct = Math.round((count / maxCount) * 100);
-        const short = this.escapeAuthText(c.short_name || c.code);
+    }
+
+    if (this.dom.adminInstitutionBreakdown) {
+      const instCounts = {};
+      this.VALID_INSTITUTIONS.forEach(inst => { instCounts[inst] = 0; });
+      let notSetCount = 0;
+      users.forEach(u => {
+        if (u.institution && Object.prototype.hasOwnProperty.call(instCounts, u.institution)) {
+          instCounts[u.institution] += 1;
+        } else {
+          notSetCount += 1;
+        }
+      });
+      const maxInst = Math.max(1, ...Object.values(instCounts), notSetCount);
+      const instItems = [
+        ...this.VALID_INSTITUTIONS.map(inst => ({ label: inst, count: instCounts[inst] })),
+        ...(notSetCount > 0 ? [{ label: "Not Set", count: notSetCount }] : [])
+      ];
+      const instBarsHtml = instItems.map(item => {
+        const pct = Math.round((item.count / maxInst) * 100);
         return `
           <div class="admin-course-bar-item">
             <div class="admin-course-bar-top">
-              <span class="admin-course-bar-label">${short}</span>
-              <span class="admin-course-bar-val">${count}</span>
+              <span class="admin-course-bar-label">${this.escapeAuthText(item.label)}</span>
+              <span class="admin-course-bar-val">${item.count}</span>
             </div>
             <div class="admin-course-bar-track">
               <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
             </div>
           </div>`;
       }).join("");
-      this.dom.adminCourseBreakdown.innerHTML = `
-        <div class="admin-section-title">Course Activity (Last Visited)</div>
-        <div class="admin-course-bars-grid">${barsHtml}</div>
+      this.dom.adminInstitutionBreakdown.innerHTML = `
+        <div class="admin-section-title">Institution Breakdown</div>
+        <div class="admin-inst-bars-grid">${instBarsHtml}</div>
       `;
     }
 
@@ -1062,6 +1127,7 @@ class CodexApp {
   renderAdminUsersList() {
     if (!this.dom.adminUsersList) return;
     const query = (this.dom.adminUserSearchInput?.value || "").trim().toLowerCase();
+    const instFilter = this.dom.adminInstitutionFilterSelect?.value || "all";
     const sortBy = this.dom.adminUserSortSelect?.value || "recent";
 
     let list = [...(this._adminUsersCache || [])];
@@ -1072,10 +1138,16 @@ class CodexApp {
     } else if (this._adminStatusFilter === "active") {
       list = list.filter(u => !u.banned);
     }
+    if (instFilter === "none") {
+      list = list.filter(u => !u.institution);
+    } else if (instFilter !== "all") {
+      list = list.filter(u => u.institution === instFilter);
+    }
     if (query) {
       list = list.filter(u =>
         u.name.toLowerCase().includes(query) ||
         u.email.toLowerCase().includes(query) ||
+        u.institution.toLowerCase().includes(query) ||
         u.lastCourse.toLowerCase().includes(query)
       );
     }
@@ -1137,6 +1209,7 @@ class CodexApp {
             <div class="admin-user-email">${email}</div>
             <div class="admin-user-tags">
               ${onlineNow && currentPage !== "-" ? `<span class="admin-meta-chip admin-reading-chip">On: ${currentPage}</span>` : ""}
+              <span class="admin-meta-chip ${u.institution ? "admin-inst-chip" : "admin-inst-chip-missing"}">${u.institution ? this.escapeAuthText(u.institution) : "No Institution"}</span>
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
               ${u.location ? `<span class="admin-meta-chip">${this.escapeAuthText(u.location)}</span>` : ""}
@@ -1179,10 +1252,11 @@ class CodexApp {
   exportAdminUsersCsv() {
     if (!this.isAdminUser() || !this._adminUsersCache?.length) return;
     const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-    const header = ["Name", "Email", "Tier", "Online", "Current Page", "Last Course", "OS/Browser", "Location", "Source", "Study Time", "Solutions Viewed", "Last Question", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
+    const header = ["Name", "Email", "Institution", "Tier", "Online", "Current Page", "Last Course", "OS/Browser", "Location", "Source", "Study Time", "Solutions Viewed", "Last Question", "Login Count", "First Sign-In", "Last Login"].map(esc).join(",");
     const rows = this._adminUsersCache.map(u => [
       u.name,
       u.email,
+      u.institution || "Not Set",
       this.getEngagementTier(u).label,
       this.isUserOnline(u) ? "Yes" : "No",
       u.currentPage || "-",
@@ -1685,10 +1759,88 @@ class CodexApp {
     `;
   }
 
+  hasSolutionAccess() {
+    return Boolean(
+      this.currentUser &&
+      this.currentUserInstitution &&
+      this.VALID_INSTITUTIONS.includes(this.currentUserInstitution)
+    );
+  }
+
+  openInstitutionGateModal(qId = null) {
+    if (!this.dom.institutionGateModal) return;
+    this._pendingInstitutionQId = qId;
+    this._selectedInstitutionDraft = null;
+    document.querySelectorAll(".inst-option-btn").forEach(b => b.classList.remove("selected"));
+    if (this.dom.instConfirmBtn) this.dom.instConfirmBtn.disabled = true;
+    document.body.classList.remove("page-unfolding");
+    document.body.classList.add("page-crumpled");
+    this.dom.institutionGateModal.hidden = false;
+  }
+
+  closeInstitutionGateModal(immediate = false) {
+    if (this.dom.institutionGateModal) {
+      this.dom.institutionGateModal.hidden = true;
+    }
+    if (immediate) {
+      document.body.classList.remove("page-crumpled", "page-unfolding");
+      this._pendingInstitutionQId = null;
+      this._selectedInstitutionDraft = null;
+    }
+  }
+
+  selectInstitutionOption(inst, btnEl) {
+    if (!this.VALID_INSTITUTIONS.includes(inst)) return;
+    this._selectedInstitutionDraft = inst;
+    document.querySelectorAll(".inst-option-btn").forEach(b => b.classList.remove("selected"));
+    if (btnEl) btnEl.classList.add("selected");
+    if (this.dom.instConfirmBtn) this.dom.instConfirmBtn.disabled = false;
+  }
+
+  confirmInstitutionSelection() {
+    const inst = this._selectedInstitutionDraft;
+    if (!this.VALID_INSTITUTIONS.includes(inst) || !this.currentUser) return;
+
+    this.currentUserInstitution = inst;
+    if (this._db) {
+      try {
+        this._db.collection("users").doc(this.currentUser.uid).set({
+          institution: inst,
+          institutionSetAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch((err) => {
+          console.warn("Could not save institution to Firestore:", err);
+        });
+      } catch (err) {
+        console.warn("Could not save institution to Firestore:", err);
+      }
+    }
+
+    const pendingQId = this._pendingInstitutionQId;
+    this._pendingInstitutionQId = null;
+    this._selectedInstitutionDraft = null;
+    if (this.dom.institutionGateModal) {
+      this.dom.institutionGateModal.hidden = true;
+    }
+
+    document.body.classList.remove("page-crumpled");
+    document.body.classList.add("page-unfolding");
+
+    setTimeout(() => {
+      document.body.classList.remove("page-unfolding");
+      this.syncOpenSolutionDrawers();
+      if (pendingQId) {
+        const solEl = document.getElementById(`sol-${pendingQId}`);
+        if (solEl && !solEl.classList.contains("expanded")) {
+          this.toggleSolution(pendingQId);
+        }
+      }
+    }, 720);
+  }
+
   syncOpenSolutionDrawers() {
     document.querySelectorAll(".solution-drawer-body").forEach(solEl => {
       const qId = solEl.id.replace(/^sol-/, "");
-      if (this.currentUser) {
+      if (this.hasSolutionAccess()) {
         if (this._solutionHtmlCache[qId]) {
           solEl.innerHTML = this._solutionHtmlCache[qId];
           if (solEl.classList.contains("expanded")) {
@@ -1697,6 +1849,12 @@ class CodexApp {
           }
         }
       } else {
+        solEl.classList.remove("expanded");
+        const btn = solEl.previousElementSibling;
+        if (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          btn.innerHTML = '<svg class="toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Reveal Solution</span>';
+        }
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
       }
     });
@@ -3255,7 +3413,7 @@ class CodexApp {
       `;
 
     this._solutionHtmlCache[q.id] = solutionContentHtml;
-    const initialDrawerHtml = this.currentUser
+    const initialDrawerHtml = this.hasSolutionAccess()
       ? solutionContentHtml
       : this.getLockedSolutionHtml(q.id);
 
@@ -3291,6 +3449,13 @@ class CodexApp {
     const card = anchorBottom ? solEl.closest(".question-card") : null;
     const bottomBefore = card ? card.getBoundingClientRect().bottom : null;
 
+    if (this.currentUser && !this.hasSolutionAccess()) {
+      solEl.classList.remove("expanded");
+      solEl.innerHTML = this.getLockedSolutionHtml(qId);
+      this.openInstitutionGateModal(qId);
+      return;
+    }
+
     const isOpen = solEl.classList.toggle("expanded");
     btn.setAttribute("aria-expanded", isOpen);
     btn.innerHTML = isOpen
@@ -3298,7 +3463,7 @@ class CodexApp {
       : '<svg class="toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span>Reveal Solution</span>';
 
     if (isOpen) {
-      if (this.currentUser) {
+      if (this.hasSolutionAccess()) {
         if (this._solutionHtmlCache[qId] && solEl.querySelector(".solution-auth-gate")) {
           solEl.innerHTML = this._solutionHtmlCache[qId];
         }

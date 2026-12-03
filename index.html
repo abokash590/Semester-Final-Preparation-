@@ -137,7 +137,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Core App Stylesheet (Mobile-First, System Fonts) -->
-  <link rel="stylesheet" href="style.css?v=20261120_2320">
+  <link rel="stylesheet" href="style.css?v=20261203_2300">
 </head>
 
 <body class="is-home-view">
@@ -385,9 +385,49 @@
           <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
         </svg>
       </div>
-      <h2 class="banned-modal-title" id="bannedModalTitle">Admin didn't adore you.</h2>
-      <p class="banned-modal-sub">So, you blocked.<br>Now, go to hell.</p>
+      <h2 class="banned-modal-title" id="bannedModalTitle">Banned by Abokash.</h2>
+      <p class="banned-modal-sub">Wrong institution or policy violation.<br>No appeal will be accepted.</p>
       <button type="button" class="banned-ok-btn" onclick="app.closeBannedModal()">Understood</button>
+    </div>
+  </div>
+
+  <!-- Institution Gate Modal (Shown when user reveals a solution without institution set) -->
+  <div class="codex-modal-backdrop inst-gate-backdrop" id="institutionGateModal" role="dialog" aria-modal="true" aria-labelledby="instGateTitle" hidden>
+    <div class="codex-modal-card inst-gate-card">
+      <div class="inst-gate-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18"></path>
+          <path d="M5 21V7l8-4v18"></path>
+          <path d="M19 21V11l-6-4"></path>
+          <path d="M9 9v.01"></path>
+          <path d="M9 12v.01"></path>
+          <path d="M9 15v.01"></path>
+          <path d="M9 18v.01"></path>
+        </svg>
+      </div>
+      <h2 class="inst-gate-title" id="instGateTitle">Where are you from?</h2>
+      <p class="inst-gate-sub">Select your institution to unlock solutions.</p>
+
+      <div class="inst-gate-options" id="instGateOptions" role="radiogroup" aria-label="Select your institution">
+        <button type="button" class="inst-option-btn" data-inst="MEC" onclick="app.selectInstitutionOption('MEC', this)">MEC</button>
+        <button type="button" class="inst-option-btn" data-inst="FEC" onclick="app.selectInstitutionOption('FEC', this)">FEC</button>
+        <button type="button" class="inst-option-btn" data-inst="NITER" onclick="app.selectInstitutionOption('NITER', this)">NITER</button>
+        <button type="button" class="inst-option-btn" data-inst="ShEC" onclick="app.selectInstitutionOption('ShEC', this)">ShEC</button>
+        <button type="button" class="inst-option-btn" data-inst="SIMT" onclick="app.selectInstitutionOption('SIMT', this)">SIMT</button>
+      </div>
+
+      <div class="inst-gate-warning" role="note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>If you select the wrong institution, you will be permanently banned by Abokash. No appeal will be acceptable.</span>
+      </div>
+
+      <button type="button" class="inst-confirm-btn" id="instConfirmBtn" onclick="app.confirmInstitutionSelection()" disabled>
+        Confirm &amp; Unlock Solutions
+      </button>
     </div>
   </div>
 
@@ -491,6 +531,7 @@
         <div class="admin-section-card" id="adminCourseBreakdown"></div>
         <div class="admin-section-card" id="adminDeviceBreakdown"></div>
       </div>
+      <div class="admin-section-card" id="adminInstitutionBreakdown"></div>
       <div class="admin-section-card" id="adminCalculatedInsights"></div>
 
       <!-- Search, Status Filter & Sort Controls -->
@@ -500,7 +541,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="search" id="adminUserSearchInput" placeholder="Search by name, email, or course..." oninput="app.renderAdminUsersList()">
+          <input type="search" id="adminUserSearchInput" placeholder="Search by name, email, institution, or course..." oninput="app.renderAdminUsersList()">
         </div>
         <div class="admin-status-pills" id="adminStatusPills" role="group" aria-label="Filter by user status">
           <button type="button" class="admin-status-pill active" onclick="app.setAdminStatusFilter('all', this)">All</button>
@@ -508,6 +549,15 @@
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
         </div>
+        <select id="adminInstitutionFilterSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Filter by institution">
+          <option value="all">All Institutions</option>
+          <option value="MEC">MEC</option>
+          <option value="FEC">FEC</option>
+          <option value="NITER">NITER</option>
+          <option value="ShEC">ShEC</option>
+          <option value="SIMT">SIMT</option>
+          <option value="none">Not Set</option>
+        </select>
         <select id="adminUserSortSelect" class="admin-sort-select" onchange="app.renderAdminUsersList()" aria-label="Sort users">
           <option value="recent">Sort: Latest Login</option>
           <option value="first">Sort: First Sign-In</option>

@@ -5666,3 +5666,254 @@ html.direct-course-route #appLayout[hidden] {
   background: #0c3528;
   transform: scale(1.05);
 }
+
+
+/* ==========================================================================
+   INSTITUTION GATE: VIOLENT CRUMPLE & REVERSE UNFOLD
+   ========================================================================== */
+
+body.page-crumpled,
+body.page-unfolding {
+  overflow: hidden;
+}
+
+body.page-crumpled .app-header,
+body.page-crumpled .app-layout,
+body.page-crumpled .home-portal-section,
+body.page-crumpled .user-chat-widget {
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+  animation: pageCrumpleIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.page-unfolding .app-header,
+body.page-unfolding .app-layout,
+body.page-unfolding .home-portal-section,
+body.page-unfolding .user-chat-widget {
+  transform-origin: center center;
+  pointer-events: none;
+  animation: pageCrumpleOut 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageCrumpleIn {
+  0% {
+    transform: perspective(1200px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+    filter: blur(0px) contrast(1) saturate(1);
+    opacity: 1;
+  }
+  22% {
+    transform: perspective(900px) scale(0.94) rotateX(6deg) rotateY(-5deg) rotateZ(-3deg) skew(7deg, -5deg);
+    filter: blur(5px) contrast(0.9);
+    opacity: 0.85;
+  }
+  52% {
+    transform: perspective(700px) scale(0.83) rotateX(-13deg) rotateY(11deg) rotateZ(4.5deg) skew(-11deg, 8deg);
+    filter: blur(13px) contrast(0.8) saturate(0.5);
+    opacity: 0.52;
+  }
+  78% {
+    transform: perspective(600px) scale(0.77) rotateX(9deg) rotateY(-9deg) rotateZ(-3.5deg) skew(8deg, -7deg);
+    filter: blur(18px) contrast(0.74) saturate(0.35);
+    opacity: 0.34;
+  }
+  100% {
+    transform: perspective(600px) scale(0.74) rotateX(-7deg) rotateY(8deg) rotateZ(-2.5deg) skew(7deg, -6deg);
+    filter: blur(22px) contrast(0.72) saturate(0.3);
+    opacity: 0.24;
+  }
+}
+
+@keyframes pageCrumpleOut {
+  0% {
+    transform: perspective(600px) scale(0.74) rotateX(-7deg) rotateY(8deg) rotateZ(-2.5deg) skew(7deg, -6deg);
+    filter: blur(22px) contrast(0.72) saturate(0.3);
+    opacity: 0.24;
+  }
+  22% {
+    transform: perspective(600px) scale(0.77) rotateX(9deg) rotateY(-9deg) rotateZ(-3.5deg) skew(8deg, -7deg);
+    filter: blur(18px) contrast(0.74) saturate(0.35);
+    opacity: 0.34;
+  }
+  48% {
+    transform: perspective(700px) scale(0.83) rotateX(-13deg) rotateY(11deg) rotateZ(4.5deg) skew(-11deg, 8deg);
+    filter: blur(13px) contrast(0.8) saturate(0.5);
+    opacity: 0.52;
+  }
+  78% {
+    transform: perspective(900px) scale(0.94) rotateX(6deg) rotateY(-5deg) rotateZ(-3deg) skew(7deg, -5deg);
+    filter: blur(5px) contrast(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: perspective(1200px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+    filter: blur(0px) contrast(1) saturate(1);
+    opacity: 1;
+  }
+}
+
+.inst-gate-backdrop {
+  background:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(15, 23, 42, 0.08) 0px,
+      rgba(15, 23, 42, 0.08) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 3000;
+}
+
+.inst-gate-card {
+  max-width: 440px;
+  padding: 30px 26px 26px;
+  text-align: center;
+  border-color: #104535;
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.35),
+    0 0 0 4px rgba(16, 69, 53, 0.14);
+  animation: instCardPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes instCardPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.inst-gate-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  color: #104535;
+  border: 1px solid #a7f3d0;
+  margin: 0 auto 14px;
+}
+
+.inst-gate-title {
+  margin: 0 0 6px;
+  font-family: 'Calistoga', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.inst-gate-sub {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.inst-gate-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.inst-option-btn {
+  min-width: 112px;
+  flex: 0 1 calc(33.333% - 10px);
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8faf9;
+  color: #0f172a;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inst-option-btn:hover {
+  border-color: #104535;
+  background: #ecfdf5;
+  transform: translateY(-1px);
+}
+
+.inst-option-btn.selected {
+  border-color: #104535;
+  background: #104535;
+  color: #c8d94d;
+  box-shadow: 0 6px 16px rgba(16, 69, 53, 0.25);
+}
+
+.inst-gate-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.inst-gate-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.inst-confirm-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #104535;
+  color: #ffffff;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.inst-confirm-btn:hover:not(:disabled) {
+  background: #0c3528;
+  transform: translateY(-1px);
+}
+
+.inst-confirm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Admin Institution Breakdown & User Chips */
+.admin-inst-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.admin-inst-chip {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #104535;
+  font-weight: 700;
+}
+
+.admin-inst-chip-missing {
+  background: #fefce8;
+  border-color: #fde68a;
+  color: #92400e;
+}
