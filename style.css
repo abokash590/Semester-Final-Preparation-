@@ -5729,11 +5729,15 @@ body.page-crumpled .exam-section-header {
 }
 
 body.page-crumpled .question-card:nth-child(odd) {
-  transform: perspective(700px) rotateX(15deg) rotateY(-12deg) rotateZ(-7deg) skew(15deg, -8deg) scale(0.86);
+  transform: perspective(650px) translateX(-28px) rotateX(18deg) rotateY(-14deg) rotateZ(-9deg) skew(16deg, -8deg) scale(0.86);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+  border-color: #94a3b8;
 }
 
 body.page-crumpled .question-card:nth-child(even) {
-  transform: perspective(700px) rotateX(-13deg) rotateY(14deg) rotateZ(8deg) skew(-16deg, 9deg) scale(0.84);
+  transform: perspective(650px) translateX(30px) rotateX(-16deg) rotateY(15deg) rotateZ(10deg) skew(-18deg, 9deg) scale(0.84);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+  border-color: #94a3b8;
 }
 
 body.page-crumpled .home-portal-section {
