@@ -22,7 +22,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What do you mean by machine learning?"
+        "question": "What do you mean by machine learning?",
+        "solution": {
+          "steps": [
+            "**Machine Learning (ML)** is a branch of AI where computers **learn patterns from data** and improve their performance automatically **without being explicitly programmed** with fixed rules.\n- **Example:** Learning to detect spam emails by looking at thousands of past spam and normal emails."
+          ],
+          "answer": "Machine Learning enables systems to **learn from data and experience** to make predictions or decisions automatically."
+        }
       },
       {
         "id": "cse-4125-final-2023-q1b",
@@ -32,7 +38,14 @@
         "topics": [
           "Neural Networks & Deep Learning"
         ],
-        "question": "Differentiate among machine learning, deep learning and artificial intelligence."
+        "question": "Differentiate among machine learning, deep learning and artificial intelligence.",
+        "solution": {
+          "steps": [
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 360 190\" width=\"360\" height=\"190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"AI ML DL concentric circles\">\n  <rect x=\"6\" y=\"6\" width=\"348\" height=\"178\" rx=\"12\" fill=\"#f8faf9\" stroke=\"#d9e8e0\" stroke-width=\"1.5\"/>\n  <circle cx=\"180\" cy=\"96\" r=\"78\" fill=\"#e6f4ee\" stroke=\"#104535\" stroke-width=\"2\"/>\n  <text x=\"180\" y=\"36\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11.5\" font-weight=\"800\" fill=\"#104535\">Artificial Intelligence (AI)</text>\n  <circle cx=\"180\" cy=\"110\" r=\"54\" fill=\"#d1fae5\" stroke=\"#15803d\" stroke-width=\"2\"/>\n  <text x=\"180\" y=\"74\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"11\" font-weight=\"800\" fill=\"#15803d\">Machine Learning (ML)</text>\n  <circle cx=\"180\" cy=\"124\" r=\"30\" fill=\"#104535\"/>\n  <text x=\"180\" y=\"128\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#c8d94d\">Deep Learning</text>\n</svg></div>",
+            "| Feature | Artificial Intelligence (AI) | Machine Learning (ML) | Deep Learning (DL) |\n| :--- | :--- | :--- | :--- |\n| **Scope** | Broadest field (making machines mimic human intelligence) | Subset of AI (learning patterns from data) | Subset of ML (multi-layer neural networks) |\n| **Feature Extraction** | Rule-based or learned | Mostly **manual** feature engineering | **Automatic** feature learning |\n| **Data Needed** | Works even with rules/small data | Medium datasets | Needs **huge datasets** & GPUs |\n| **Examples** | Chess bot, Expert systems | Linear Regression, SVM, Random Forest | CNN (image recognition), ChatGPT / Transformers |"
+          ],
+          "answer": "**AI** is the broad goal of smart machines, **ML** is a subset of AI that learns from data, and **DL** is a subset of ML using deep multi-layer neural networks."
+        }
       },
       {
         "id": "cse-4125-final-2023-q1c",
@@ -42,7 +55,13 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "Describe about the different data processing steps."
+        "question": "Describe about the different data processing steps.",
+        "solution": {
+          "steps": [
+            "**Key Data Preprocessing Steps:**\n1. **Data Collection & Integration:** Gather raw data from CSVs/databases and combine tables cleanly.\n2. **Data Cleaning:**\n   - Handle **missing values** (drop or impute with mean/median/mode).\n   - Remove **duplicates** and fix/cap **outliers**.\n3. **Encoding Categorical Data:** Convert text labels into numbers using **One-Hot Encoding** or **Label Encoding**.\n4. **Feature Scaling:** Bring numeric features to a similar scale using **Normalization (0–1)** or **Standardization (Z-score)**.\n5. **Feature Selection / Extraction:** Keep the most useful features (or apply PCA) to remove noise.\n6. **Train-Test Split:** Split data into training (e.g. 80%) and testing (20%) sets *before* fitting scalers."
+          ],
+          "answer": "Main data processing steps: **Collection $\\rightarrow$ Cleaning (missing/duplicates/outliers) $\\rightarrow$ Encoding $\\rightarrow$ Feature Scaling $\\rightarrow$ Feature Selection $\\rightarrow$ Train-Test Split**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q1d",
@@ -52,7 +71,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is bias and variance? **[2]**\n\n---"
+        "question": "What is bias and variance? **[2]**\n\n---",
+        "solution": {
+          "steps": [
+            "- **Bias:** Error caused by overly simple assumptions in the model. **High Bias $\\rightarrow$ Underfitting** (model misses the real pattern).\n- **Variance:** How much the model's predictions change if trained on slightly different data. **High Variance $\\rightarrow$ Overfitting** (model memorizes noise)."
+          ],
+          "answer": "**Bias** is error from simplifying assumptions (causes underfitting), while **Variance** is sensitivity to training-data noise (causes overfitting)."
+        }
       }
     ],
     "similar_to": [],
@@ -80,7 +105,14 @@
         "topics": [
           "Linear & Logistic Regression"
         ],
-        "question": "Define logistic regression. How can logistic regression be extended or adapted for multiclass classification problems?"
+        "question": "Define logistic regression. How can logistic regression be extended or adapted for multiclass classification problems?",
+        "solution": {
+          "steps": [
+            "**Logistic Regression:** A supervised **binary classification** algorithm that passes a linear score $z = \\mathbf{w}^T\\mathbf{x} + b$ through the **Sigmoid function** to predict class probability in $(0, 1)$.",
+            "**Extending to Multiclass Classification ($K > 2$ classes):**\n1. **One-vs-Rest (OvR):** Train $K$ separate binary classifiers (Class $i$ vs all other classes) and pick the class with the highest probability.\n2. **Softmax Regression (Multinomial Logistic Regression):** Replace Sigmoid with the **Softmax function** to output probabilities across all $K$ classes summing to $1$:\n   $$P(y = k \\mid \\mathbf{x}) = \\frac{e^{z_k}}{\\sum_{j=1}^{K} e^{z_j}}$$"
+          ],
+          "answer": "Logistic Regression predicts binary class probabilities via Sigmoid; for multiclass it extends via **One-vs-Rest (OvR)** or **Softmax (Multinomial) Regression**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q2b",
@@ -90,7 +122,14 @@
         "topics": [
           "Clustering (K-Means, Hierarchical)"
         ],
-        "question": "What are some common linkage criteria used in hierarchical clustering? How do you determine the optimal number of clusters in k-means clustering?"
+        "question": "What are some common linkage criteria used in hierarchical clustering? How do you determine the optimal number of clusters in k-means clustering?",
+        "solution": {
+          "steps": [
+            "**Common Linkage Criteria in Hierarchical Clustering:**\n- **Single Linkage:** Minimum distance between any two points in two clusters.\n- **Complete Linkage:** Maximum distance between any two points in two clusters.\n- **Average Linkage:** Average distance between all pairs of points across two clusters.\n- **Ward's Linkage:** Merges the two clusters that give the smallest increase in total WCSS.",
+            "**Choosing Optimal $K$ in K-Means:**\n1. **Elbow Method:** Plot WCSS vs $K$ and pick the bend (\"elbow\") where improvement slows down.\n2. **Silhouette Score:** Pick the $K$ with the highest average silhouette score (closest to $+1$)."
+          ],
+          "answer": "Linkage criteria: **Single, Complete, Average, and Ward's linkage**. Optimal $K$ is chosen using the **Elbow Method** or **Silhouette Score**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q2c",
@@ -100,7 +139,14 @@
         "topics": [
           "Clustering (K-Means, Hierarchical)"
         ],
-        "question": "Explain the concept of sigmoid function. Let's say you have a dataset with 6 points in a 2D space : A(1,2), B(1,4), C(1,0), D(4,2), E(4,4), F(4,0). Imagine you cluster these points into two clusters : Cluster 1 : A, B, C and Cluster 2 : D, E, F. Calculate the Within-Cluster Sum of Squares (WCSS) for this clustering. **[6]**\n\n---"
+        "question": "Explain the concept of sigmoid function. Let's say you have a dataset with 6 points in a 2D space : A(1,2), B(1,4), C(1,0), D(4,2), E(4,4), F(4,0). Imagine you cluster these points into two clusters : Cluster 1 : A, B, C and Cluster 2 : D, E, F. Calculate the Within-Cluster Sum of Squares (WCSS) for this clustering. **[6]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Sigmoid Function:** Maps any real number $z \\in (-\\infty, +\\infty)$ smoothly into $(0, 1)$ so it can be read as a probability:\n$$\\sigma(z) = \\frac{1}{1 + e^{-z}}$$\n\n<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 380 200\" width=\"380\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sigmoid Curve\">\n  <rect x=\"6\" y=\"6\" width=\"368\" height=\"188\" rx=\"12\" fill=\"#f8faf9\" stroke=\"#d9e8e0\" stroke-width=\"1.5\"/>\n  <line x1=\"40\" y1=\"158\" x2=\"345\" y2=\"158\" stroke=\"#3f3f46\" stroke-width=\"1.6\"/>\n  <line x1=\"192\" y1=\"26\" x2=\"192\" y2=\"164\" stroke=\"#3f3f46\" stroke-width=\"1.6\"/>\n  <line x1=\"40\" y1=\"38\" x2=\"345\" y2=\"38\" stroke=\"#a1a1aa\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/>\n  <line x1=\"40\" y1=\"98\" x2=\"345\" y2=\"98\" stroke=\"#dc2626\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/>\n  <text x=\"34\" y=\"42\" text-anchor=\"end\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#3f3f46\">1.0</text>\n  <text x=\"34\" y=\"102\" text-anchor=\"end\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#dc2626\">0.5</text>\n  <text x=\"34\" y=\"162\" text-anchor=\"end\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#3f3f46\">0.0</text>\n  <text x=\"192\" y=\"178\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"700\" fill=\"#3f3f46\">z = 0</text>\n  <path d=\"M 48 155 C 125 154, 155 135, 192 98 C 229 61, 259 42, 336 40\" fill=\"none\" stroke=\"#104535\" stroke-width=\"3\"/>\n  <circle cx=\"192\" cy=\"98\" r=\"4.5\" fill=\"#dc2626\"/>\n</svg></div>",
+            "**WCSS Calculation:**\n- **Cluster 1:** $A(1,2),\\; B(1,4),\\; C(1,0)$\n\n$$\n\\begin{aligned}\n\\mu_1 &= \\left(\\frac{1+1+1}{3},\\; \\frac{2+4+0}{3}\\right) = (1, 2) \\\\[6pt]\n\\text{WCSS}_1 &= \\big[(1-1)^2+(2-2)^2\\big] + \\big[(1-1)^2+(4-2)^2\\big] + \\big[(1-1)^2+(0-2)^2\\big] \\\\[6pt]\n&= 0 + 4 + 4 = \\mathbf{8}\n\\end{aligned}\n$$\n\n- **Cluster 2:** $D(4,2),\\; E(4,4),\\; F(4,0)$\n\n$$\n\\begin{aligned}\n\\mu_2 &= \\left(\\frac{4+4+4}{3},\\; \\frac{2+4+0}{3}\\right) = (4, 2) \\\\[6pt]\n\\text{WCSS}_2 &= \\big[(4-4)^2+(2-2)^2\\big] + \\big[(4-4)^2+(4-2)^2\\big] + \\big[(4-4)^2+(0-2)^2\\big] \\\\[6pt]\n&= 0 + 4 + 4 = \\mathbf{8}\n\\end{aligned}\n$$\n\n$$\\therefore\\; \\text{Total WCSS} = \\text{WCSS}_1 + \\text{WCSS}_2 = 8 + 8 = \\mathbf{16}$$"
+          ],
+          "answer": "Sigmoid maps $z \\in \\mathbb{R}$ to $(0,1)$ via $\\frac{1}{1+e^{-z}}$. The total Within-Cluster Sum of Squares is **$16$** ($8 + 8$)."
+        }
       }
     ],
     "similar_to": [],
@@ -130,7 +176,15 @@
         "topics": [
           "Decision Trees & Random Forests"
         ],
-        "question": "Assume a classification problem for 14 random data points. Calculate the binary cross entropy.  \n$x = [-2.2, -1.6, -1.4, -1.2, -0.8, 0.2, 0.4, 0.8, 1.2, 1.4, 2.2, 2.9, 3.2, 4.6]$"
+        "question": "Assume a classification problem for 14 random data points. Calculate the binary cross entropy.  \n$x = [-2.2, -1.6, -1.4, -1.2, -0.8, 0.2, 0.4, 0.8, 1.2, 1.4, 2.2, 2.9, 3.2, 4.6]$",
+        "solution": {
+          "steps": [
+            "**Setup:** Here $n = 14$ logit values $x_i$ are given. Using the standard binary classification rule ($y_i = 0$ for $x_i < 0$ and $y_i = 1$ for $x_i \\ge 0$) with $\\hat{p}_i = \\sigma(x_i) = \\frac{1}{1 + e^{-x_i}}$:\n\n$$\\text{BCE} = -\\frac{1}{n}\\sum_{i=1}^{n} \\big[ y_i \\ln(\\hat{p}_i) + (1 - y_i)\\ln(1 - \\hat{p}_i) \\big]$$",
+            "**Sample-wise Loss Table:**\n\n| $x_i$ | $\\hat{p}_i = \\sigma(x_i)$ | $y_i$ | Loss $- [y_i\\ln\\hat{p}_i + (1-y_i)\\ln(1-\\hat{p}_i)]$ |\n| :---: | :---: | :---: | :---: |\n| $-2.2$ | $0.0998$ | $0$ | $0.1051$ |\n| $-1.6$ | $0.1680$ | $0$ | $0.1839$ |\n| $-1.4$ | $0.1978$ | $0$ | $0.2204$ |\n| $-1.2$ | $0.2315$ | $0$ | $0.2633$ |\n| $-0.8$ | $0.3100$ | $0$ | $0.3711$ |\n| $0.2$ | $0.5498$ | $1$ | $0.5981$ |\n| $0.4$ | $0.5987$ | $1$ | $0.5130$ |\n| $0.8$ | $0.6900$ | $1$ | $0.3711$ |\n| $1.2$ | $0.7685$ | $1$ | $0.2633$ |\n| $1.4$ | $0.8022$ | $1$ | $0.2204$ |\n| $2.2$ | $0.9002$ | $1$ | $0.1051$ |\n| $2.9$ | $0.9478$ | $1$ | $0.0536$ |\n| $3.2$ | $0.9608$ | $1$ | $0.0400$ |\n| $4.6$ | $0.9900$ | $1$ | $0.0100$ |",
+            "**Average Binary Cross-Entropy:**\n\n$$\n\\begin{aligned}\n\\text{Total Loss} &= 3.3183 \\\\[6pt]\n\\text{BCE} &= \\frac{3.3183}{14} \\approx \\mathbf{0.2370}\n\\end{aligned}\n$$"
+          ],
+          "answer": "Using $\\hat{p}_i = \\sigma(x_i)$ and $y_i = 1$ for $x_i \\ge 0$ ($0$ otherwise), the Binary Cross-Entropy is **$0.2370$**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q3b",
@@ -140,7 +194,13 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "What is confusion matrix and ROC curve?"
+        "question": "What is confusion matrix and ROC curve?",
+        "solution": {
+          "steps": [
+            "- **Confusion Matrix:** A $2 \\times 2$ (or $K \\times K$) table comparing **actual labels vs predicted labels** using **TP, TN, FP, FN**.\n- **ROC Curve:** A graph plotting **True Positive Rate (TPR)** on the y-axis against **False Positive Rate (FPR)** on the x-axis across different classification thresholds.\n\n<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 360 195\" width=\"360\" height=\"195\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"ROC Curve\">\n  <rect x=\"6\" y=\"6\" width=\"348\" height=\"183\" rx=\"12\" fill=\"#f8faf9\" stroke=\"#d9e8e0\" stroke-width=\"1.5\"/>\n  <line x1=\"55\" y1=\"154\" x2=\"310\" y2=\"154\" stroke=\"#3f3f46\" stroke-width=\"1.6\"/>\n  <line x1=\"55\" y1=\"26\" x2=\"55\" y2=\"154\" stroke=\"#3f3f46\" stroke-width=\"1.6\"/>\n  <!-- Diagonal random guess -->\n  <line x1=\"55\" y1=\"154\" x2=\"310\" y2=\"26\" stroke=\"#a1a1aa\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/>\n  <!-- ROC curve -->\n  <path d=\"M 55 154 Q 65 44 310 26\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2.8\"/>\n  <text x=\"182\" y=\"176\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3f3f46\">False Positive Rate (FPR)</text>\n  <text x=\"24\" y=\"92\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#3f3f46\" transform=\"rotate(-90 24 92)\">True Positive Rate (TPR)</text>\n  <text x=\"132\" y=\"64\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#104535\">ROC Curve</text>\n  <text x=\"215\" y=\"114\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#71717a\">Random (AUC = 0.5)</text>\n</svg></div>"
+          ],
+          "answer": "**Confusion Matrix** summarizes TP, TN, FP, FN; **ROC Curve** plots TPR vs FPR across all thresholds."
+        }
       },
       {
         "id": "cse-4125-final-2023-q3c",
@@ -150,7 +210,14 @@
         "topics": [
           "Support Vector Machines (SVM)"
         ],
-        "question": "Explain the support vector machine (SVM) algorithm for binary classification."
+        "question": "Explain the support vector machine (SVM) algorithm for binary classification.",
+        "solution": {
+          "steps": [
+            "**Support Vector Machine (SVM)** is a supervised binary classifier that finds the **optimal hyperplane** separating the two classes with the **maximum margin**.\n\n<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 380 205\" width=\"380\" height=\"205\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SVM Maximum Margin Hyperplane\">\n  <rect x=\"6\" y=\"6\" width=\"368\" height=\"193\" rx=\"12\" fill=\"#f8faf9\" stroke=\"#d9e8e0\" stroke-width=\"1.5\"/>\n  <!-- Margin lines & Hyperplane -->\n  <line x1=\"88\" y1=\"172\" x2=\"248\" y2=\"28\" stroke=\"#71717a\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n  <line x1=\"128\" y1=\"176\" x2=\"288\" y2=\"32\" stroke=\"#104535\" stroke-width=\"2.6\"/>\n  <line x1=\"168\" y1=\"180\" x2=\"328\" y2=\"36\" stroke=\"#71717a\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n  <!-- Margin double arrow -->\n  <line x1=\"172\" y1=\"96\" x2=\"212\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"1.8\"/>\n  <text x=\"195\" y=\"148\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#b45309\">Max Margin</text>\n  <!-- Class +1 (left/top) -->\n  <circle cx=\"80\" cy=\"68\" r=\"7\" fill=\"#104535\"/>\n  <circle cx=\"115\" cy=\"52\" r=\"7\" fill=\"#104535\"/>\n  <circle cx=\"148\" cy=\"118\" r=\"8\" fill=\"#104535\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n  <circle cx=\"188\" cy=\"82\" r=\"8\" fill=\"#104535\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n  <!-- Class -1 (right/bottom) -->\n  <circle cx=\"290\" cy=\"140\" r=\"7\" fill=\"#dc2626\"/>\n  <circle cx=\"320\" cy=\"108\" r=\"7\" fill=\"#dc2626\"/>\n  <circle cx=\"242\" cy=\"114\" r=\"8\" fill=\"#dc2626\" stroke=\"#eab308\" stroke-width=\"2.5\"/>\n  <text x=\"275\" y=\"24\" font-family=\"Inter, sans-serif\" font-size=\"10.5\" font-weight=\"800\" fill=\"#104535\">Hyperplane</text>\n  <text x=\"128\" y=\"191\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#52525b\">Yellow-ringed points = Support Vectors</text>\n</svg></div>",
+            "**How SVM Works:**\n1. **Hyperplane:** $\\mathbf{w}^T\\mathbf{x} + b = 0$ separates Class $+1$ and Class $-1$.\n2. **Support Vectors:** The closest points from each class that lie on the margin boundaries ($\\mathbf{w}^T\\mathbf{x}+b = \\pm 1$).\n3. **Maximize Margin:** Maximize margin width $\\frac{2}{\\|\\mathbf{w}\\|}$ (equivalent to minimizing $\\frac{1}{2}\\|\\mathbf{w}\\|^2$) subject to $y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1$.\n4. **Non-linear Data:** Uses **Kernel Trick** (RBF, Polynomial) to map data into a higher dimension where it becomes linearly separable."
+          ],
+          "answer": "SVM separates binary classes by finding the **maximum-margin hyperplane** determined by the **support vectors** (using kernels for non-linear data)."
+        }
       },
       {
         "id": "cse-4125-final-2023-q3d",
@@ -160,7 +227,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Explain the concept of feature extraction and how it differs from feature selection. **[3]**\n\n---"
+        "question": "Explain the concept of feature extraction and how it differs from feature selection. **[3]**\n\n---",
+        "solution": {
+          "steps": [
+            "- **Feature Extraction:** Creates **brand-new, fewer features** by transforming/combining the original features (e.g. **PCA**, **LDA**).\n- **Feature Selection:** Keeps a **subset of the best original features** and drops irrelevant ones without changing their meaning (e.g. **Correlation filter, Lasso, RFE**).\n\n| Feature Selection | Feature Extraction |\n| :--- | :--- |\n| Keeps **original** features | Creates **new transformed** features |\n| Easy to interpret | Harder to interpret |"
+          ],
+          "answer": "**Feature Selection** picks a subset of original features, while **Feature Extraction** transforms original features into new lower-dimensional ones (like PCA)."
+        }
       }
     ],
     "similar_to": [],
@@ -189,7 +262,13 @@
         "topics": [
           "Dimensionality Reduction & PCA"
         ],
-        "question": "What is curse of dimensionality? Explain principal component analysis (PCA) and how it helps in dimensionality reduction."
+        "question": "What is curse of dimensionality? Explain principal component analysis (PCA) and how it helps in dimensionality reduction.",
+        "solution": {
+          "steps": [
+            "- **Curse of Dimensionality:** As features increase, data becomes sparse, distances lose meaning, training slows down, and overfitting rises.\n- **PCA:** Standardizes data, computes the covariance matrix $\\Sigma$, finds eigenvalues/eigenvectors, and keeps the **top $k$ Principal Components** with the largest variance—reducing dimensions while preserving maximum information."
+          ],
+          "answer": "High dimensions make data sparse (**Curse of Dimensionality**); **PCA** projects data onto the top $k$ orthogonal axes with maximum variance."
+        }
       },
       {
         "id": "cse-4125-final-2023-q4b",
@@ -199,7 +278,14 @@
         "topics": [
           "Decision Trees & Random Forests"
         ],
-        "question": "Define entropy and information gain. Explain how decision tree works."
+        "question": "Define entropy and information gain. Explain how decision tree works.",
+        "solution": {
+          "steps": [
+            "- **Entropy $H(S)$:** Measures impurity/randomness in a dataset: $H(S) = -\\sum p_i \\log_2 p_i$.\n- **Information Gain $IG(S, A)$:** Reduction in entropy after splitting on attribute $A$: $IG(S, A) = H(S) - \\sum \\frac{|S_v|}{|S|} H(S_v)$.",
+            "**How Decision Tree Works (ID3):**\n1. Compute $H(S)$ of the current node.\n2. Compute **Information Gain** for every remaining feature.\n3. Pick the feature with the **highest IG** as the split node.\n4. Repeat recursively on each branch until nodes become **pure** ($H=0$) or stopping criteria are met."
+          ],
+          "answer": "**Entropy** measures impurity and **Information Gain** measures entropy reduction; a Decision Tree splits greedily on the feature with the **highest Information Gain** at each node."
+        }
       },
       {
         "id": "cse-4125-final-2023-q4c",
@@ -209,7 +295,13 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "Explain the concept of stratified k-fold cross-validation. Why is it preferred in classification tasks, especially when dealing with imbalanced datasets?"
+        "question": "Explain the concept of stratified k-fold cross-validation. Why is it preferred in classification tasks, especially when dealing with imbalanced datasets?",
+        "solution": {
+          "steps": [
+            "- **Stratified K-Fold CV:** Splits the dataset into $K$ folds while keeping the **exact same class percentage** in every fold as the original dataset.\n- **Why Preferred for Imbalanced Data:** Regular K-Fold might put zero (or very few) minority-class samples in some test folds, giving biased evaluation. Stratification ensures **every fold fairly represents both majority and minority classes**."
+          ],
+          "answer": "**Stratified K-Fold CV** preserves class ratios in every fold, preventing biased evaluation on **imbalanced datasets**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q4d",
@@ -219,7 +311,13 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "Define and differentiate between precision, recall, and F1 score. **[3]**\n\n---"
+        "question": "Define and differentiate between precision, recall, and F1 score. **[3]**\n\n---",
+        "solution": {
+          "steps": [
+            "$$\n\\begin{aligned}\n\\text{Precision} &= \\frac{TP}{TP + FP} \\quad \\color{#71717A}{[\\text{How many predicted positives are truly positive}]} \\\\[8pt]\n\\text{Recall} &= \\frac{TP}{TP + FN} \\quad \\color{#71717A}{[\\text{How many actual positives were caught}]} \\\\[8pt]\n\\text{F1-Score} &= \\frac{2 \\times \\text{Precision} \\times \\text{Recall}}{\\text{Precision} + \\text{Recall}} \\quad \\color{#71717A}{[\\text{Harmonic mean of both}]}\n\\end{aligned}\n$$\n\n- **Precision** matters when False Positives are costly (e.g. spam filter); **Recall** matters when False Negatives are costly (e.g. cancer detection); **F1** balances both."
+          ],
+          "answer": "**Precision** measures positive prediction accuracy, **Recall** measures positive coverage, and **F1-Score** is their harmonic mean."
+        }
       }
     ],
     "similar_to": [],
@@ -246,7 +344,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define the Expectation Maximization Algorithm. Discuss convergence properties of the Expectation Maximization Algorithm."
+        "question": "Define the Expectation Maximization Algorithm. Discuss convergence properties of the Expectation Maximization Algorithm.",
+        "solution": {
+          "steps": [
+            "- **Expectation-Maximization (EM):** An iterative algorithm to find **Maximum Likelihood** parameters when data has **hidden/latent variables** (e.g. GMM cluster assignments):\n  1. **E-step (Expectation):** Estimate expected values/probabilities of the hidden variables using current parameters.\n  2. **M-step (Maximization):** Update model parameters to maximize the expected log-likelihood.",
+            "**Convergence Properties:**\n- Log-likelihood **never decreases** (monotonically non-decreasing) at every iteration.\n- Guaranteed to converge to a **local optimum** (or saddle point), not necessarily the global optimum—so good initialization (like K-Means) helps."
+          ],
+          "answer": "**EM** alternates between **E-step** (estimate hidden variables) and **M-step** (update parameters); log-likelihood monotonically increases and converges to a **local maximum**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q5b",
@@ -256,7 +361,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define imbalanced dataset. Explain any two techniques to handle imbalanced dataset."
+        "question": "Define imbalanced dataset. Explain any two techniques to handle imbalanced dataset.",
+        "solution": {
+          "steps": [
+            "- **Imbalanced Dataset:** A dataset where one class (**majority**) has far more samples than another (**minority**), e.g., 98% healthy vs 2% sick.\n- **Two Techniques to Handle It:**\n  1. **Resampling (SMOTE / Oversampling / Undersampling):** Generate synthetic minority samples (**SMOTE**) or reduce majority samples.\n  2. **Class Weighting:** Assign a higher loss penalty to minority-class errors during training (`class_weight='balanced'`)."
+          ],
+          "answer": "An **imbalanced dataset** has unequal class proportions; handled via **SMOTE/Resampling** or **Class Weighting**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q5c",
@@ -266,7 +377,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is markov property? Consider a Markov model with three states Sunny, Rainy, and Cloudy. The transition probability matrix is given by: **[5]**\n\n| | Sunny | Rainy | Cloudy |\n|---|---|---|---|\n| **Sunny** | 0.8 | 0.15 | 0.05 |\n| **Rainy** | 0.38 | 0.6 | 0.02 |\n| **Cloudy** | 0.75 | 0.05 | 0.3 |\n\nGiven that, the weather is Sunny today. What is the probability that tomorrow is Sunny and day after tomorrow is Rainy?"
+        "question": "What is markov property? Consider a Markov model with three states Sunny, Rainy, and Cloudy. The transition probability matrix is given by: **[5]**\n\n| | Sunny | Rainy | Cloudy |\n|---|---|---|---|\n| **Sunny** | 0.8 | 0.15 | 0.05 |\n| **Rainy** | 0.38 | 0.6 | 0.02 |\n| **Cloudy** | 0.75 | 0.05 | 0.3 |\n\nGiven that, the weather is Sunny today. What is the probability that tomorrow is Sunny and day after tomorrow is Rainy?",
+        "solution": {
+          "steps": [
+            "**Markov Property:** The next state depends **only on the current state**, not on past history: $P(X_{t+1} \\mid X_t, \\dots, X_0) = P(X_{t+1} \\mid X_t)$.",
+            "**Calculation:** Today is Sunny ($X_0 = S$). We want tomorrow Sunny ($X_1 = S$) and day after tomorrow Rainy ($X_2 = R$):\n\n$$\n\\begin{aligned}\nP(X_1 = S,\\; X_2 = R \\mid X_0 = S) &= P(X_1 = S \\mid X_0 = S) \\times P(X_2 = R \\mid X_1 = S) \\\\[8pt]\n&= 0.80 \\times 0.15 = \\mathbf{0.12\\; (12\\%)}\n\\end{aligned}\n$$"
+          ],
+          "answer": "The probability that tomorrow is Sunny and the day after tomorrow is Rainy is **$0.12$ ($12\\%$)**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q5d",
@@ -276,7 +394,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define feature engineering and explain its importance in machine learning. **[3]**\n\n---"
+        "question": "Define feature engineering and explain its importance in machine learning. **[3]**\n\n---",
+        "solution": {
+          "steps": [
+            "- **Feature Engineering:** The process of using domain knowledge to **create, transform, or select features** from raw data so ML models learn better.\n- **Importance:**\n  1. Directly **boosts model accuracy** (often more than tuning hyperparameters).\n  2. Helps simpler, faster models (like Linear/Logistic Regression) capture **non-linear patterns**.\n  3. Reduces noise and training time."
+          ],
+          "answer": "**Feature Engineering** turns raw data into informative features, improving accuracy, interpretability, and training speed."
+        }
       }
     ],
     "similar_to": [],
@@ -304,7 +428,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define feature engineering and explain its importance in machine learning."
+        "question": "Define feature engineering and explain its importance in machine learning.",
+        "solution": {
+          "steps": [
+            "- **Feature Engineering:** Creating, transforming, or selecting informative features from raw data using domain knowledge.\n- **Importance:**\n  1. **Better Accuracy:** Good features reveal hidden patterns clearly.\n  2. **Simpler Models:** Allows fast linear models to perform well.\n  3. **Less Noise:** Drops redundant data and lowers overfitting."
+          ],
+          "answer": "**Feature Engineering** prepares meaningful features from raw data to improve model accuracy and generalization."
+        }
       },
       {
         "id": "cse-4125-final-2023-q6b",
@@ -314,7 +444,13 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "Describe about the working procedure of principal component analysis."
+        "question": "Describe about the working procedure of principal component analysis.",
+        "solution": {
+          "steps": [
+            "**Working Procedure of PCA:**\n1. **Standardize** the dataset so each feature has mean $0$ and standard deviation $1$.\n2. Compute the **Covariance Matrix** $\\Sigma = \\frac{1}{n-1} X^T X$.\n3. Solve $\\Sigma \\mathbf{v} = \\lambda \\mathbf{v}$ to find **Eigenvalues ($\\lambda$)** and **Eigenvectors ($\\mathbf{v}$)**.\n4. **Sort** eigenvectors in descending order of eigenvalues ($\\lambda_1 \\ge \\lambda_2 \\ge \\dots$).\n5. **Select top $k$ eigenvectors** to form projection matrix $W$.\n6. **Transform** data into lower dimension: $Z = X W$."
+          ],
+          "answer": "PCA steps: **Standardize $\\rightarrow$ Covariance Matrix $\\rightarrow$ Eigenvalues & Eigenvectors $\\rightarrow$ Pick top $k$ vectors $\\rightarrow$ Project $Z = XW$**."
+        }
       },
       {
         "id": "cse-4125-final-2023-q6c",
@@ -324,7 +460,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Explain about the expectation maximization algorithm. **[5]**\n\n---"
+        "question": "Explain about the expectation maximization algorithm. **[5]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Expectation-Maximization (EM)** finds maximum-likelihood parameters when data has **hidden (latent) variables**:\n1. **Initialize** parameters $\\theta^{(0)}$ (e.g. means, variances, mixing weights in GMM).\n2. **E-Step (Expectation):** Compute the probability (responsibility) that each data point belongs to each cluster/component using current $\\theta^{(t)}$.\n3. **M-Step (Maximization):** Re-estimate parameters $\\theta^{(t+1)}$ using weighted averages based on those responsibilities.\n4. **Repeat** E and M steps until log-likelihood converges."
+          ],
+          "answer": "EM iteratively repeats **E-step** (compute latent probabilities) and **M-step** (update parameters) until convergence."
+        }
       }
     ],
     "similar_to": [],
@@ -342,7 +484,7 @@
       "Supervised vs Unsupervised Learning",
       "k-Nearest Neighbors (k-NN)"
     ],
-    "question": "(a) Discuss details about probability density function. **[6]**  \n(b) Using k-nearest neighbors algorithm find the class(?) where $k = 5$. **[8]**\n\n**Training Set:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\n**Query Point:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 20 | 35 | ? |\n\n---",
+    "question": "(a) Discuss details about probability density function. **[6]**  \n(b) Using k-nearest neighbors algorithm find the class(?) where $k = 5$. **[8]**\n\n**Training Set:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\n**Query Point:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 20 | 35 | ? |",
     "subparts": [
       {
         "id": "cse-4125-final-2023-q7a",
@@ -352,7 +494,13 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Discuss details about probability density function."
+        "question": "Discuss details about probability density function.",
+        "solution": {
+          "steps": [
+            "- **Probability Density Function (PDF) $f(x)$:** Describes the relative likelihood of a **continuous random variable** taking values near $x$.\n- **Key Properties:**\n  1. $f(x) \\ge 0$ for all $x$.\n  2. Total area under the curve equals $1$: $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$.\n  3. Probability over an interval $[a, b]$ is the **area under the curve**: $P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$ (at a single exact point, $P(X=c) = 0$).\n- **Use in ML:** Gaussian Naive Bayes, Gaussian Mixture Models (GMM), and Anomaly Detection use the **Normal PDF** $f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$."
+          ],
+          "answer": "A **PDF** $f(x) \\ge 0$ models continuous variables where $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$ and $P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$."
+        }
       },
       {
         "id": "cse-4125-final-2023-q7b",
@@ -362,7 +510,14 @@
         "topics": [
           "k-Nearest Neighbors (k-NN)"
         ],
-        "question": "Using k-nearest neighbors algorithm find the class(?) where $k = 5$. **[8]**\n\n**Training Set:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\n**Query Point:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 20 | 35 | ? |\n\n---\n---"
+        "question": "Using k-nearest neighbors algorithm find the class(?) where $k = 5$. **[8]**\n\n**Training Set:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\n**Query Point:**\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 20 | 35 | ? |\n\n---\n---",
+        "solution": {
+          "steps": [
+            "**Query Point:** $Q = (20, 35)$, **$k = 5$**.\n\n**Euclidean Distance** $d = \\sqrt{(B - 20)^2 + (S - 35)^2}$:\n\n| # | Brightness | Saturation | Class | Distance from $(20, 35)$ | Rank |\n| :---: | :---: | :---: | :---: | :--- | :---: |\n| 1 | 40 | 20 | Red | $\\sqrt{20^2 + (-15)^2} = \\mathbf{25.00}$ | **2** |\n| 2 | 50 | 50 | Blue | $\\sqrt{30^2 + 15^2} = \\mathbf{33.54}$ | **3** |\n| 3 | 60 | 90 | Blue | $\\sqrt{40^2 + 55^2} = 68.01$ | 7 |\n| 4 | 10 | 25 | Red | $\\sqrt{(-10)^2 + (-10)^2} = \\mathbf{14.14}$ | **1** |\n| 5 | 70 | 70 | Blue | $\\sqrt{50^2 + 35^2} = 61.03$ | 6 |\n| 6 | 60 | 10 | Red | $\\sqrt{40^2 + (-25)^2} = \\mathbf{47.17}$ | **5** |\n| 7 | 25 | 80 | Blue | $\\sqrt{5^2 + 45^2} = \\mathbf{45.28}$ | **4** |",
+            "**Top $k = 5$ Nearest Neighbors:**\n1. $(10, 25)$ $\\rightarrow$ **Red** ($14.14$)\n2. $(40, 20)$ $\\rightarrow$ **Red** ($25.00$)\n3. $(50, 50)$ $\\rightarrow$ **Blue** ($33.54$)\n4. $(25, 80)$ $\\rightarrow$ **Blue** ($45.28$)\n5. $(60, 10)$ $\\rightarrow$ **Red** ($47.17$)\n\n**Majority Vote:** **Red = 3**, Blue = 2."
+          ],
+          "answer": "Predicted class for $(20, 35)$ with $k = 5$ is **Red** (3 Red vs 2 Blue)."
+        }
       }
     ],
     "similar_to": [],
@@ -390,7 +545,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define machine learning. Briefly explain the differences between supervised, unsupervised, and reinforcement learning."
+        "question": "Define machine learning. Briefly explain the differences between supervised, unsupervised, and reinforcement learning.",
+        "solution": {
+          "steps": [
+            "**Machine Learning (ML):** A branch of Artificial Intelligence where computers **learn patterns directly from data** and improve their performance on a task through experience, without being explicitly programmed with hard-coded rules.",
+            "**Comparison of Supervised, Unsupervised, and Reinforcement Learning:**\n\n| Feature | Supervised Learning | Unsupervised Learning | Reinforcement Learning |\n| :--- | :--- | :--- | :--- |\n| **Training Data** | **Labeled data** (input $X$ + target $Y$) | **Unlabeled data** (only input $X$) | **No fixed dataset**; learns via environment interaction |\n| **Main Goal** | Predict labels or numeric values | Discover hidden groups or structure | Maximize **cumulative reward** over time |\n| **Feedback** | Direct error check against true label | No feedback / no teacher | Delayed **reward or penalty** signals |\n| **Examples** | Spam detection, House price prediction | Customer segmentation (K-Means), PCA | Game playing (Chess/Go), Self-driving control |"
+          ],
+          "answer": "Machine Learning enables systems to learn patterns from experience/data; Supervised uses labeled data, Unsupervised finds hidden structure in unlabeled data, and Reinforcement Learning learns optimal actions via rewards and penalties."
+        }
       },
       {
         "id": "cse-4125-final-2024-q1b",
@@ -400,7 +562,16 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "Define overfitting and underfitting. How does it impact model performance?"
+        "question": "Define overfitting and underfitting. How does it impact model performance?",
+        "solution": {
+          "steps": [
+            "**Overfitting:** Occurs when a model is **too complex** and memorizes both the true signal and random noise in the training data. It gives **very low training error** but **high test error** (poor generalization).",
+            "**Underfitting:** Occurs when a model is **too simple** to capture the underlying trend of the data. It gives **high training error** and **high test error**.",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 600 185\" width=\"100%\" style=\"max-width:600px;font-family:system-ui,sans-serif;\"><rect x=\"5\" y=\"5\" width=\"185\" height=\"175\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><text x=\"97\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">Underfitting (High Bias)</text><line x1=\"25\" y1=\"150\" x2=\"170\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"40\" x2=\"25\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"130\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"65\" cy=\"95\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"95\" cy=\"70\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"125\" cy=\"65\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"155\" cy=\"90\" r=\"3.5\" fill=\"#104535\"/><line x1=\"32\" y1=\"115\" x2=\"165\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"97\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Model too simple</text><rect x=\"207\" y=\"5\" width=\"185\" height=\"175\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#104535\" stroke-width=\"1.5\"/><text x=\"300\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#104535\">Good Fit (Balanced)</text><line x1=\"227\" y1=\"150\" x2=\"372\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"227\" y1=\"40\" x2=\"227\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"242\" cy=\"130\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"267\" cy=\"95\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"297\" cy=\"70\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"327\" cy=\"65\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"357\" cy=\"90\" r=\"3.5\" fill=\"#104535\"/><path d=\"M 236 135 Q 297 45 362 92\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2.4\"/><text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#104535\" font-weight=\"600\">Generalizes well</text><rect x=\"410\" y=\"5\" width=\"185\" height=\"175\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><text x=\"502\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">Overfitting (High Variance)</text><line x1=\"430\" y1=\"150\" x2=\"575\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"430\" y1=\"40\" x2=\"430\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"445\" cy=\"130\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"470\" cy=\"95\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"500\" cy=\"70\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"530\" cy=\"65\" r=\"3.5\" fill=\"#104535\"/><circle cx=\"560\" cy=\"90\" r=\"3.5\" fill=\"#104535\"/><path d=\"M 442 132 L 456 85 L 470 95 L 485 52 L 500 70 L 515 48 L 530 65 L 545 110 L 560 90\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"502\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Memorizes noise</text></svg></div>",
+            "**Impact on Model Performance:**\n- **Overfitting (High Variance):** Model fails on new, unseen data because its predictions swing wildly with small changes in input.\n- **Underfitting (High Bias):** Model misses key relationships and gives inaccurate predictions even on training data.\n- **Goal:** Find a **balanced model** (using cross-validation, regularization, or right model complexity) that performs reliably on unseen test data."
+          ],
+          "answer": "Overfitting memorizes training noise (low train error, high test error), while Underfitting is too simple to learn the pattern (high error on both train and test)."
+        }
       },
       {
         "id": "cse-4125-final-2024-q1c",
@@ -410,7 +581,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Describe in detail applications of machine learning in any three different knowledge domains."
+        "question": "Describe in detail applications of machine learning in any three different knowledge domains.",
+        "solution": {
+          "steps": [
+            "**1. Healthcare (Medical Diagnosis):** ML models analyze X-rays, MRI scans, and patient history to detect diseases like cancer or diabetic retinopathy early. They also help predict disease risk and suggest personalized treatment plans.",
+            "**2. Finance (Fraud Detection & Credit Scoring):** Banks use classification and anomaly-detection models to monitor credit card transactions in real time, flagging unusual spending immediately to stop fraud and assessing loan default risk.",
+            "**3. E-Commerce & Media (Recommendation Systems):** Platforms like YouTube, Netflix, and online stores use collaborative filtering and deep learning to analyze user clicks and watch history, suggesting relevant products or videos."
+          ],
+          "answer": "Three key ML domains are Healthcare (disease detection from scans), Finance (real-time fraud detection and credit scoring), and E-Commerce/Media (personalized recommendation systems)."
+        }
       },
       {
         "id": "cse-4125-final-2024-q1d",
@@ -420,7 +599,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Why encoding is necessary in machine learning? Explain one hot encoding technique with proper example. **[4]**\n\n---"
+        "question": "Why encoding is necessary in machine learning? Explain one hot encoding technique with proper example. **[4]**",
+        "solution": {
+          "steps": [
+            "**Why Encoding is Necessary:** Most ML algorithms (like Linear Regression, SVM, Neural Networks) only understand **numbers**, not text categories (e.g., `'Red'`, `'Green'`, `'Blue'`). Encoding converts categorical text into numerical form without losing meaning.",
+            "**One-Hot Encoding:** Creates a separate **binary column (`0` or `1`)** for each unique category. For any sample, only the column matching its category is `1`, and all others are `0`. This avoids creating a false numeric order (like `Red=1 < Blue=2`).",
+            "**Example:** Encoding a `Color` feature with values `{Red, Green, Blue}`:\n\n| Sample | Original `Color` | `Color_Red` | `Color_Green` | `Color_Blue` |\n| :---: | :---: | :---: | :---: | :---: |\n| 1 | Red | **1** | 0 | 0 |\n| 2 | Green | 0 | **1** | 0 |\n| 3 | Blue | 0 | 0 | **1** |"
+          ],
+          "answer": "Encoding converts text categories into numbers required by ML models; One-Hot Encoding creates one binary (0/1) column per category so no artificial order is imposed."
+        }
       }
     ],
     "similar_to": [],
@@ -449,7 +636,15 @@
         "topics": [
           "Linear & Logistic Regression"
         ],
-        "question": "Explain linear regression with its cost function and describe how gradient descent is used to optimize the model parameters."
+        "question": "Explain linear regression with its cost function and describe how gradient descent is used to optimize the model parameters.",
+        "solution": {
+          "steps": [
+            "**Linear Regression:** A supervised algorithm that predicts a continuous target $y$ by fitting a straight line (or hyperplane) to the input features $x$:\n$$\\hat{y} = w x + b$$",
+            "**Cost Function (MSE):** Measures how far predictions $\\hat{y}_i$ are from actual values $y_i$ across $m$ samples:\n$$J(w, b) = \\frac{1}{2m} \\sum_{i=1}^{m} (\\hat{y}_i - y_i)^2$$",
+            "**Optimization via Gradient Descent:** Starts with random $(w, b)$ and repeatedly steps downhill (opposite to the gradient) using learning rate $\\alpha$ until $J(w, b)$ reaches its minimum:\n$$\\begin{aligned}\n\\frac{\\partial J}{\\partial w} &= \\frac{1}{m} \\sum_{i=1}^{m} (\\hat{y}_i - y_i) x_i \\\\[6pt]\n\\frac{\\partial J}{\\partial b} &= \\frac{1}{m} \\sum_{i=1}^{m} (\\hat{y}_i - y_i) \\\\[8pt]\nw &:= w - \\alpha \\frac{\\partial J}{\\partial w}, \\qquad b := b - \\alpha \\frac{\\partial J}{\\partial b}\n\\end{aligned}$$"
+          ],
+          "answer": "Linear Regression fits $\\hat{y} = wx + b$ by minimizing the Mean Squared Error cost $J(w,b)$ using Gradient Descent updates opposite to the cost gradient."
+        }
       },
       {
         "id": "cse-4125-final-2024-q2b",
@@ -459,7 +654,15 @@
         "topics": [
           "Dimensionality Reduction & PCA"
         ],
-        "question": "What do you mean by dimensionality reduction? Discuss about linear discriminant analysis (LDA)."
+        "question": "What do you mean by dimensionality reduction? Discuss about linear discriminant analysis (LDA).",
+        "solution": {
+          "steps": [
+            "**Dimensionality Reduction:** The process of reducing the number of input features (columns) in a dataset while keeping the most useful information. It speeds up training, removes noise, and prevents overfitting.",
+            "**Linear Discriminant Analysis (LDA):** A **supervised** dimensionality reduction (and classification) technique. Unlike PCA, LDA uses class labels to find new axes that:\n- **Maximize** the distance between class means (between-class scatter $S_B$).\n- **Minimize** the spread inside each class (within-class scatter $S_W$).\n\n$$J(\\mathbf{w}) = \\frac{\\mathbf{w}^T S_B \\mathbf{w}}{\\mathbf{w}^T S_W \\mathbf{w}}$$",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 420 200\" width=\"100%\" style=\"max-width:420px;font-family:system-ui,sans-serif;\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"192\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><line x1=\"40\" y1=\"165\" x2=\"390\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"20\" x2=\"40\" y2=\"165\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"382\" y=\"180\" font-size=\"11\" fill=\"#475569\">x1</text><text x=\"22\" y=\"30\" font-size=\"11\" fill=\"#475569\">x2</text><line x1=\"60\" y1=\"150\" x2=\"365\" y2=\"45\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"325\" y=\"38\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">LDA Axis (LD1)</text><circle cx=\"105\" cy=\"70\" r=\"5\" fill=\"#104535\"/><circle cx=\"125\" cy=\"85\" r=\"5\" fill=\"#104535\"/><circle cx=\"95\" cy=\"95\" r=\"5\" fill=\"#104535\"/><circle cx=\"135\" cy=\"60\" r=\"5\" fill=\"#104535\"/><text x=\"85\" y=\"48\" font-size=\"11\" font-weight=\"700\" fill=\"#104535\">Class 1</text><circle cx=\"265\" cy=\"115\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"285\" cy=\"130\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"255\" cy=\"135\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"300\" cy=\"108\" r=\"5\" fill=\"#dc2626\"/><text x=\"275\" y=\"152\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">Class 2</text><text x=\"210\" y=\"186\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Projects 2D classes onto LD1: max between-class, min within-class</text></svg></div>"
+          ],
+          "answer": "Dimensionality reduction lowers feature count while preserving key information; LDA is a supervised method that projects data onto axes maximizing between-class separation and minimizing within-class spread."
+        }
       },
       {
         "id": "cse-4125-final-2024-q2c",
@@ -469,7 +672,16 @@
         "topics": [
           "Clustering (K-Means, Hierarchical)"
         ],
-        "question": "Let's assume a dataset with 6 points in a 2D space: $A(1,2), B(1,4), C(1,0), D(4,2), E(4,4)$, and $F(4,0)$. Assume these points are assigned to two clusters: **[6]**  \n    • Cluster 1: $\\{A, B, C\\}$  \n    • Cluster 2: $\\{D, E, F\\}$  \n    Calculate the within-cluster sum of squares for this clustering.\n\n---"
+        "question": "Let's assume a dataset with 6 points in a 2D space: $A(1,2), B(1,4), C(1,0), D(4,2), E(4,4)$, and $F(4,0)$. Assume these points are assigned to two clusters: **[6]**  \n    • Cluster 1: $\\{A, B, C\\}$  \n    • Cluster 2: $\\{D, E, F\\}$  \n    Calculate the within-cluster sum of squares for this clustering.",
+        "solution": {
+          "steps": [
+            "**Formula for Within-Cluster Sum of Squares (WCSS):**\n$$\\text{WCSS} = \\sum_{k=1}^{K} \\sum_{\\mathbf{x} \\in C_k} \\|\\mathbf{x} - \\boldsymbol{\\mu}_k\\|^2$$",
+            "**Step 1 — Cluster 1 Centroid & WCSS ($C_1 = \\{A(1,2), B(1,4), C(1,0)\\}$):**\n$$\\begin{aligned}\n\\boldsymbol{\\mu}_1 &= \\left(\\frac{1+1+1}{3}, \\frac{2+4+0}{3}\\right) = (1, 2) \\\\[6pt]\n\\text{WCSS}_1 &= \\|(1,2)-(1,2)\\|^2 + \\|(1,4)-(1,2)\\|^2 + \\|(1,0)-(1,2)\\|^2 \\\\[6pt]\n&= (0^2+0^2) + (0^2+2^2) + (0^2+(-2)^2) = 0 + 4 + 4 = 8\n\\end{aligned}$$",
+            "**Step 2 — Cluster 2 Centroid & WCSS ($C_2 = \\{D(4,2), E(4,4), F(4,0)\\}$):**\n$$\\begin{aligned}\n\\boldsymbol{\\mu}_2 &= \\left(\\frac{4+4+4}{3}, \\frac{2+4+0}{3}\\right) = (4, 2) \\\\[6pt]\n\\text{WCSS}_2 &= \\|(4,2)-(4,2)\\|^2 + \\|(4,4)-(4,2)\\|^2 + \\|(4,0)-(4,2)\\|^2 \\\\[6pt]\n&= (0^2+0^2) + (0^2+2^2) + (0^2+(-2)^2) = 0 + 4 + 4 = 8\n\\end{aligned}$$",
+            "**Step 3 — Total WCSS:**\n$$\\text{Total WCSS} = \\text{WCSS}_1 + \\text{WCSS}_2 = 8 + 8 = 16$$"
+          ],
+          "answer": "Total WCSS = 16 ($\\text{WCSS}_1 = 8$ with centroid $(1,2)$, and $\\text{WCSS}_2 = 8$ with centroid $(4,2)$)."
+        }
       }
     ],
     "similar_to": [],
@@ -496,7 +708,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Discuss shortly sigmoid function and feature vector in machine learning."
+        "question": "Discuss shortly sigmoid function and feature vector in machine learning.",
+        "solution": {
+          "steps": [
+            "**Sigmoid Function:** An S-shaped activation function that squashes any real number $z \\in (-\\infty, +\\infty)$ into a probability between **0 and 1**:\n$$\\sigma(z) = \\frac{1}{1 + e^{-z}}$$\n- When $z = 0$, $\\sigma(0) = 0.5$. Used heavily in **Logistic Regression** for binary classification.",
+            "**Feature Vector:** An ordered list (1D array) of numerical attributes representing a single data sample:\n$$\\mathbf{x} = [x_1, x_2, \\dots, x_n]^T$$\n- **Example:** For a house with `Size = 1200 sq ft`, `Bedrooms = 3`, `Age = 5 yrs`, its feature vector is $\\mathbf{x} = [1200, 3, 5]^T$."
+          ],
+          "answer": "The Sigmoid function $\\sigma(z) = \\frac{1}{1+e^{-z}}$ maps any real number into $(0,1)$ as a probability, while a Feature Vector $\\mathbf{x} = [x_1, \\dots, x_n]^T$ represents one data instance numerically."
+        }
       },
       {
         "id": "cse-4125-final-2024-q3b",
@@ -506,7 +725,16 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define bias and variance, and discuss the bias-variance trade-off in supervised learning."
+        "question": "Define bias and variance, and discuss the bias-variance trade-off in supervised learning.",
+        "solution": {
+          "steps": [
+            "**Bias:** Error from overly simplistic assumptions in the model. **High bias** causes the model to miss patterns (**Underfitting**).",
+            "**Variance:** Error from sensitivity to small fluctuations or noise in the training set. **High variance** causes the model to memorize noise (**Overfitting**).",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 430 210\" width=\"100%\" style=\"max-width:430px;font-family:system-ui,sans-serif;\"><rect x=\"4\" y=\"4\" width=\"422\" height=\"202\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><line x1=\"50\" y1=\"170\" x2=\"395\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"22\" x2=\"50\" y2=\"170\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"222\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#334155\">Model Complexity</text><text x=\"18\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"600\" fill=\"#334155\" transform=\"rotate(-90 18 96)\">Error</text><path d=\"M 65 45 Q 150 140 375 155\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><text x=\"88\" y=\"42\" font-size=\"11\" font-weight=\"700\" fill=\"#2563eb\">Bias^2</text><path d=\"M 65 155 Q 260 145 375 45\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"330\" y=\"42\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">Variance</text><path d=\"M 65 40 Q 215 170 375 38\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2.6\"/><text x=\"215\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#104535\">Total Error</text><line x1=\"215\" y1=\"30\" x2=\"215\" y2=\"170\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\" stroke-width=\"1.5\"/><circle cx=\"215\" cy=\"105\" r=\"4\" fill=\"#104535\"/><text x=\"215\" y=\"182\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"700\" fill=\"#104535\">Sweet Spot</text></svg></div>",
+            "**Bias-Variance Trade-off:**\n$$\\text{Total Error} = \\text{Bias}^2 + \\text{Variance} + \\text{Irreducible Noise}$$\n- Increasing model complexity **decreases bias** but **increases variance**.\n- Decreasing complexity **decreases variance** but **increases bias**.\n- Good generalization requires balancing both at the **sweet spot** of minimum total test error."
+          ],
+          "answer": "Bias is error from overly simple assumptions (underfitting) and Variance is sensitivity to training noise (overfitting); the trade-off balances both to minimize Total Error."
+        }
       },
       {
         "id": "cse-4125-final-2024-q3c",
@@ -516,7 +744,16 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is a Markov Chain? Consider a Weather Model with two states: $S = \\text{Sunny}, R = \\text{Rainy}$. **[6]**  \n    $$\\text{Transition Matrix: } P = \\begin{bmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{bmatrix}$$  \n    $$\\text{Initial State Distribution: } \\pi = [P(X_1 = S) = 0.6, \\; P(X_1 = R) = 0.4]$$  \n    If today is Sunny ($X_1 = S$), find the probability that the day after tomorrow is Rainy.\n\n---"
+        "question": "What is a Markov Chain? Consider a Weather Model with two states: $S = \\text{Sunny}, R = \\text{Rainy}$. **[6]**  \n    $$\\text{Transition Matrix: } P = \\begin{bmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{bmatrix}$$  \n    $$\\text{Initial State Distribution: } \\pi = [P(X_1 = S) = 0.6, \\; P(X_1 = R) = 0.4]$$  \n    If today is Sunny ($X_1 = S$), find the probability that the day after tomorrow is Rainy.",
+        "solution": {
+          "steps": [
+            "**Markov Chain:** A stochastic process where the probability of moving to the next state depends **only on the current state**, not on past history (**Markov Property**):\n$$P(X_{t+1} = s \\mid X_t, X_{t-1}, \\dots, X_1) = P(X_{t+1} = s \\mid X_t)$$",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 420 165\" width=\"100%\" style=\"max-width:420px;font-family:system-ui,sans-serif;\"><defs><marker id=\"mk-arrow\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#104535\"/></marker></defs><rect x=\"4\" y=\"4\" width=\"412\" height=\"157\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><circle cx=\"120\" cy=\"88\" r=\"28\" fill=\"#ecfdf5\" stroke=\"#104535\" stroke-width=\"2.2\"/><text x=\"120\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#104535\">S (Sunny)</text><circle cx=\"300\" cy=\"88\" r=\"28\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><text x=\"300\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#dc2626\">R (Rainy)</text><path d=\"M 146 74 Q 210 42 274 74\" fill=\"none\" stroke=\"#104535\" stroke-width=\"1.8\" marker-end=\"url(#mk-arrow)\"/><text x=\"210\" y=\"52\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">0.2</text><path d=\"M 274 102 Q 210 134 146 102\" fill=\"none\" stroke=\"#104535\" stroke-width=\"1.8\" marker-end=\"url(#mk-arrow)\"/><text x=\"210\" y=\"132\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f172a\">0.4</text><path d=\"M 102 64 C 82 22, 158 22, 138 64\" fill=\"none\" stroke=\"#104535\" stroke-width=\"1.8\" marker-end=\"url(#mk-arrow)\"/><text x=\"120\" y=\"25\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#104535\">0.8</text><path d=\"M 282 64 C 262 22, 338 22, 318 64\" fill=\"none\" stroke=\"#104535\" stroke-width=\"1.8\" marker-end=\"url(#mk-arrow)\"/><text x=\"300\" y=\"25\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#dc2626\">0.6</text></svg></div>",
+            "**Given:** Today is Sunny ($X_1 = S$). We want **day after tomorrow is Rainy**, i.e., $P(X_3 = R \\mid X_1 = S)$ (2 steps ahead).\nFrom transition matrix $P = \\begin{bmatrix} 0.8 & 0.2 \\\\ 0.4 & 0.6 \\end{bmatrix}$:\n- $P(S \\to S) = 0.8$, $\\quad P(S \\to R) = 0.2$\n- $P(R \\to S) = 0.4$, $\\quad P(R \\to R) = 0.6$",
+            "**Two-Step Calculation (Law of Total Probability):**\n$$\\begin{aligned}\nP(X_3 = R \\mid X_1 = S) &= P(X_2 = S \\mid X_1 = S) \\cdot P(X_3 = R \\mid X_2 = S) \\\\[4pt]\n&\\quad + P(X_2 = R \\mid X_1 = S) \\cdot P(X_3 = R \\mid X_2 = R) \\\\[8pt]\n&= (0.8 \\times 0.2) + (0.2 \\times 0.6) \\\\[6pt]\n&= 0.16 + 0.12 = 0.28 \\;\\; (28\\%)\n\\end{aligned}$$"
+          ],
+          "answer": "A Markov Chain is a memoryless state-transition model; given $X_1 = S$, the probability that the day after tomorrow is Rainy is $P(X_3 = R \\mid X_1 = S) = 0.28$ ($28\\%$)."
+        }
       }
     ],
     "similar_to": [],
@@ -545,7 +782,14 @@
         "topics": [
           "Linear & Logistic Regression"
         ],
-        "question": "Briefly describe logistic regression and its role in classification tasks."
+        "question": "Briefly describe logistic regression and its role in classification tasks.",
+        "solution": {
+          "steps": [
+            "**Logistic Regression:** Despite its name, it is a **supervised classification algorithm** used to predict the probability that an input belongs to a class (typically binary: `0` or `1`).",
+            "**How It Works in Classification:**\n1. Computes a linear score: $z = \\mathbf{w}^T \\mathbf{x} + b$.\n2. Passes $z$ through the **Sigmoid function** to get a probability $\\hat{p} = \\sigma(z) = \\frac{1}{1+e^{-z}} \\in (0,1)$.\n3. Applies a **decision threshold** (usually $0.5$): predict **Class 1** if $\\hat{p} \\ge 0.5$, else **Class 0**.\n- Trained by minimizing **Binary Cross-Entropy (Log Loss)**."
+          ],
+          "answer": "Logistic Regression is a supervised classification algorithm that passes a linear combination of features through a Sigmoid function to output class probabilities and classify samples using a threshold (e.g., 0.5)."
+        }
       },
       {
         "id": "cse-4125-final-2024-q4b",
@@ -555,7 +799,17 @@
         "topics": [
           "Clustering (K-Means, Hierarchical)"
         ],
-        "question": "What is clustering? For the given dataset: $A = (1, 1), B = (1.5, 2), C = (5, 5), D = (6, 5)$, perform k-means clustering with $K = 2$. (Show all numeric steps in 2D)."
+        "question": "What is clustering? For the given dataset: $A = (1, 1), B = (1.5, 2), C = (5, 5), D = (6, 5)$, perform k-means clustering with $K = 2$. (Show all numeric steps in 2D).",
+        "solution": {
+          "steps": [
+            "**Clustering:** An **unsupervised learning** technique that groups unlabeled data points into clusters so points in the **same cluster are similar** and points in **different clusters are dissimilar**.",
+            "**K-Means ($K=2$) on $A(1,1), B(1.5,2), C(5,5), D(6,5)$:**\nInitialize two centroids with the first two points: $C_1 = A(1, 1)$ and $C_2 = B(1.5, 2)$.",
+            "**Iteration 1 — Assign points to nearest centroid (squared Euclidean distance):**\n\n| Point | $d^2(\\cdot, C_1(1,1))$ | $d^2(\\cdot, C_2(1.5,2))$ | Assigned |\n| :---: | :---: | :---: | :---: |\n| $A(1,1)$ | **0.00** | 1.25 | **Cluster 1** |\n| $B(1.5,2)$ | 1.25 | **0.00** | **Cluster 2** |\n| $C(5,5)$ | $16+16=32.00$ | $12.25+9=21.25$ | **Cluster 2** |\n| $D(6,5)$ | $25+16=41.00$ | $20.25+9=29.25$ | **Cluster 2** |\n\nUpdate centroids:\n$$\\begin{aligned}\nC_1 &= (1.0, 1.0) \\\\[4pt]\nC_2 &= \\left(\\frac{1.5+5+6}{3}, \\frac{2+5+5}{3}\\right) = (4.167, 4.0)\n\\end{aligned}$$",
+            "**Iteration 2 — Re-assign with $C_1(1.0,1.0)$ and $C_2(4.167,4.0)$:**\n\n| Point | $d^2(\\cdot, C_1)$ | $d^2(\\cdot, C_2)$ | Assigned |\n| :---: | :---: | :---: | :---: |\n| $A(1,1)$ | **0.00** | 19.03 | **Cluster 1** |\n| $B(1.5,2)$ | **1.25** | 11.11 | **Cluster 1** |\n| $C(5,5)$ | 32.00 | **1.69** | **Cluster 2** |\n| $D(6,5)$ | 41.00 | **4.36** | **Cluster 2** |\n\nUpdate centroids:\n$$\\begin{aligned}\nC_1 &= \\left(\\frac{1+1.5}{2}, \\frac{1+2}{2}\\right) = (1.25, 1.5) \\\\[4pt]\nC_2 &= \\left(\\frac{5+6}{2}, \\frac{5+5}{2}\\right) = (5.5, 5.0)\n\\end{aligned}$$",
+            "**Iteration 3 — Check Convergence:**\nDistances to $C_1(1.25,1.5)$ and $C_2(5.5,5.0)$ keep $A, B$ in Cluster 1 and $C, D$ in Cluster 2. **Assignments do not change, so K-Means converges.**"
+          ],
+          "answer": "Final Clusters: Cluster 1 = $\\{A(1,1), B(1.5,2)\\}$ with centroid $(1.25, 1.5)$; Cluster 2 = $\\{C(5,5), D(6,5)\\}$ with centroid $(5.5, 5.0)$."
+        }
       },
       {
         "id": "cse-4125-final-2024-q4c",
@@ -565,7 +819,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Describe the probability density function and provide a proper example illustrating its use. **[6]**\n\n---"
+        "question": "Describe the probability density function and provide a proper example illustrating its use. **[6]**",
+        "solution": {
+          "steps": [
+            "**Probability Density Function (PDF):** A function $f(x)$ that describes the likelihood of a **continuous random variable** $X$ taking a value near $x$.\n- **Key Properties:**\n  1. $f(x) \\ge 0$ for all $x$.\n  2. Total area under the curve equals 1: $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$.\n  3. Probability over an interval $[a, b]$ is the **area under the curve**:\n  $$P(a \\le X \\le b) = \\int_{a}^{b} f(x)\\,dx$$",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 420 185\" width=\"100%\" style=\"max-width:420px;font-family:system-ui,sans-serif;\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"177\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><path d=\"M 175 145 L 175 68 Q 210 28 245 68 L 245 145 Z\" fill=\"#a7f3d0\" opacity=\"0.7\"/><line x1=\"35\" y1=\"145\" x2=\"385\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"1.5\"/><path d=\"M 45 143 C 110 143, 150 35, 210 35 C 270 35, 310 143, 375 143\" fill=\"none\" stroke=\"#104535\" stroke-width=\"2.4\"/><line x1=\"175\" y1=\"68\" x2=\"175\" y2=\"145\" stroke=\"#104535\" stroke-dasharray=\"3,3\" stroke-width=\"1.5\"/><line x1=\"245\" y1=\"68\" x2=\"245\" y2=\"145\" stroke=\"#104535\" stroke-dasharray=\"3,3\" stroke-width=\"1.5\"/><text x=\"175\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">a</text><text x=\"210\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">mean</text><text x=\"245\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">b</text><text x=\"210\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#104535\">P(a &lt;= X &lt;= b)</text><text x=\"330\" y=\"42\" font-size=\"11\" font-weight=\"700\" fill=\"#104535\">f(x)</text></svg></div>",
+            "**Example (Uniform PDF):** Suppose bus waiting time $X$ is uniformly distributed between $0$ and $10$ minutes:\n$$f(x) = \\begin{cases} \\frac{1}{10}, & 0 \\le x \\le 10 \\\\[4pt] 0, & \\text{otherwise} \\end{cases}$$\nProbability of waiting between $2$ and $5$ minutes:\n$$P(2 \\le X \\le 5) = \\int_{2}^{5} \\frac{1}{10}\\,dx = \\frac{5 - 2}{10} = 0.3 \\;\\; (30\\%)$$"
+          ],
+          "answer": "A PDF $f(x)$ models continuous probability where the area under $f(x)$ over $[a,b]$ gives $P(a \\le X \\le b)$ and total area equals 1."
+        }
       }
     ],
     "similar_to": [],
@@ -593,7 +855,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is meant by maximum margin hyperplane?"
+        "question": "What is meant by maximum margin hyperplane?",
+        "solution": {
+          "steps": [
+            "**Maximum Margin Hyperplane:** In Support Vector Machines (SVM), it is the decision boundary that separates two classes with the **largest possible perpendicular distance (margin)** to the nearest training points from either class (called **Support Vectors**).",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 420 200\" width=\"100%\" style=\"max-width:420px;font-family:system-ui,sans-serif;\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"192\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><line x1=\"100\" y1=\"175\" x2=\"290\" y2=\"25\" stroke=\"#104535\" stroke-width=\"2.6\"/><line x1=\"65\" y1=\"160\" x2=\"255\" y2=\"10\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><line x1=\"135\" y1=\"190\" x2=\"325\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.6\" stroke-dasharray=\"5,4\"/><circle cx=\"95\" cy=\"70\" r=\"5\" fill=\"#104535\"/><circle cx=\"120\" cy=\"45\" r=\"5\" fill=\"#104535\"/><circle cx=\"145\" cy=\"97\" r=\"6\" fill=\"#104535\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"265\" cy=\"145\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"305\" cy=\"115\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"240\" cy=\"107\" r=\"6\" fill=\"#dc2626\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"295\" y=\"34\" font-size=\"11\" font-weight=\"700\" fill=\"#104535\">Hyperplane</text><text x=\"145\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#0f172a\">Support Vector</text><text x=\"240\" y=\"126\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"600\" fill=\"#0f172a\">Support Vector</text><text x=\"210\" y=\"186\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Maximum margin = 2 / ||w|| between closest support vectors</text></svg></div>",
+            "**Why it matters:** Maximizing the margin ($\\frac{2}{\\|\\mathbf{w}\\|}$) gives the model the best safety buffer against noise, improving **generalization** on unseen test data."
+          ],
+          "answer": "The maximum margin hyperplane is the SVM decision boundary that maximizes the distance to the closest data points (support vectors) of each class for better generalization."
+        }
       },
       {
         "id": "cse-4125-final-2024-q5b",
@@ -603,7 +873,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is a linearly separable dataset? What is a kernel function? Give an example."
+        "question": "What is a linearly separable dataset? What is a kernel function? Give an example.",
+        "solution": {
+          "steps": [
+            "**Linearly Separable Dataset:** A dataset where two classes can be completely separated by a **single straight line** (in 2D), plane (in 3D), or hyperplane (in $n$D) without any classification errors.",
+            "**Kernel Function:** A mathematical function $K(\\mathbf{x}_i, \\mathbf{x}_j) = \\phi(\\mathbf{x}_i)^T \\phi(\\mathbf{x}_j)$ that computes the dot product of data points in a **higher-dimensional feature space** without explicitly transforming the coordinates (**Kernel Trick**). This allows SVM to separate non-linear data cleanly.",
+            "**Example — RBF (Gaussian) Kernel:**\n$$K(\\mathbf{x}_i, \\mathbf{x}_j) = \\exp\\left(-\\gamma \\|\\mathbf{x}_i - \\mathbf{x}_j\\|^2\\right)$$"
+          ],
+          "answer": "A dataset is linearly separable if a straight hyperplane separates its classes; a Kernel function computes similarity in higher dimensions implicitly (e.g., RBF kernel $\\exp(-\\gamma\\|\\mathbf{x}_i-\\mathbf{x}_j\\|^2)$)."
+        }
       },
       {
         "id": "cse-4125-final-2024-q5c",
@@ -613,7 +891,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Describe EM algorithm for Gaussian mixtures."
+        "question": "Describe EM algorithm for Gaussian mixtures.",
+        "solution": {
+          "steps": [
+            "**Gaussian Mixture Model (GMM):** Assumes data comes from a mixture of $K$ Gaussian distributions, each with mixing weight $\\pi_k$, mean $\\boldsymbol{\\mu}_k$, and covariance $\\Sigma_k$.",
+            "**Expectation-Maximization (EM) Algorithm:** Iteratively estimates parameters $(\\pi_k, \\boldsymbol{\\mu}_k, \\Sigma_k)$ in two alternating steps after initialization:\n1. **E-Step (Expectation):** Compute the **responsibility** $\\gamma_{ik}$ — the soft probability that data point $\\mathbf{x}_i$ belongs to cluster $k$:\n$$\\gamma_{ik} = \\frac{\\pi_k \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_k, \\Sigma_k)}{\\sum_{j=1}^{K} \\pi_j \\mathcal{N}(\\mathbf{x}_i \\mid \\boldsymbol{\\mu}_j, \\Sigma_j)}$$\n2. **M-Step (Maximization):** Update cluster parameters using those responsibilities ($N_k = \\sum_i \\gamma_{ik}$):\n$$\\boldsymbol{\\mu}_k = \\frac{1}{N_k}\\sum_i \\gamma_{ik}\\mathbf{x}_i, \\quad \\Sigma_k = \\frac{1}{N_k}\\sum_i \\gamma_{ik}(\\mathbf{x}_i-\\boldsymbol{\\mu}_k)(\\mathbf{x}_i-\\boldsymbol{\\mu}_k)^T, \\quad \\pi_k = \\frac{N_k}{N}$$\n3. **Repeat** E and M steps until the log-likelihood converges."
+          ],
+          "answer": "EM for GMM alternates between the E-step (computing soft cluster responsibilities $\\gamma_{ik}$) and M-step (updating $\\boldsymbol{\\mu}_k, \\Sigma_k, \\pi_k$ from weighted points) until convergence."
+        }
       },
       {
         "id": "cse-4125-final-2024-q5d",
@@ -623,7 +908,15 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "What is a confusion matrix? Suppose 10000 patients get tested for flu; out of them, 9000 are actually healthy and 1000 are actually sick. For the sick people, a test was positive for 620 and negative for 380. For the healthy people, the same test was positive for 180 and negative for 8820. Construct a confusion matrix for the data and compute the accuracy, precision and recall for the data. **[5]**\n\n---"
+        "question": "What is a confusion matrix? Suppose 10000 patients get tested for flu; out of them, 9000 are actually healthy and 1000 are actually sick. For the sick people, a test was positive for 620 and negative for 380. For the healthy people, the same test was positive for 180 and negative for 8820. Construct a confusion matrix for the data and compute the accuracy, precision and recall for the data. **[5]**",
+        "solution": {
+          "steps": [
+            "**Confusion Matrix:** A table summarizing classification predictions against actual ground-truth labels using **TP, FP, TN, FN** counts.",
+            "**Constructed Confusion Matrix ($N = 10{,}000$):**\n- Actually Sick ($1{,}000$): $TP = 620$ (Predicted Positive), $FN = 380$ (Predicted Negative)\n- Actually Healthy ($9{,}000$): $FP = 180$ (Predicted Positive), $TN = 8{,}820$ (Predicted Negative)\n\n| | Predicted Positive (Flu) | Predicted Negative (Healthy) | Total |\n| :--- | :---: | :---: | :---: |\n| **Actual Positive (Sick)** | **TP = 620** | **FN = 380** | 1,000 |\n| **Actual Negative (Healthy)** | **FP = 180** | **TN = 8,820** | 9,000 |\n| **Total** | 800 | 9,200 | 10,000 |",
+            "**Metrics Calculation:**\n$$\\begin{aligned}\n\\text{Accuracy} &= \\frac{TP + TN}{N} = \\frac{620 + 8820}{10000} = \\frac{9440}{10000} = 0.944 \\;\\; (94.40\\%) \\\\[8pt]\n\\text{Precision} &= \\frac{TP}{TP + FP} = \\frac{620}{620 + 180} = \\frac{620}{800} = 0.775 \\;\\; (77.50\\%) \\\\[8pt]\n\\text{Recall} &= \\frac{TP}{TP + FN} = \\frac{620}{620 + 380} = \\frac{620}{1000} = 0.620 \\;\\; (62.00\\%)\n\\end{aligned}$$"
+          ],
+          "answer": "Accuracy = $94.40\\%$, Precision = $77.50\\%$, and Recall = $62.00\\%$ (with $TP=620, FN=380, FP=180, TN=8820$)."
+        }
       }
     ],
     "similar_to": [],
@@ -653,7 +946,16 @@
         "topics": [
           "Model Evaluation & Overfitting"
         ],
-        "question": "What is cross-validation in machine learning? Explain the k-fold cross-validation technique and its purpose."
+        "question": "What is cross-validation in machine learning? Explain the k-fold cross-validation technique and its purpose.",
+        "solution": {
+          "steps": [
+            "**Cross-Validation:** A resampling technique that tests a model on multiple different train/validation splits of the dataset to measure how well it generalizes to unseen data.",
+            "**K-Fold Cross-Validation Steps:**\n1. Shuffle and split the dataset into **$K$ equal-sized folds** (commonly $K = 5$ or $10$).\n2. In each of $K$ iterations, hold out **1 fold for validation** and train on the remaining **$K - 1$ folds**.\n3. Compute the **average performance score** across all $K$ iterations.",
+            "<div class=\"svg-diagram-wrapper\"><svg viewBox=\"0 0 460 175\" width=\"100%\" style=\"max-width:460px;font-family:system-ui,sans-serif;\"><rect x=\"4\" y=\"4\" width=\"452\" height=\"167\" rx=\"8\" fill=\"#f8faf9\" stroke=\"#cbd5e1\"/><text x=\"18\" y=\"25\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Iter 1</text><rect x=\"75\" y=\"12\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#dc2626\"/><text x=\"109\" y=\"26\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"700\">Val</text><rect x=\"148\" y=\"12\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"221\" y=\"12\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"294\" y=\"12\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"367\" y=\"12\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><text x=\"18\" y=\"53\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Iter 2</text><rect x=\"75\" y=\"40\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"148\" y=\"40\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#dc2626\"/><text x=\"182\" y=\"54\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"700\">Val</text><rect x=\"221\" y=\"40\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"294\" y=\"40\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"367\" y=\"40\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><text x=\"18\" y=\"81\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Iter 3</text><rect x=\"75\" y=\"68\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"148\" y=\"68\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"221\" y=\"68\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#dc2626\"/><text x=\"255\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"700\">Val</text><rect x=\"294\" y=\"68\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"367\" y=\"68\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><text x=\"18\" y=\"109\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Iter 4</text><rect x=\"75\" y=\"96\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"148\" y=\"96\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"221\" y=\"96\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"294\" y=\"96\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#dc2626\"/><text x=\"328\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"700\">Val</text><rect x=\"367\" y=\"96\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><text x=\"18\" y=\"137\" font-size=\"11\" font-weight=\"700\" fill=\"#0f172a\">Iter 5</text><rect x=\"75\" y=\"124\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"148\" y=\"124\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"221\" y=\"124\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"294\" y=\"124\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#104535\"/><rect x=\"367\" y=\"124\" width=\"68\" height=\"20\" rx=\"3\" fill=\"#dc2626\"/><text x=\"401\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"#fff\" font-weight=\"700\">Val</text><text x=\"255\" y=\"160\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">Green = Train (4 folds) | Red = Validation (1 fold) | Final Score = Average of 5</text></svg></div>",
+            "**Purpose:** Reduces evaluation bias caused by a single lucky/unlucky split, uses every data point for both training and validation, and helps tune hyperparameters reliably."
+          ],
+          "answer": "Cross-validation evaluates generalization across multiple splits; K-Fold splits data into $K$ folds, trains on $K-1$ and validates on $1$ fold $K$ times, then averages the scores."
+        }
       },
       {
         "id": "cse-4125-final-2024-q6b",
@@ -664,7 +966,14 @@
           "Decision Trees & Random Forests",
           "Linear & Logistic Regression"
         ],
-        "question": "Define binary cross-entropy and the concept of a best fit line in regression applications."
+        "question": "Define binary cross-entropy and the concept of a best fit line in regression applications.",
+        "solution": {
+          "steps": [
+            "**Binary Cross-Entropy (Log Loss):** The standard loss function for binary classification ($y \\in \\{0, 1\\}$) with predicted probability $\\hat{p} \\in (0, 1)$. It heavily penalizes confident wrong predictions:\n$$\\mathcal{L}(y, \\hat{p}) = -\\left[y \\log(\\hat{p}) + (1 - y) \\log(1 - \\hat{p})\\right]$$",
+            "**Best Fit Line:** In linear regression, the straight line $\\hat{y} = wx + b$ that **best represents the overall trend** of the data by minimizing the sum of squared vertical residuals $\\sum_{i=1}^m (y_i - \\hat{y}_i)^2$ between actual points and the line."
+          ],
+          "answer": "Binary Cross-Entropy measures binary classification error as $-[y\\log(\\hat{p}) + (1-y)\\log(1-\\hat{p})]$, while a Best Fit Line minimizes squared vertical errors between actual points and $\\hat{y}=wx+b$."
+        }
       },
       {
         "id": "cse-4125-final-2024-q6c",
@@ -674,7 +983,15 @@
         "topics": [
           "k-Nearest Neighbors (k-NN)"
         ],
-        "question": "Consider the following dataset: **[6]**\n\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\nAssume the k-nearest neighbors' classifier is used with: $k = 5$  \nA new data point is given as: $x_q = (45, 30)$.  \nUsing Euclidean distance, compute the distance between the new data point $x_q$ and each point in the dataset.\n\n---"
+        "question": "Consider the following dataset: **[6]**\n\n| Brightness | Saturation | Class |\n|:---:|:---:|:---:|\n| 40 | 20 | Red |\n| 50 | 50 | Blue |\n| 60 | 90 | Blue |\n| 10 | 25 | Red |\n| 70 | 70 | Blue |\n| 60 | 10 | Red |\n| 25 | 80 | Blue |\n\nAssume the k-nearest neighbors' classifier is used with: $k = 5$  \nA new data point is given as: $x_q = (45, 30)$.  \nUsing Euclidean distance, compute the distance between the new data point $x_q$ and each point in the dataset.",
+        "solution": {
+          "steps": [
+            "**Euclidean Distance Formula** from query point $x_q = (45, 30)$ to each point $(x_1, x_2)$:\n$$d = \\sqrt{(x_1 - 45)^2 + (x_2 - 30)^2}$$",
+            "**Distance Calculation for All 7 Points:**\n\n| Point $(x_1, x_2)$ | Class | Distance Calculation | $d$ | Rank |\n| :---: | :---: | :--- | :---: | :---: |\n| $(40, 20)$ | Red | $\\sqrt{(-5)^2 + (-10)^2} = \\sqrt{125}$ | **11.18** | **1** |\n| $(50, 50)$ | Blue | $\\sqrt{5^2 + 20^2} = \\sqrt{425}$ | **20.62** | **2** |\n| $(60, 10)$ | Red | $\\sqrt{15^2 + (-20)^2} = \\sqrt{625}$ | **25.00** | **3** |\n| $(10, 25)$ | Red | $\\sqrt{(-35)^2 + (-5)^2} = \\sqrt{1250}$ | **35.36** | **4** |\n| $(70, 70)$ | Blue | $\\sqrt{25^2 + 40^2} = \\sqrt{2225}$ | **47.17** | **5** |\n| $(25, 80)$ | Blue | $\\sqrt{(-20)^2 + 50^2} = \\sqrt{2900}$ | 53.85 | 6 |\n| $(60, 90)$ | Blue | $\\sqrt{15^2 + 60^2} = \\sqrt{3825}$ | 61.85 | 7 |",
+            "**Majority Vote ($k = 5$ Nearest Neighbors):**\nTop 5 closest points: **Red** (11.18), **Blue** (20.62), **Red** (25.00), **Red** (35.36), **Blue** (47.17).\n- **Red:** 3 votes\n- **Blue:** 2 votes\nTherefore, $x_q = (45, 30)$ is classified as **Red**."
+          ],
+          "answer": "Distances are 11.18, 20.62, 25.00, 35.36, 47.17, 53.85, and 61.85; with $k=5$, the majority vote is 3 Red vs 2 Blue, so $x_q=(45,30)$ is classified as Red."
+        }
       }
     ],
     "similar_to": [],
@@ -692,7 +1009,7 @@
       "Dimensionality Reduction & PCA",
       "Supervised vs Unsupervised Learning"
     ],
-    "question": "(a) What is the curse of dimensionality in machine learning? Discuss how principal component analysis can be used to address this problem. **[6]**  \n(b) What is regularization? Suppose you have a dataset with 10 predictors, and some of them are irrelevant. Which regularization method—Ridge or Lasso—would you prefer, and why? **[4]**  \n(c) Define feature engineering. Describe the difference between normalization and standardization in feature scaling. **[4]**\n\n---",
+    "question": "(a) What is the curse of dimensionality in machine learning? Discuss how principal component analysis can be used to address this problem. **[6]**  \n(b) What is regularization? Suppose you have a dataset with 10 predictors, and some of them are irrelevant. Which regularization method—Ridge or Lasso—would you prefer, and why? **[4]**  \n(c) Define feature engineering. Describe the difference between normalization and standardization in feature scaling. **[4]**",
     "subparts": [
       {
         "id": "cse-4125-final-2024-q7a",
@@ -702,7 +1019,14 @@
         "topics": [
           "Dimensionality Reduction & PCA"
         ],
-        "question": "What is the curse of dimensionality in machine learning? Discuss how principal component analysis can be used to address this problem."
+        "question": "What is the curse of dimensionality in machine learning? Discuss how principal component analysis can be used to address this problem.",
+        "solution": {
+          "steps": [
+            "**Curse of Dimensionality:** As the number of features (dimensions) grows very large, the feature space expands exponentially. Data points become **sparse and far apart**, distances lose meaning, and models need far more data to avoid **overfitting**.",
+            "**How PCA Addresses It:** Principal Component Analysis (**PCA**) projects high-dimensional correlated features onto a smaller set of $k$ **uncorrelated orthogonal axes (Principal Components)** that capture the maximum variance:\n1. **Standardize** features to zero mean and unit variance.\n2. Compute the **covariance matrix** $\\Sigma$.\n3. Find **eigenvalues and eigenvectors** of $\\Sigma$.\n4. Keep the **top $k$ eigenvectors** with the largest eigenvalues and project data onto them, shrinking dimensions while retaining most information."
+          ],
+          "answer": "The Curse of Dimensionality causes data sparsity and overfitting as features grow; PCA solves this by projecting data onto the top $k$ orthogonal principal components with maximum variance."
+        }
       },
       {
         "id": "cse-4125-final-2024-q7b",
@@ -712,7 +1036,15 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "What is regularization? Suppose you have a dataset with 10 predictors, and some of them are irrelevant. Which regularization method—Ridge or Lasso—would you prefer, and why?"
+        "question": "What is regularization? Suppose you have a dataset with 10 predictors, and some of them are irrelevant. Which regularization method—Ridge or Lasso—would you prefer, and why?",
+        "solution": {
+          "steps": [
+            "**Regularization:** Adds a penalty term on large model weights to the loss function so the model stays simple and avoids **overfitting**.",
+            "**Ridge vs Lasso on 10 Predictors with Irrelevant Features:**\n- **Ridge (L2):** Adds $\\lambda \\sum w_j^2$, which shrinks weights toward zero but **rarely makes them exact zero**.\n- **Lasso (L1):** Adds $\\lambda \\sum |w_j|$, which pushes weights of irrelevant features to **exact zero**, performing automatic **feature selection**.",
+            "**Preference:** **Lasso Regression (L1)** is preferred here because it eliminates irrelevant predictors completely (sets their weights to $0$) and produces a sparse, interpretable model."
+          ],
+          "answer": "Regularization penalizes large weights to prevent overfitting; Lasso (L1) is preferred because it drives irrelevant predictor weights to exact zero (automatic feature selection)."
+        }
       },
       {
         "id": "cse-4125-final-2024-q7c",
@@ -722,7 +1054,14 @@
         "topics": [
           "Supervised vs Unsupervised Learning"
         ],
-        "question": "Define feature engineering. Describe the difference between normalization and standardization in feature scaling. **[4]**\n\n---\n---"
+        "question": "Define feature engineering. Describe the difference between normalization and standardization in feature scaling. **[4]**",
+        "solution": {
+          "steps": [
+            "**Feature Engineering:** The process of using domain knowledge to **create, transform, or select** input features from raw data so ML models learn better and achieve higher accuracy.",
+            "**Normalization vs Standardization:**\n\n| Aspect | Normalization (Min-Max Scaling) | Standardization (Z-Score Scaling) |\n| :--- | :--- | :--- |\n| **Formula** | $x' = \\dfrac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$ | $x' = \\dfrac{x - \\mu}{\\sigma}$ |\n| **Output Range** | Fixed range **$[0, 1]$** | Unbounded; **mean $= 0$, std $= 1$** |\n| **Outlier Sensitivity** | **High** (outliers compress normal values) | **Low** (much more robust to outliers) |\n| **Best Used For** | Bounded inputs, Neural Nets, KNN | Algorithms assuming Gaussian data (PCA, SVM, Logistic Reg.) |"
+          ],
+          "answer": "Feature engineering transforms raw data into informative features; Normalization scales values to $[0,1]$ (sensitive to outliers), while Standardization centers data to $\\mu=0, \\sigma=1$."
+        }
       }
     ],
     "similar_to": [],
