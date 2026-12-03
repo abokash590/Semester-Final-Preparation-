@@ -39,7 +39,7 @@
       "code": "CSE-4102",
       "name": "Mathematical and Statistical Analysis for Engineers",
       "short_name": "MSA",
-      "status": "next",
+      "status": "passed",
       "credits": 3.0,
       "file": "cse-4102.json",
       "exams": [
@@ -97,6 +97,7 @@
       "code": "CSE-4125",
       "name": "Introduction to Machine Learning",
       "short_name": "ML",
+      "status": "next",
       "credits": 3.0,
       "file": "cse-4125.json",
       "exams": [

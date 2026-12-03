@@ -1457,6 +1457,25 @@ body.is-home-view .app-header,
   transform: none;
 }
 
+/* On left-side nodes (ML slot 4, DS slot 5), flip arrow to point right toward the nest */
+.node-slot-4 .next-callout,
+.node-slot-5 .next-callout {
+  top: -10%;
+  margin-right: -12px;
+  align-items: flex-start;
+}
+
+.node-slot-4 .next-callout-text,
+.node-slot-5 .next-callout-text {
+  margin-bottom: 0;
+  margin-top: 2px;
+}
+
+.node-slot-4 .next-callout-arrow,
+.node-slot-5 .next-callout-arrow {
+  transform: scaleX(-1);
+}
+
 
 .satellite-card {
   background: #FFFFFF;
