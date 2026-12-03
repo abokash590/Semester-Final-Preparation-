@@ -397,8 +397,8 @@ body.is-home-view .app-header,
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(16, 69, 53, 0.07);
   transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.2s ease;
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease;
   white-space: nowrap;
   line-height: 1;
   user-select: none;
@@ -413,15 +413,13 @@ body.is-home-view .app-header,
   inset: 0;
   border-radius: inherit;
   padding: 1.6px;
-  background: conic-gradient(
-    from var(--exam-orbit-angle),
-    rgba(16, 69, 53, 0.14) 0deg,
-    rgba(16, 69, 53, 0.14) 235deg,
-    #22C55E 295deg,
-    #c8d94d 330deg,
-    #104535 352deg,
-    rgba(16, 69, 53, 0.14) 360deg
-  );
+  background: conic-gradient(from var(--exam-orbit-angle),
+      rgba(16, 69, 53, 0.14) 0deg,
+      rgba(16, 69, 53, 0.14) 235deg,
+      #22C55E 295deg,
+      #c8d94d 330deg,
+      #104535 352deg,
+      rgba(16, 69, 53, 0.14) 360deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -439,20 +437,18 @@ body.is-home-view .app-header,
   left: -65%;
   width: 48%;
   height: 140%;
-  background: linear-gradient(
-    105deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.72) 45%,
-    rgba(200, 217, 77, 0.24) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(105deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.72) 45%,
+      rgba(200, 217, 77, 0.24) 55%,
+      rgba(255, 255, 255, 0) 100%);
   transform: skewX(-18deg);
   pointer-events: none;
   z-index: 1;
   animation: examSheenSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.exam-countdown-btn > * {
+.exam-countdown-btn>* {
   position: relative;
   z-index: 2;
 }
@@ -461,6 +457,7 @@ body.is-home-view .app-header,
   from {
     --exam-orbit-angle: 0deg;
   }
+
   to {
     --exam-orbit-angle: 360deg;
   }
@@ -470,7 +467,9 @@ body.is-home-view .app-header,
   0% {
     left: -65%;
   }
-  42%, 100% {
+
+  42%,
+  100% {
     left: 135%;
   }
 }
@@ -482,6 +481,7 @@ body.is-home-view .app-header,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .exam-countdown-btn::before,
   .exam-countdown-btn::after,
   .exam-pulse-dot,
@@ -509,10 +509,12 @@ body.is-home-view .app-header,
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
   }
+
   70% {
     transform: scale(1);
     box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
   }
+
   100% {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
@@ -578,6 +580,7 @@ body.is-home-view .app-header,
     opacity: 0;
     transform: translateY(-4px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -656,15 +659,13 @@ body.is-home-view .app-header,
   inset: 0;
   border-radius: inherit;
   padding: 1.6px;
-  background: conic-gradient(
-    from var(--exam-orbit-angle),
-    rgba(16, 69, 53, 0.16) 0deg,
-    rgba(16, 69, 53, 0.16) 235deg,
-    #22C55E 295deg,
-    #c8d94d 330deg,
-    #104535 352deg,
-    rgba(16, 69, 53, 0.16) 360deg
-  );
+  background: conic-gradient(from var(--exam-orbit-angle),
+      rgba(16, 69, 53, 0.16) 0deg,
+      rgba(16, 69, 53, 0.16) 235deg,
+      #22C55E 295deg,
+      #c8d94d 330deg,
+      #104535 352deg,
+      rgba(16, 69, 53, 0.16) 360deg);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -682,20 +683,18 @@ body.is-home-view .app-header,
   left: -65%;
   width: 45%;
   height: 140%;
-  background: linear-gradient(
-    105deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.65) 45%,
-    rgba(200, 217, 77, 0.22) 55%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: linear-gradient(105deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.65) 45%,
+      rgba(200, 217, 77, 0.22) 55%,
+      rgba(255, 255, 255, 0) 100%);
   transform: skewX(-18deg);
   pointer-events: none;
   z-index: 1;
   animation: examSheenSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.popover-schedule-item.is-next > * {
+.popover-schedule-item.is-next>* {
   position: relative;
   z-index: 2;
 }
@@ -790,9 +789,12 @@ body.is-home-view .app-header,
 }
 
 @keyframes nextExamBadgePulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
   }
+
   50% {
     box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
   }
@@ -839,34 +841,42 @@ body.is-home-view .app-header,
     font-size: 0.88rem;
     white-space: nowrap;
   }
+
   .brand-sub {
     font-size: 0.66rem;
   }
+
   .brand-mark {
     width: 32px;
     height: 32px;
   }
+
   .brand-avatar-img {
     width: 32px;
     height: 32px;
   }
+
   .exam-countdown-btn {
     padding: 4px 8px 4px 6px;
     font-size: 0.74rem;
     gap: 4px;
   }
+
   .exam-chip-tag {
     font-size: 0.58rem;
     padding: 1px 4px;
   }
+
   .exam-chip-countdown {
     font-size: 0.68rem;
     padding: 1px 4px;
   }
+
   .exam-schedule-popover {
     width: 290px;
     right: -10px;
   }
+
   .course-nav-pill {
     padding: 5px 10px;
     font-size: 0.8rem;
@@ -1069,18 +1079,23 @@ body.is-home-view .app-header,
   0% {
     transform: rotate(0deg) translateY(0);
   }
+
   20% {
     transform: rotate(-5.5deg) translateY(-2px);
   }
+
   40% {
     transform: rotate(0deg) translateY(0);
   }
+
   60% {
     transform: rotate(5.5deg) translateY(-2px);
   }
+
   80% {
     transform: rotate(0deg) translateY(0);
   }
+
   100% {
     transform: rotate(0deg) translateY(0);
   }
@@ -1169,36 +1184,101 @@ body.is-home-view .app-header,
 }
 
 @keyframes sigDrawA {
-  0%, 3% { stroke-dashoffset: 102; opacity: 0; }
-  3.5% { opacity: 1; }
-  14%, 100% { stroke-dashoffset: 0; opacity: 1; }
+
+  0%,
+  3% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+
+  3.5% {
+    opacity: 1;
+  }
+
+  14%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes sigDrawABar {
-  0%, 13.5% { stroke-dashoffset: 102; opacity: 0; }
-  14.2% { opacity: 1; }
-  22%, 100% { stroke-dashoffset: 0; opacity: 1; }
+
+  0%,
+  13.5% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+
+  14.2% {
+    opacity: 1;
+  }
+
+  22%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes sigDrawBody {
-  0%, 21.5% { stroke-dashoffset: 102; opacity: 0; }
-  22.2% { opacity: 1; }
-  58%, 100% { stroke-dashoffset: 0; opacity: 1; }
+
+  0%,
+  21.5% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+
+  22.2% {
+    opacity: 1;
+  }
+
+  58%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes sigDrawFlourish {
-  0%, 56.5% { stroke-dashoffset: 102; opacity: 0; }
-  57.5% { opacity: 0.92; }
-  68%, 100% { stroke-dashoffset: 0; opacity: 0.92; }
+
+  0%,
+  56.5% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+
+  57.5% {
+    opacity: 0.92;
+  }
+
+  68%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+  }
 }
 
 @keyframes sigCycleFade {
-  0%, 2% { opacity: 0; }
-  4%, 90% { opacity: 1; }
-  97%, 100% { opacity: 0; }
+
+  0%,
+  2% {
+    opacity: 0;
+  }
+
+  4%,
+  90% {
+    opacity: 1;
+  }
+
+  97%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .sig-mask-a,
   .sig-mask-a-bar,
   .sig-mask-body,
@@ -1223,10 +1303,8 @@ body.is-home-view .app-header,
   top: 50%;
   left: 50%;
   --r: calc(var(--orbit-size) * 0.40);
-  transform: translate(
-    calc(-50% + cos(var(--angle)) * var(--r)),
-    calc(-50% + sin(var(--angle)) * var(--r))
-  );
+  transform: translate(calc(-50% + cos(var(--angle)) * var(--r)),
+      calc(-50% + sin(var(--angle)) * var(--r)));
   cursor: pointer;
   user-select: none;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1238,10 +1316,8 @@ body.is-home-view .app-header,
 
 .orbital-satellite-node:hover,
 .orbital-satellite-node:focus-visible {
-  transform: translate(
-    calc(-50% + cos(var(--angle)) * var(--r)),
-    calc(-50% + sin(var(--angle)) * var(--r))
-  ) scale(1.14);
+  transform: translate(calc(-50% + cos(var(--angle)) * var(--r)),
+      calc(-50% + sin(var(--angle)) * var(--r))) scale(1.14);
 }
 
 /* Bird Nest Container & Direct Organic Carved Typography */
@@ -1319,7 +1395,7 @@ body.is-home-view .app-header,
   color: #FFFFFF;
   line-height: 1;
   letter-spacing: 0.02em;
-  text-shadow: 
+  text-shadow:
     0 2px 4px rgba(18, 10, 5, 0.95),
     0 4px 10px rgba(18, 10, 5, 0.85),
     0 0 12px rgba(16, 69, 53, 0.6);
@@ -1403,8 +1479,15 @@ body.is-home-view .app-header,
 }
 
 @keyframes calloutFadeIn {
-  from { opacity: 0; transform: translateX(6px); }
-  to   { opacity: 1; transform: translateX(0);   }
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .next-callout-arrow {
@@ -1421,7 +1504,9 @@ body.is-home-view .app-header,
 }
 
 @keyframes arrowDraw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .next-callout-text {
@@ -2407,7 +2492,7 @@ body.is-home-view .app-header,
   padding: 6px 2px;
 }
 
-.katex-display + .katex-display {
+.katex-display+.katex-display {
   margin-top: 0.65rem !important;
 }
 
@@ -2660,6 +2745,7 @@ body.is-home-view .app-header,
     gap: 12px;
     padding: 12px 10px;
   }
+
   .puzzle-states-horizontal .data-table th,
   .puzzle-states-horizontal .data-table td {
     width: 34px;
@@ -2668,6 +2754,7 @@ body.is-home-view .app-header,
     min-height: 34px;
     font-size: 0.95rem;
   }
+
   .puzzle-state-arrow {
     font-size: 1.3rem;
   }
@@ -3016,10 +3103,13 @@ body.is-home-view .app-header,
     padding: 12px 14px;
     gap: 10px;
   }
-  .chat-avatar-wrapper, .chat-sender-avatar {
+
+  .chat-avatar-wrapper,
+  .chat-sender-avatar {
     width: 38px;
     height: 38px;
   }
+
   .chat-speech-bubble {
     padding: 10px 14px 12px;
   }
@@ -3201,6 +3291,7 @@ body.is-home-view .app-header,
     stroke-dashoffset: 1;
     opacity: 0.35;
   }
+
   100% {
     stroke-dashoffset: 0;
     opacity: 1;
@@ -3212,14 +3303,18 @@ body.is-home-view .app-header,
     stroke-dashoffset: 0.22;
     opacity: 0;
   }
+
   8% {
     opacity: 0.95;
   }
+
   38% {
     stroke-dashoffset: -1.05;
     opacity: 0.95;
   }
-  46%, 100% {
+
+  46%,
+  100% {
     stroke-dashoffset: -1.05;
     opacity: 0;
   }
@@ -3230,14 +3325,18 @@ body.is-home-view .app-header,
     stroke-dashoffset: 0.09;
     opacity: 0;
   }
+
   8% {
     opacity: 1;
   }
+
   38% {
     stroke-dashoffset: -1.18;
     opacity: 1;
   }
-  46%, 100% {
+
+  46%,
+  100% {
     stroke-dashoffset: -1.18;
     opacity: 0;
   }
@@ -3248,6 +3347,7 @@ body.is-home-view .app-header,
     stroke-dashoffset: 0;
     animation: none !important;
   }
+
   .subpart-scribble-divider .scribble-shimmer-tail,
   .subpart-scribble-divider .scribble-shimmer-head {
     display: none;
@@ -3760,7 +3860,11 @@ body.is-home-view .app-header,
     display: none !important;
   }
 
-  #appLayout[hidden] { display: none !important; }\n\n.app-layout {
+  #appLayout[hidden] {
+    display: none !important;
+  }
+
+  \n\n.app-layout {
     display: block !important;
     padding: 0 !important;
     max-width: 100% !important;
@@ -3955,6 +4059,7 @@ html.direct-course-route #appLayout[hidden] {
   .auth-user-name {
     display: none;
   }
+
   .auth-corner-slot {
     top: 12px;
     right: 12px;
@@ -4072,8 +4177,13 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 @keyframes modalBackdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .codex-modal-card {
@@ -4089,8 +4199,15 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 @keyframes modalCardPop {
-  from { opacity: 0; transform: scale(0.94) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .codex-modal-close {
@@ -4945,14 +5062,12 @@ html.direct-course-route #appLayout[hidden] {
 .gta-wasted-band {
   width: 100%;
   padding: 22px 16px 26px;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(10, 10, 12, 0.78) 22%,
-    rgba(10, 10, 12, 0.84) 50%,
-    rgba(10, 10, 12, 0.78) 78%,
-    rgba(0, 0, 0, 0) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(10, 10, 12, 0.78) 22%,
+      rgba(10, 10, 12, 0.84) 50%,
+      rgba(10, 10, 12, 0.78) 78%,
+      rgba(0, 0, 0, 0) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5025,9 +5140,17 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 @keyframes adminLivePulse {
-  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
-  70%  { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
 }
 
 .admin-user-row.is-online-row {
@@ -5236,6 +5359,7 @@ html.direct-course-route #appLayout[hidden] {
     height: auto;
     max-height: none;
   }
+
   .admin-chat-pane {
     height: 460px;
   }
@@ -5669,7 +5793,7 @@ html.direct-course-route #appLayout[hidden] {
 
 
 /* ==========================================================================
-   INSTITUTION GATE: RAZOR-SHARP NOTEBOOK PAPER CRUMPLE & REVERSE UNFOLD
+   INSTITUTION GATE: CLEAN SVG DISPLACEMENT CRUMPLE & REVERSE UNFOLD
    ========================================================================== */
 
 body.page-crumpled,
@@ -5687,93 +5811,7 @@ body.page-unfolding .home-portal-section,
 body.page-unfolding .user-chat-widget {
   pointer-events: none;
   user-select: none;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body.page-crumpled .year-scrollspy-nav,
-body.page-crumpled .exam-section-header,
-body.page-crumpled .question-card,
-body.page-crumpled .question-set-body,
-body.page-unfolding .year-scrollspy-nav,
-body.page-unfolding .exam-section-header,
-body.page-unfolding .question-card,
-body.page-unfolding .question-set-body {
-  transform-origin: center center;
-  animation: none !important;
-  transition:
-    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 1.4s ease,
-    border-radius 1.4s ease !important;
-}
-
-body.page-unfolding .question-card {
-  clip-path: polygon(0% 0%, 25% 0%, 50% 0%, 75% 0%, 100% 0%, 100% 50%, 100% 100%, 75% 100%, 50% 100%, 25% 100%, 0% 100%, 0% 50%);
-}
-
-body.page-crumpled .question-card {
-  position: relative;
-  border-radius: 0 !important;
-  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.22) !important;
-}
-
-body.page-crumpled .question-card::after,
-body.page-unfolding .question-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  transition: opacity 1.4s ease;
-}
-
-body.page-crumpled .question-card::after {
-  opacity: 1;
-  background:
-    linear-gradient(118deg, rgba(15, 23, 42, 0.16) 0%, transparent 24%, rgba(15, 23, 42, 0.22) 48%, rgba(255, 255, 255, 0.85) 49%, transparent 68%, rgba(15, 23, 42, 0.18) 100%),
-    linear-gradient(28deg, transparent 15%, rgba(15, 23, 42, 0.15) 36%, rgba(255, 255, 255, 0.7) 37%, transparent 58%, rgba(15, 23, 42, 0.18) 79%, transparent 92%),
-    linear-gradient(215deg, rgba(15, 23, 42, 0.12) 0%, transparent 32%, rgba(15, 23, 42, 0.2) 61%, rgba(255, 255, 255, 0.75) 62%, transparent 85%);
-}
-
-body.page-unfolding .question-card::after {
-  opacity: 0;
-}
-
-body.page-crumpled .app-header {
-  transform: perspective(600px) rotateX(22deg) rotateZ(-5deg) skew(18deg, -4deg) scale(0.86);
-  clip-path: polygon(2% 8%, 26% 0%, 52% 12%, 78% 2%, 98% 10%, 100% 88%, 74% 100%, 48% 86%, 22% 98%, 0% 84%);
-}
-
-body.page-crumpled .year-scrollspy-nav {
-  transform: perspective(500px) rotateY(26deg) rotateZ(12deg) skew(-14deg, 16deg) scale(0.78);
-}
-
-body.page-crumpled .exam-section-header {
-  transform: perspective(600px) rotateX(-18deg) rotateZ(7deg) skew(-22deg, 8deg) scale(0.76);
-  clip-path: polygon(0% 14%, 22% 0%, 54% 18%, 82% 2%, 100% 16%, 96% 88%, 72% 100%, 44% 82%, 18% 96%, 2% 84%);
-}
-
-body.page-crumpled .question-card:nth-child(3n+1) {
-  transform: perspective(550px) translate(-18px, -14px) rotateX(26deg) rotateY(-22deg) rotateZ(-13deg) skew(20deg, -11deg) scale(0.72) !important;
-  clip-path: polygon(4% 10%, 24% 0%, 48% 14%, 76% 2%, 96% 14%, 90% 52%, 98% 88%, 72% 98%, 46% 84%, 22% 96%, 2% 86%, 10% 48%);
-}
-
-body.page-crumpled .question-card:nth-child(3n+2) {
-  transform: perspective(550px) translate(22px, -36px) rotateX(-24deg) rotateY(24deg) rotateZ(14deg) skew(-22deg, 12deg) scale(0.68) !important;
-  clip-path: polygon(0% 16%, 28% 4%, 52% 0%, 78% 16%, 100% 6%, 94% 46%, 100% 90%, 76% 84%, 50% 100%, 26% 86%, 4% 94%, 8% 52%);
-}
-
-body.page-crumpled .question-card:nth-child(3n+3) {
-  transform: perspective(550px) translate(-12px, -58px) rotateX(20deg) rotateY(18deg) rotateZ(-16deg) skew(18deg, 14deg) scale(0.66) !important;
-  clip-path: polygon(6% 4%, 30% 14%, 56% 0%, 82% 12%, 98% 4%, 92% 54%, 96% 94%, 70% 86%, 44% 98%, 18% 88%, 0% 96%, 6% 48%);
-}
-
-body.page-crumpled .question-set-body {
-  transform: skewX(36deg) skewY(-8deg) scaleY(0.58);
-}
-
-body.page-crumpled .home-portal-section {
-  transform: perspective(600px) rotateX(18deg) rotateY(-16deg) rotateZ(-7deg) skew(16deg, -9deg) scale(0.78);
+  filter: url(#paperCrumpleFilter);
 }
 
 .inst-gate-backdrop {
@@ -5799,6 +5837,7 @@ body.page-crumpled .home-portal-section {
     opacity: 0;
     transform: scale(0.9) translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);

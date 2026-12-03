@@ -1767,6 +1767,28 @@ class CodexApp {
     );
   }
 
+  animateCrumpleDisplacement(fromScale, toScale, durationMs = 1400) {
+    if (this._crumpleRaf) {
+      cancelAnimationFrame(this._crumpleRaf);
+      this._crumpleRaf = null;
+    }
+    const disp = document.getElementById("paperCrumpleDisp");
+    if (!disp) return;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const val = fromScale + (toScale - fromScale) * eased;
+      disp.setAttribute("scale", val.toFixed(1));
+      if (t < 1) {
+        this._crumpleRaf = requestAnimationFrame(step);
+      } else {
+        this._crumpleRaf = null;
+      }
+    };
+    this._crumpleRaf = requestAnimationFrame(step);
+  }
+
   openInstitutionGateModal(qId = null) {
     if (!this.dom.institutionGateModal) return;
     if (this._instModalShowTimer) {
@@ -1780,6 +1802,7 @@ class CodexApp {
     this.dom.institutionGateModal.hidden = true;
     document.body.classList.remove("page-unfolding");
     document.body.classList.add("page-crumpled");
+    this.animateCrumpleDisplacement(0, 62, 1400);
     this._instModalShowTimer = setTimeout(() => {
       this._instModalShowTimer = null;
       if (document.body.classList.contains("page-crumpled") && this.dom.institutionGateModal) {
@@ -1797,6 +1820,11 @@ class CodexApp {
       this.dom.institutionGateModal.hidden = true;
     }
     if (immediate) {
+      if (this._crumpleRaf) {
+        cancelAnimationFrame(this._crumpleRaf);
+        this._crumpleRaf = null;
+      }
+      document.getElementById("paperCrumpleDisp")?.setAttribute("scale", "0");
       document.body.classList.remove("page-crumpled", "page-unfolding");
       this._pendingInstitutionQId = null;
       this._selectedInstitutionDraft = null;
@@ -1838,9 +1866,11 @@ class CodexApp {
 
     document.body.classList.remove("page-crumpled");
     document.body.classList.add("page-unfolding");
+    this.animateCrumpleDisplacement(62, 0, 1400);
 
     setTimeout(() => {
       document.body.classList.remove("page-unfolding");
+      document.getElementById("paperCrumpleDisp")?.setAttribute("scale", "0");
       this.syncOpenSolutionDrawers();
       if (pendingQId) {
         const solEl = document.getElementById(`sol-${pendingQId}`);
