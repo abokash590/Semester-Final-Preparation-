@@ -67,33 +67,6 @@
       ]
     },
     {
-      "code": "SS-4103",
-      "name": "Entrepreneurship for IT Business",
-      "short_name": "ENT",
-      "credits": 2.0,
-      "file": "ss-4103.json",
-      "exams": [
-        "final",
-        "term"
-      ],
-      "years": [
-        2023,
-        2024
-      ],
-      "topics": [
-        "Entrepreneurship Foundations",
-        "Business Models & Canvas",
-        "Idea Generation & Market Opportunity",
-        "Feasibility & Market Analysis",
-        "Financial Planning & Valuation",
-        "Intellectual Property & Patents",
-        "Startup Funding & Venture Capital",
-        "Marketing Strategy & Growth",
-        "IT Business Ethics & Legal Issues",
-        "Team Building & Operations"
-      ]
-    },
-    {
       "code": "CSE-4125",
       "name": "Introduction to Machine Learning",
       "short_name": "ML",
@@ -120,6 +93,33 @@
         "Neural Networks & Deep Learning",
         "Model Evaluation & Overfitting",
         "Ensemble Methods & Boosting"
+      ]
+    },
+    {
+      "code": "SS-4103",
+      "name": "Entrepreneurship for IT Business",
+      "short_name": "ENT",
+      "credits": 2.0,
+      "file": "ss-4103.json",
+      "exams": [
+        "final",
+        "term"
+      ],
+      "years": [
+        2023,
+        2024
+      ],
+      "topics": [
+        "Entrepreneurship Foundations",
+        "Business Models & Canvas",
+        "Idea Generation & Market Opportunity",
+        "Feasibility & Market Analysis",
+        "Financial Planning & Valuation",
+        "Intellectual Property & Patents",
+        "Startup Funding & Venture Capital",
+        "Marketing Strategy & Growth",
+        "IT Business Ethics & Legal Issues",
+        "Team Building & Operations"
       ]
     },
     {
