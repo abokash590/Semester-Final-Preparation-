@@ -5669,7 +5669,7 @@ html.direct-course-route #appLayout[hidden] {
 
 
 /* ==========================================================================
-   INSTITUTION GATE: VIOLENT CRUMPLE & REVERSE UNFOLD
+   INSTITUTION GATE: SVG DISPLACEMENT + MULTI-CARD CRUMPLE & REVERSE UNFOLD
    ========================================================================== */
 
 body.page-crumpled,
@@ -5680,90 +5680,83 @@ body.page-unfolding {
 body.page-crumpled .app-header,
 body.page-crumpled .app-layout,
 body.page-crumpled .home-portal-section,
-body.page-crumpled .user-chat-widget {
-  transform-origin: center center;
+body.page-crumpled .user-chat-widget,
+body.page-unfolding .app-header,
+body.page-unfolding .app-layout,
+body.page-unfolding .home-portal-section,
+body.page-unfolding .user-chat-widget {
   pointer-events: none;
   user-select: none;
-  animation: pageCrumpleIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease, opacity 0.7s ease;
+}
+
+body.page-crumpled .year-scrollspy-rail,
+body.page-crumpled .exam-section-header,
+body.page-crumpled .question-card,
+body.page-unfolding .year-scrollspy-rail,
+body.page-unfolding .exam-section-header,
+body.page-unfolding .question-card {
+  transform-origin: center center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+body.page-crumpled .app-header,
+body.page-crumpled .app-layout,
+body.page-crumpled .home-portal-section,
+body.page-crumpled .user-chat-widget {
+  filter: url(#paperCrumpleFilter) blur(1.8px) contrast(0.92);
+  opacity: 0.92;
 }
 
 body.page-unfolding .app-header,
 body.page-unfolding .app-layout,
 body.page-unfolding .home-portal-section,
 body.page-unfolding .user-chat-widget {
-  transform-origin: center center;
-  pointer-events: none;
-  animation: pageCrumpleOut 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: url(#paperCrumpleFilter) blur(0px) contrast(1);
+  opacity: 1;
 }
 
-@keyframes pageCrumpleIn {
-  0% {
-    transform: perspective(1200px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
-    filter: blur(0px) contrast(1) saturate(1);
-    opacity: 1;
-  }
-  22% {
-    transform: perspective(900px) scale(0.94) rotateX(6deg) rotateY(-5deg) rotateZ(-3deg) skew(7deg, -5deg);
-    filter: blur(5px) contrast(0.9);
-    opacity: 0.85;
-  }
-  52% {
-    transform: perspective(700px) scale(0.83) rotateX(-13deg) rotateY(11deg) rotateZ(4.5deg) skew(-11deg, 8deg);
-    filter: blur(13px) contrast(0.8) saturate(0.5);
-    opacity: 0.52;
-  }
-  78% {
-    transform: perspective(600px) scale(0.77) rotateX(9deg) rotateY(-9deg) rotateZ(-3.5deg) skew(8deg, -7deg);
-    filter: blur(18px) contrast(0.74) saturate(0.35);
-    opacity: 0.34;
-  }
-  100% {
-    transform: perspective(600px) scale(0.74) rotateX(-7deg) rotateY(8deg) rotateZ(-2.5deg) skew(7deg, -6deg);
-    filter: blur(22px) contrast(0.72) saturate(0.3);
-    opacity: 0.24;
-  }
+body.page-crumpled .app-header {
+  transform: perspective(700px) rotateX(12deg) rotateZ(-3.5deg) skew(10deg, -3deg) scale(0.93);
 }
 
-@keyframes pageCrumpleOut {
-  0% {
-    transform: perspective(600px) scale(0.74) rotateX(-7deg) rotateY(8deg) rotateZ(-2.5deg) skew(7deg, -6deg);
-    filter: blur(22px) contrast(0.72) saturate(0.3);
-    opacity: 0.24;
-  }
-  22% {
-    transform: perspective(600px) scale(0.77) rotateX(9deg) rotateY(-9deg) rotateZ(-3.5deg) skew(8deg, -7deg);
-    filter: blur(18px) contrast(0.74) saturate(0.35);
-    opacity: 0.34;
-  }
-  48% {
-    transform: perspective(700px) scale(0.83) rotateX(-13deg) rotateY(11deg) rotateZ(4.5deg) skew(-11deg, 8deg);
-    filter: blur(13px) contrast(0.8) saturate(0.5);
-    opacity: 0.52;
-  }
-  78% {
-    transform: perspective(900px) scale(0.94) rotateX(6deg) rotateY(-5deg) rotateZ(-3deg) skew(7deg, -5deg);
-    filter: blur(5px) contrast(0.9);
-    opacity: 0.85;
-  }
-  100% {
-    transform: perspective(1200px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
-    filter: blur(0px) contrast(1) saturate(1);
-    opacity: 1;
-  }
+body.page-crumpled .year-scrollspy-rail {
+  transform: perspective(600px) rotateY(16deg) rotateZ(8deg) skew(-9deg, 10deg) scale(0.86);
+}
+
+body.page-crumpled .exam-section-header {
+  transform: perspective(700px) rotateX(-10deg) rotateZ(4deg) skew(-14deg, 5deg) scale(0.88);
+}
+
+body.page-crumpled .question-card:nth-child(odd) {
+  transform: perspective(700px) rotateX(15deg) rotateY(-12deg) rotateZ(-7deg) skew(15deg, -8deg) scale(0.86);
+}
+
+body.page-crumpled .question-card:nth-child(even) {
+  transform: perspective(700px) rotateX(-13deg) rotateY(14deg) rotateZ(8deg) skew(-16deg, 9deg) scale(0.84);
+}
+
+body.page-crumpled .home-portal-section {
+  transform: perspective(700px) rotateX(10deg) rotateY(-8deg) rotateZ(-4deg) skew(11deg, -6deg) scale(0.86);
 }
 
 .inst-gate-backdrop {
   background:
     repeating-linear-gradient(
-      -35deg,
-      rgba(15, 23, 42, 0.08) 0px,
-      rgba(15, 23, 42, 0.08) 2px,
-      transparent 2px,
-      transparent 28px
+      -32deg,
+      rgba(15, 23, 42, 0.045) 0px,
+      rgba(15, 23, 42, 0.045) 1.5px,
+      transparent 1.5px,
+      transparent 34px
     ),
-    rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+    repeating-linear-gradient(
+      48deg,
+      rgba(16, 69, 53, 0.04) 0px,
+      rgba(16, 69, 53, 0.04) 1.5px,
+      transparent 1.5px,
+      transparent 46px
+    ),
+    rgba(15, 23, 42, 0.14);
   z-index: 3000;
 }
 
