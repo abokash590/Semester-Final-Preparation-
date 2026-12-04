@@ -80,6 +80,9 @@ class CodexApp {
     this._cookingHtmlCache = {};
     this._publishConfigUnsub = null;
     this._publishConfig = this.getDefaultPublishConfig();
+    this._cursorConfigUnsub = null;
+    this._cursorConfig = this.getDefaultCursorConfig();
+    this._cursorCountdownTimer = null;
     this._auth = null;
     this._db = null;
     this._authReadyPromise = Promise.resolve();
@@ -125,10 +128,13 @@ class CodexApp {
       adminUsersTabPane: document.getElementById("adminUsersTabPane"),
       adminMessagesTabPane: document.getElementById("adminMessagesTabPane"),
       adminPublishTabPane: document.getElementById("adminPublishTabPane"),
+      adminCursorTabPane: document.getElementById("adminCursorTabPane"),
       adminTabUsersBtn: document.getElementById("adminTabUsersBtn"),
       adminTabMessagesBtn: document.getElementById("adminTabMessagesBtn"),
       adminTabPublishBtn: document.getElementById("adminTabPublishBtn"),
+      adminTabCursorBtn: document.getElementById("adminTabCursorBtn"),
       adminPublishControlsGrid: document.getElementById("adminPublishControlsGrid"),
+      adminCursorControlPanel: document.getElementById("adminCursorControlPanel"),
       adminInboxUnreadBadge: document.getElementById("adminInboxUnreadBadge"),
       adminChatThreadsList: document.getElementById("adminChatThreadsList"),
       adminChatThreadView: document.getElementById("adminChatThreadView"),
@@ -333,6 +339,98 @@ class CodexApp {
   /**
    * Color Theme Toggle Management
    */
+  getCursorCatalog() {
+    return {
+      bird: {
+        key: "bird",
+        name: "Top-Down Emerald Hummingbird",
+        upSrc: "assets/bird_up.webp",
+        downSrc: "assets/bird_down.webp",
+        ox: 5,
+        oy: 4,
+        size: 44,
+        clickType: "flap"
+      },
+      butterfly: {
+        key: "butterfly",
+        name: "Emerald Swallowtail Butterfly",
+        upSrc: "assets/butterfly_up.webp",
+        downSrc: "assets/butterfly_down.webp",
+        ox: 2,
+        oy: 19,
+        size: 44,
+        clickType: "flap"
+      },
+      quill: {
+        key: "quill",
+        name: "Voxel Emerald Quill",
+        upSrc: "assets/quill_pixel.webp",
+        downSrc: "assets/quill_pixel.webp",
+        ox: 1,
+        oy: 0,
+        size: 42,
+        clickType: "quill"
+      }
+    };
+  }
+
+  getDefaultCursorConfig() {
+    return {
+      mode: "auto",
+      fixedCursor: "bird",
+      order: ["bird", "butterfly", "quill"],
+      intervalMinutes: 30,
+      cycleAnchorMs: 0
+    };
+  }
+
+  getActiveCursorKey(nowMs = Date.now()) {
+    const cfg = this._cursorConfig || this.getDefaultCursorConfig();
+    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    if (cfg.mode === "fixed" && order.includes(cfg.fixedCursor)) {
+      return cfg.fixedCursor;
+    }
+    const intervalMs = Math.max(1, Number(cfg.intervalMinutes || 30)) * 60 * 1000;
+    const anchor = Number(cfg.cycleAnchorMs || 0);
+    const elapsed = Math.max(0, nowMs - anchor);
+    const idx = Math.floor(elapsed / intervalMs) % order.length;
+    return order[idx] || "bird";
+  }
+
+  getNextCursorChangeInfo(nowMs = Date.now()) {
+    const cfg = this._cursorConfig || this.getDefaultCursorConfig();
+    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    if (cfg.mode === "fixed") {
+      const fixedKey = order.includes(cfg.fixedCursor) ? cfg.fixedCursor : order[0];
+      return { isFixed: true, activeKey: fixedKey, nextKey: null, remainingMs: 0 };
+    }
+    const intervalMs = Math.max(1, Number(cfg.intervalMinutes || 30)) * 60 * 1000;
+    const anchor = Number(cfg.cycleAnchorMs || 0);
+    const elapsed = Math.max(0, nowMs - anchor);
+    const idx = Math.floor(elapsed / intervalMs) % order.length;
+    const remainingMs = intervalMs - (elapsed % intervalMs);
+    return {
+      isFixed: false,
+      activeKey: order[idx],
+      nextKey: order[(idx + 1) % order.length],
+      remainingMs
+    };
+  }
+
+  applyActiveCursorSprite() {
+    const cursorEl = document.getElementById("birdCursor");
+    const imgEl = document.getElementById("birdCursorImg");
+    if (!cursorEl || !imgEl) return;
+    const key = this.getActiveCursorKey();
+    const meta = this.getCursorCatalog()[key] || this.getCursorCatalog().bird;
+    this._activeCursorMeta = meta;
+    cursorEl.style.width = `${meta.size}px`;
+    cursorEl.style.height = `${meta.size}px`;
+    if (imgEl.getAttribute("src") !== meta.upSrc) {
+      imgEl.src = meta.upSrc;
+    }
+  }
+
   initBirdCursor() {
     if (this._birdCursorBound) return;
     if (!window.matchMedia("(pointer: fine)").matches ||
@@ -344,8 +442,10 @@ class CodexApp {
     if (!cursorEl || !imgEl) return;
     this._birdCursorBound = true;
 
-    const UP_SRC = "assets/bird_up.webp";
-    const DOWN_SRC = "assets/bird_down.webp";
+    const catalog = this.getCursorCatalog();
+    const allSrcs = Array.from(new Set(
+      Object.values(catalog).flatMap(c => [c.upSrc, c.downSrc])
+    ));
     const preload = (src) => new Promise((resolve) => {
       const im = new Image();
       im.src = src;
@@ -357,7 +457,8 @@ class CodexApp {
       }
     });
 
-    Promise.all([preload(UP_SRC), preload(DOWN_SRC)]).then(() => {
+    Promise.all(allSrcs.map(preload)).then(() => {
+      this.applyActiveCursorSprite();
       document.body.classList.add("has-bird-cursor");
 
       let targetX = -100;
@@ -386,8 +487,9 @@ class CodexApp {
           cursorEl.hidden = true;
           return;
         }
-        targetX = e.clientX - 2;
-        targetY = e.clientY - 10;
+        const meta = this._activeCursorMeta || catalog.bird;
+        targetX = e.clientX - meta.ox;
+        targetY = e.clientY - meta.oy;
         if (cursorEl.hidden) cursorEl.hidden = false;
         if (!rafPending) {
           rafPending = true;
@@ -398,14 +500,22 @@ class CodexApp {
       document.addEventListener("pointerdown", (e) => {
         if (e.pointerType && e.pointerType !== "mouse") return;
         if (cursorEl.hidden) return;
+        const meta = this._activeCursorMeta || catalog.bird;
         clearFlaps();
+        if (meta.clickType === "quill") {
+          imgEl.classList.remove("is-quill-tap");
+          void imgEl.offsetWidth;
+          imgEl.classList.add("is-quill-tap");
+          flapTimers.push(setTimeout(() => imgEl.classList.remove("is-quill-tap"), 140));
+          return;
+        }
         const sequence = [
-          [DOWN_SRC, 0],
-          [UP_SRC, 65],
-          [DOWN_SRC, 130],
-          [UP_SRC, 195],
-          [DOWN_SRC, 260],
-          [UP_SRC, 325]
+          [meta.downSrc, 0],
+          [meta.upSrc, 65],
+          [meta.downSrc, 130],
+          [meta.upSrc, 195],
+          [meta.downSrc, 260],
+          [meta.upSrc, 325]
         ];
         sequence.forEach(([src, delay]) => {
           flapTimers.push(setTimeout(() => {
@@ -417,6 +527,10 @@ class CodexApp {
       document.addEventListener("mouseleave", () => {
         cursorEl.hidden = true;
       });
+
+      setInterval(() => {
+        this.applyActiveCursorSprite();
+      }, 5000);
     });
   }
 
@@ -479,6 +593,7 @@ class CodexApp {
       this._db = firebase.firestore();
       this._db.enablePersistence({ synchronizeTabs: true }).catch(() => { });
       this.subscribePublishConfig();
+      this.subscribeCursorConfig();
 
       let resolveAuthReady;
       this._authReadyPromise = new Promise((resolve) => {
@@ -1058,10 +1173,12 @@ class CodexApp {
   switchAdminTab(tabName = "users") {
     const isMsgs = tabName === "messages";
     const isPub = tabName === "publish";
-    const isUsers = !isMsgs && !isPub;
+    const isCursor = tabName === "cursor";
+    const isUsers = !isMsgs && !isPub && !isCursor;
     if (this.dom.adminUsersTabPane) this.dom.adminUsersTabPane.hidden = !isUsers;
     if (this.dom.adminMessagesTabPane) this.dom.adminMessagesTabPane.hidden = !isMsgs;
     if (this.dom.adminPublishTabPane) this.dom.adminPublishTabPane.hidden = !isPub;
+    if (this.dom.adminCursorTabPane) this.dom.adminCursorTabPane.hidden = !isCursor;
     if (this.dom.adminTabUsersBtn) {
       this.dom.adminTabUsersBtn.classList.toggle("active", isUsers);
       this.dom.adminTabUsersBtn.setAttribute("aria-selected", String(isUsers));
@@ -1074,9 +1191,180 @@ class CodexApp {
       this.dom.adminTabPublishBtn.classList.toggle("active", isPub);
       this.dom.adminTabPublishBtn.setAttribute("aria-selected", String(isPub));
     }
+    if (this.dom.adminTabCursorBtn) {
+      this.dom.adminTabCursorBtn.classList.toggle("active", isCursor);
+      this.dom.adminTabCursorBtn.setAttribute("aria-selected", String(isCursor));
+    }
+    if (this._cursorCountdownTimer) {
+      clearInterval(this._cursorCountdownTimer);
+      this._cursorCountdownTimer = null;
+    }
     if (isPub) {
       this.renderAdminPublishControls();
     }
+    if (isCursor) {
+      this.renderAdminCursorPanel();
+      this._cursorCountdownTimer = setInterval(() => {
+        if (this.dom.adminCursorTabPane && !this.dom.adminCursorTabPane.hidden) {
+          this.renderAdminCursorPanel();
+        }
+      }, 1000);
+    }
+  }
+
+  subscribeCursorConfig() {
+    if (!this._db) return;
+    if (this._cursorConfigUnsub) {
+      this._cursorConfigUnsub();
+      this._cursorConfigUnsub = null;
+    }
+    this._cursorConfigUnsub = this._db.collection("settings").doc("cursorConfig").onSnapshot((snap) => {
+      const defaults = this.getDefaultCursorConfig();
+      if (snap.exists) {
+        const remote = snap.data() || {};
+        this._cursorConfig = {
+          mode: remote.mode === "fixed" ? "fixed" : "auto",
+          fixedCursor: remote.fixedCursor || defaults.fixedCursor,
+          order: Array.isArray(remote.order) && remote.order.length === 3 ? remote.order : defaults.order,
+          intervalMinutes: Number(remote.intervalMinutes || 30),
+          cycleAnchorMs: Number(remote.cycleAnchorMs || 0)
+        };
+      } else {
+        this._cursorConfig = defaults;
+      }
+      this.applyActiveCursorSprite();
+      if (this.dom.adminCursorTabPane && !this.dom.adminCursorTabPane.hidden) {
+        this.renderAdminCursorPanel();
+      }
+    }, () => { });
+  }
+
+  formatCountdownMs(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}m ${String(s).padStart(2, "0")}s`;
+  }
+
+  renderAdminCursorPanel() {
+    if (!this.dom.adminCursorControlPanel) return;
+    const cfg = this._cursorConfig || this.getDefaultCursorConfig();
+    const catalog = this.getCursorCatalog();
+    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    const info = this.getNextCursorChangeInfo();
+    const activeMeta = catalog[info.activeKey] || catalog.bird;
+    const nextMeta = info.nextKey ? catalog[info.nextKey] : null;
+
+    const statusLine = info.isFixed
+      ? "Mode: Fixed (Auto-rotation paused)"
+      : `Next change: ${this.escapeAuthText(nextMeta?.name || "")} in ${this.formatCountdownMs(info.remainingMs)}`;
+
+    const orderCardsHtml = order.map((key, idx) => {
+      const meta = catalog[key];
+      if (!meta) return "";
+      const isActive = key === info.activeKey;
+      const isFixedHere = cfg.mode === "fixed" && cfg.fixedCursor === key;
+      return `
+        <div class="admin-cursor-item-card${isActive ? " is-active-cursor" : ""}">
+          <div class="admin-cursor-item-left">
+            <span class="admin-cursor-order-num">#${idx + 1}</span>
+            <img src="${meta.upSrc}" alt="${this.escapeAuthText(meta.name)}" class="admin-cursor-preview-thumb" width="44" height="44">
+            <div>
+              <div class="admin-user-name-row">
+                <span class="admin-user-name">${this.escapeAuthText(meta.name)}</span>
+                ${isActive ? '<span class="admin-online-tag">Active</span>' : ""}
+                ${isFixedHere ? '<span class="admin-role-tag">Fixed</span>' : ""}
+              </div>
+              <div class="admin-user-email">${meta.clickType === "quill" ? "Click effect: Write tilt" : "Click effect: Wing flap"}</div>
+            </div>
+          </div>
+          <div class="admin-cursor-item-actions">
+            <button type="button" class="admin-cursor-mini-btn" onclick="app.moveCursorOrder('${key}', -1)" ${idx === 0 ? "disabled" : ""}>Move Up</button>
+            <button type="button" class="admin-cursor-mini-btn" onclick="app.moveCursorOrder('${key}', 1)" ${idx === order.length - 1 ? "disabled" : ""}>Move Down</button>
+            <button type="button" class="admin-cursor-mini-btn is-primary" onclick="app.switchToCursorNow('${key}')">Use Now</button>
+            <button type="button" class="admin-cursor-mini-btn" onclick="app.fixCursorMode('${key}')">${isFixedHere ? "Fixed" : "Fix This"}</button>
+          </div>
+        </div>`;
+    }).join("");
+
+    this.dom.adminCursorControlPanel.innerHTML = `
+      <div class="admin-cursor-status-card">
+        <div class="admin-cursor-active-info">
+          <img src="${activeMeta.upSrc}" alt="${this.escapeAuthText(activeMeta.name)}" class="admin-cursor-preview-thumb" width="44" height="44">
+          <div>
+            <h3 class="admin-publish-heading">Active Cursor: ${this.escapeAuthText(activeMeta.name)}</h3>
+            <div class="admin-cursor-countdown">${statusLine}</div>
+          </div>
+        </div>
+        <div class="admin-cursor-mode-actions">
+          <button type="button" class="admin-cursor-mini-btn ${cfg.mode === "auto" ? "is-primary" : ""}" onclick="app.setCursorAutoMode()">Auto-Rotate (30m)</button>
+          <button type="button" class="admin-cursor-mini-btn" onclick="app.switchToNextCursorNow()">Switch to Next Now</button>
+        </div>
+      </div>
+      <div class="admin-cursor-order-list">${orderCardsHtml}</div>
+    `;
+  }
+
+  async saveCursorConfigToFirestore() {
+    if (!this._db || !this.isAdminUser()) return;
+    try {
+      await this._db.collection("settings").doc("cursorConfig").set(this._cursorConfig, { merge: true });
+    } catch (err) {
+      console.error("Cursor config save error:", err);
+      alert(`Could not save cursor settings (${err?.code || "error"}).`);
+    }
+  }
+
+  setCursorAutoMode() {
+    if (!this.isAdminUser()) return;
+    this._cursorConfig.mode = "auto";
+    this._cursorConfig.cycleAnchorMs = Date.now();
+    this.applyActiveCursorSprite();
+    this.renderAdminCursorPanel();
+    this.saveCursorConfigToFirestore();
+  }
+
+  switchToCursorNow(targetKey) {
+    if (!this.isAdminUser()) return;
+    const order = this._cursorConfig.order || ["bird", "butterfly", "quill"];
+    const idx = order.indexOf(targetKey);
+    if (idx === -1) return;
+    const intervalMs = Math.max(1, Number(this._cursorConfig.intervalMinutes || 30)) * 60 * 1000;
+    this._cursorConfig.mode = "auto";
+    this._cursorConfig.cycleAnchorMs = Date.now() - idx * intervalMs;
+    this.applyActiveCursorSprite();
+    this.renderAdminCursorPanel();
+    this.saveCursorConfigToFirestore();
+  }
+
+  switchToNextCursorNow() {
+    if (!this.isAdminUser()) return;
+    const order = this._cursorConfig.order || ["bird", "butterfly", "quill"];
+    const cur = this.getActiveCursorKey();
+    const nextIdx = (order.indexOf(cur) + 1) % order.length;
+    this.switchToCursorNow(order[nextIdx]);
+  }
+
+  fixCursorMode(targetKey) {
+    if (!this.isAdminUser()) return;
+    this._cursorConfig.mode = "fixed";
+    this._cursorConfig.fixedCursor = targetKey;
+    this.applyActiveCursorSprite();
+    this.renderAdminCursorPanel();
+    this.saveCursorConfigToFirestore();
+  }
+
+  moveCursorOrder(targetKey, delta) {
+    if (!this.isAdminUser()) return;
+    const order = [...(this._cursorConfig.order || ["bird", "butterfly", "quill"])];
+    const idx = order.indexOf(targetKey);
+    const nextIdx = idx + delta;
+    if (idx === -1 || nextIdx < 0 || nextIdx >= order.length) return;
+    [order[idx], order[nextIdx]] = [order[nextIdx], order[idx]];
+    this._cursorConfig.order = order;
+    this.applyActiveCursorSprite();
+    this.renderAdminCursorPanel();
+    this.saveCursorConfigToFirestore();
   }
 
   getDefaultPublishConfig() {
