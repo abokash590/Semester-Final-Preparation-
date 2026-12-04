@@ -52,6 +52,7 @@ class CodexApp {
     // Firebase Auth & Solution Gate State
     this.ADMIN_EMAIL = "ahmeds89thdoc@gmail.com";
     this.VIP_CHAT_EMAIL = "marufaafroz90@gmail.com";
+    this.UNBANNABLE_EMAILS = ["khandakertasmiasumi@gmail.com"];
     this.VALID_INSTITUTIONS = ["MEC", "FEC", "NITER", "ShEC", "SIMT"];
     this.currentUser = null;
     this.currentUserInstitution = null;
@@ -763,7 +764,9 @@ class CodexApp {
           this.renderAuthUI();
           this.syncOpenSolutionDrawers();
           this.syncUserChatWidget();
-          if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && this.isDeviceBanned()) {
+          if (this.isProtectedEmail(user.email)) {
+            try { localStorage.removeItem("codex_banned_device"); } catch { }
+          } else if (this.isDeviceBanned()) {
             this.handleBannedUserSession(user, true);
             return;
           }
@@ -786,7 +789,7 @@ class CodexApp {
                 this.currentUserInstitution = data.institution;
                 this.syncOpenSolutionDrawers();
               }
-              if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
+              if (!this.isProtectedEmail(user.email) && data.banned === true) {
                 this.markDeviceBanned();
                 this.handleBannedUserSession(user, false);
               }
@@ -1137,6 +1140,13 @@ class CodexApp {
     );
   }
 
+  isProtectedEmail(email) {
+    const clean = String(email || "").trim().toLowerCase();
+    if (!clean) return false;
+    if (clean === this.ADMIN_EMAIL.toLowerCase()) return true;
+    return Array.isArray(this.UNBANNABLE_EMAILS) && this.UNBANNABLE_EMAILS.some(e => e.toLowerCase() === clean);
+  }
+
   getOrCreateDeviceId() {
     try {
       let id = localStorage.getItem("codex_device_id");
@@ -1253,7 +1263,7 @@ class CodexApp {
         this.currentUserInstitution = nextInst;
         this.syncOpenSolutionDrawers();
       }
-      if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
+      if (!this.isProtectedEmail(user.email) && data.banned === true) {
         this.handleBannedUserSession(user, false);
       }
     }, () => { });
@@ -2114,6 +2124,7 @@ class CodexApp {
         ? u.firstLoginDate.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
         : "-";
       const safeUid = this.escapeAuthText(u.uid);
+      const isProtectedRow = this.isProtectedEmail(u.email);
       const banBtnHtml = isAdminRow
         ? ""
         : `
@@ -2121,7 +2132,7 @@ class CodexApp {
           <button type="button" class="admin-msg-btn" onclick="app.openAdminChatWithUser('${safeUid}')">Message</button>
           ${u.banned
           ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
-          : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`}`;
+          : (isProtectedRow ? "" : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`)}`;
       return `
         <div class="admin-user-row${u.banned ? " is-banned-row" : (onlineNow ? " is-online-row" : "")}">
           <div class="admin-avatar-wrap">
@@ -2183,13 +2194,20 @@ class CodexApp {
 
   async toggleBanUser(uid, shouldBan) {
     if (!this._db || !this.isAdminUser() || !uid) return;
+    const target = this._adminUsersCache.find(u => u.uid === uid);
+    if (shouldBan && target && this.isProtectedEmail(target.email)) {
+      return;
+    }
     try {
       await this._db.collection("users").doc(uid).set({
         banned: Boolean(shouldBan),
+        banReason: shouldBan ? "Banned by Abokash" : firebase.firestore.FieldValue.delete(),
         bannedAt: shouldBan ? firebase.firestore.FieldValue.serverTimestamp() : null
       }, { merge: true });
-      const target = this._adminUsersCache.find(u => u.uid === uid);
-      if (target) target.banned = Boolean(shouldBan);
+      if (target) {
+        target.banned = Boolean(shouldBan);
+        if (!shouldBan) target.banReason = "";
+      }
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
     } catch (err) {
