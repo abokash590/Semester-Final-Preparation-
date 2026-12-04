@@ -157,6 +157,7 @@ class CodexApp {
     }
     this.initTheme();
     this.initBirdCursor();
+    this.initCustomScrollbar();
     this.initAuth();
     this.initCodexSelectListeners();
     this.initScrollPositionSaver();
@@ -573,6 +574,92 @@ class CodexApp {
         this.applyActiveCursorSprite();
       }, 5000);
     });
+  }
+
+  initCustomScrollbar() {
+    if (this._customScrollbarBound) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const track = document.getElementById("codexScrollbar");
+    const thumb = document.getElementById("codexScrollbarThumb");
+    if (!track || !thumb) return;
+    this._customScrollbarBound = true;
+
+    let rafId = null;
+    let isDragging = false;
+    let dragStartY = 0;
+    let dragStartScroll = 0;
+
+    const updateThumb = () => {
+      rafId = null;
+      const doc = document.documentElement;
+      const scrollH = doc.scrollHeight;
+      const clientH = doc.clientHeight;
+      const maxScroll = scrollH - clientH;
+      if (maxScroll <= 4) {
+        track.hidden = true;
+        return;
+      }
+      track.hidden = false;
+      const trackH = track.clientHeight || Math.max(1, clientH - 16);
+      const thumbH = Math.max(36, Math.round((clientH / scrollH) * trackH));
+      const maxThumbTravel = Math.max(1, trackH - thumbH);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const thumbY = ratio * maxThumbTravel;
+      thumb.style.height = `${thumbH}px`;
+      thumb.style.transform = `translate3d(0, ${thumbY.toFixed(1)}px, 0)`;
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateThumb);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(scheduleUpdate);
+      ro.observe(document.documentElement);
+      ro.observe(document.body);
+    }
+
+    thumb.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      isDragging = true;
+      dragStartY = e.clientY;
+      dragStartScroll = window.scrollY;
+      track.classList.add("is-dragging");
+    });
+
+    document.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - doc.clientHeight;
+      const trackH = track.clientHeight || 1;
+      const thumbH = thumb.offsetHeight || 36;
+      const maxThumbTravel = Math.max(1, trackH - thumbH);
+      const deltaY = e.clientY - dragStartY;
+      const scrollDelta = (deltaY / maxThumbTravel) * maxScroll;
+      window.scrollTo({ top: Math.min(maxScroll, Math.max(0, dragStartScroll + scrollDelta)), behavior: "instant" });
+    }, { passive: true });
+
+    document.addEventListener("pointerup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      track.classList.remove("is-dragging");
+    });
+
+    track.addEventListener("pointerdown", (e) => {
+      if (e.target === thumb) return;
+      const rect = track.getBoundingClientRect();
+      const clickRatio = Math.min(1, Math.max(0, (e.clientY - rect.top) / Math.max(1, rect.height)));
+      const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      window.scrollTo({ top: clickRatio * maxScroll, behavior: "smooth" });
+    });
+
+    scheduleUpdate();
   }
 
   initTheme() {

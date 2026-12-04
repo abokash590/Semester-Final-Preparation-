@@ -6579,3 +6579,70 @@ body.has-bird-cursor [contenteditable="true"] {
   border-color: #f59e0b;
   color: #ffffff;
 }
+
+
+/* ==========================================================================
+   CUSTOM CONTINUOUS MOVING-GRADIENT SCROLLBAR
+   ========================================================================== */
+
+@media (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.codex-scrollbar {
+  position: fixed;
+  top: 8px;
+  right: 4px;
+  bottom: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: rgba(16, 69, 53, 0.08);
+  z-index: 9000;
+  opacity: 0.88;
+  transition: width 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.codex-scrollbar:hover,
+.codex-scrollbar.is-dragging {
+  width: 10px;
+  opacity: 1;
+  background: rgba(16, 69, 53, 0.14);
+}
+
+.codex-scrollbar[hidden] {
+  display: none !important;
+}
+
+.codex-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #104535 0%, #16a34a 35%, #c8d94d 68%, #104535 100%);
+  background-size: 100% 300%;
+  animation: codexScrollbarFlow 3.6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes codexScrollbarFlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 300%;
+  }
+}
+
+@media (pointer: coarse) {
+  .codex-scrollbar {
+    display: none !important;
+  }
+}
