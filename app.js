@@ -424,6 +424,10 @@ class CodexApp {
           this.renderAuthUI();
           this.syncOpenSolutionDrawers();
           this.syncUserChatWidget();
+          if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && this.isDeviceBanned()) {
+            this.handleBannedUserSession(user, true);
+            return;
+          }
           this.saveUserToFirestore(user);
           this.watchCurrentUserBanStatus(user);
           this.startPresenceTracking();
@@ -444,17 +448,8 @@ class CodexApp {
                 this.syncOpenSolutionDrawers();
               }
               if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
-                this.currentUser = null;
-                this.currentUserInstitution = null;
-                this._pendingCourseCode = null;
-                this.closeLoginPromptModal();
-                this.closeInstitutionGateModal(true);
-                if (!this.isHomeActive) this.showHomePortal();
-                this.renderAuthUI();
-                this.syncOpenSolutionDrawers();
-                this.syncUserChatWidget();
-                try { await this._auth.signOut(); } catch { }
-                this.openBannedModal();
+                this.markDeviceBanned();
+                this.handleBannedUserSession(user, false);
               }
             }).catch(() => { });
           }
@@ -491,16 +486,22 @@ class CodexApp {
       alert("Facebook/Messenger in-app browser blocks Google Sign-In. Please tap the menu (⋮) and select 'Open in Chrome / External Browser'.");
       return;
     }
+    const targetQId = pendingQId || this._pendingSolutionQId || null;
+    if (this.dom.loginPromptModal && !this.dom.loginPromptModal.hidden) {
+      const chk = document.getElementById("loginRealAccountCheck");
+      if (chk && !chk.checked) return;
+    }
     if (this._signInInProgress) return;
     this._signInInProgress = true;
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       await this._auth.signInWithPopup(provider);
-      if (pendingQId) {
-        const solEl = document.getElementById(`sol-${pendingQId}`);
+      this._pendingSolutionQId = null;
+      if (targetQId) {
+        const solEl = document.getElementById(`sol-${targetQId}`);
         if (solEl && !solEl.classList.contains("expanded")) {
-          this.toggleSolution(pendingQId);
+          this.toggleSolution(targetQId);
         }
       }
     } catch (err) {
@@ -600,6 +601,7 @@ class CodexApp {
         name: user.displayName || "Student",
         email: user.email || "",
         photoURL: user.photoURL || "",
+        deviceId: this.getOrCreateDeviceId(),
         device,
         osBrowser,
         screenSize,
@@ -763,7 +765,7 @@ class CodexApp {
         </div>`;
     } else {
       html = `
-        <button type="button" class="auth-signin-pill" onclick="app.signInWithGoogle()" title="Sign in with Google">
+        <button type="button" class="auth-signin-pill" onclick="app.openLoginPromptModal()" title="Sign in with Google">
           ${googleLogoSvg}
           <span>Sign in</span>
         </button>`;
@@ -796,8 +798,84 @@ class CodexApp {
     );
   }
 
-  openLoginPromptModal() {
+  getOrCreateDeviceId() {
+    try {
+      let id = localStorage.getItem("codex_device_id");
+      if (!id) {
+        id = `dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem("codex_device_id", id);
+      }
+      return id;
+    } catch {
+      return "dev_unknown";
+    }
+  }
+
+  isDeviceBanned() {
+    try {
+      return localStorage.getItem("codex_banned_device") === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  markDeviceBanned() {
+    try {
+      localStorage.setItem("codex_banned_device", "1");
+    } catch { }
+  }
+
+  async handleBannedUserSession(user, isDeviceEvasion = false) {
+    if (this._userDocUnsub) {
+      this._userDocUnsub();
+      this._userDocUnsub = null;
+    }
+    this.markDeviceBanned();
+    if (isDeviceEvasion && this._db && user?.uid) {
+      try {
+        await this._db.collection("users").doc(user.uid).set({
+          uid: user.uid,
+          name: user.displayName || "Student",
+          email: user.email || "",
+          photoURL: user.photoURL || "",
+          deviceId: this.getOrCreateDeviceId(),
+          banned: true,
+          banReason: "Ban evasion (same device)",
+          bannedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      } catch { }
+    }
+    this.currentUser = null;
+    this.currentUserInstitution = null;
+    this._pendingCourseCode = null;
+    this._pendingSolutionQId = null;
+    this.closeLoginPromptModal();
+    this.closeInstitutionGateModal(true);
+    if (!this.isHomeActive) this.showHomePortal();
+    this.renderAuthUI();
+    this.syncOpenSolutionDrawers();
+    this.syncUserChatWidget();
+    try { await this._auth?.signOut(); } catch { }
+    this.openBannedModal();
+  }
+
+  toggleLoginConfirmCheck(checkboxEl) {
+    const btn = document.getElementById("loginGoogleBtn");
+    if (btn) {
+      btn.disabled = !Boolean(checkboxEl?.checked);
+    }
+  }
+
+  openLoginPromptModal(pendingQId = null) {
     if (!this.dom.loginPromptModal) return;
+    if (pendingQId) {
+      this._pendingSolutionQId = pendingQId;
+    }
+    const chk = document.getElementById("loginRealAccountCheck");
+    const btn = document.getElementById("loginGoogleBtn");
+    if (chk) chk.checked = false;
+    if (btn) btn.disabled = true;
     this.dom.loginPromptModal.hidden = false;
   }
 
@@ -806,6 +884,7 @@ class CodexApp {
     this.dom.loginPromptModal.hidden = true;
     if (clearPending) {
       this._pendingCourseCode = null;
+      this._pendingSolutionQId = null;
     }
   }
 
@@ -835,20 +914,7 @@ class CodexApp {
         }
       }
       if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
-        if (this._userDocUnsub) {
-          this._userDocUnsub();
-          this._userDocUnsub = null;
-        }
-        this.currentUser = null;
-        this.currentUserInstitution = null;
-        this._pendingCourseCode = null;
-        this.closeLoginPromptModal();
-        this.closeInstitutionGateModal(true);
-        if (!this.isHomeActive) this.showHomePortal();
-        this.renderAuthUI();
-        this.syncOpenSolutionDrawers();
-        try { await this._auth?.signOut(); } catch { }
-        this.openBannedModal();
+        this.handleBannedUserSession(user, false);
       }
     }, () => { });
   }
@@ -1013,11 +1079,13 @@ class CodexApp {
 
     const onlineCount = users.filter(u => this.isUserOnline(u)).length;
     const bannedCount = users.filter(u => u.banned).length;
+    const suspectCount = users.filter(u => !u.banned && u.suspectReasons?.length > 0).length;
     const activeCount = users.length - bannedCount;
     const statusMap = {
       all: `All (${users.length})`,
       online: `Online (${onlineCount})`,
       active: `Active (${activeCount})`,
+      suspect: `Suspect (${suspectCount})`,
       banned: `Banned (${bannedCount})`
     };
     document.querySelectorAll("#adminStatusPills .admin-status-pill").forEach(pill => {
@@ -1063,6 +1131,8 @@ class CodexApp {
           solutionsViewed: Number(u.solutionsViewed || 0),
           lastQuestion: u.lastQuestion || "",
           banned: Boolean(u.banned),
+          banReason: u.banReason || "",
+          deviceId: u.deviceId || "",
           institution: u.institution || "",
           isOnline: Boolean(u.isOnline),
           lastHeartbeatMs: u.lastHeartbeat?.toMillis ? u.lastHeartbeat.toMillis() : 0,
@@ -1092,7 +1162,38 @@ class CodexApp {
     this.subscribeAdminChatThreads();
   }
 
+  computeAdminSuspectFlags() {
+    const users = this._adminUsersCache || [];
+    const deviceUserCounts = {};
+    users.forEach(u => {
+      if (u.deviceId && u.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase()) {
+        deviceUserCounts[u.deviceId] = (deviceUserCounts[u.deviceId] || 0) + 1;
+      }
+    });
+    const now = Date.now();
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    users.forEach(u => {
+      if (u.email?.toLowerCase() === this.ADMIN_EMAIL.toLowerCase()) {
+        u.suspectReasons = [];
+        return;
+      }
+      const reasons = [];
+      if (u.deviceId && deviceUserCounts[u.deviceId] > 1) {
+        reasons.push(`Multi-Account Device (${deviceUserCounts[u.deviceId]})`);
+      }
+      if (u.firstLoginMs && (now - u.firstLoginMs) <= sevenDaysMs) {
+        reasons.push("New Google Acc (<7d)");
+      }
+      const n = (u.name || "").trim();
+      if (!n || n.length < 3 || /^(user|test|fake|temp|guest|anon)\d*$/i.test(n) || /\d{4,}$/.test(n)) {
+        reasons.push("Suspicious Name");
+      }
+      u.suspectReasons = reasons;
+    });
+  }
+
   renderAdminDashboardStats() {
+    this.computeAdminSuspectFlags();
     const users = this._adminUsersCache || [];
     const now = Date.now();
     const dayMs = 24 * 60 * 60 * 1000;
@@ -1260,6 +1361,8 @@ class CodexApp {
       list = list.filter(u => this.isUserOnline(u));
     } else if (this._adminStatusFilter === "banned") {
       list = list.filter(u => u.banned);
+    } else if (this._adminStatusFilter === "suspect") {
+      list = list.filter(u => !u.banned && u.suspectReasons?.length > 0);
     } else if (this._adminStatusFilter === "active") {
       list = list.filter(u => !u.banned);
     }
@@ -1329,12 +1432,15 @@ class CodexApp {
               <span class="admin-user-name">${name}</span>
               ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : `<span class="admin-tier-tag ${tier.cls}">${tier.label}</span>`}
               ${onlineNow ? '<span class="admin-online-tag">Online</span>' : ""}
+              ${!u.banned && u.suspectReasons?.length ? '<span class="admin-suspect-tag">Suspect</span>' : ""}
               ${u.banned ? '<span class="admin-banned-tag">Banned</span>' : ""}
             </div>
             <div class="admin-user-email">${email}</div>
             <div class="admin-user-tags">
               ${onlineNow && currentPage !== "-" ? `<span class="admin-meta-chip admin-reading-chip">On: ${currentPage}</span>` : ""}
               <span class="admin-meta-chip ${u.institution ? "admin-inst-chip" : "admin-inst-chip-missing"}">${u.institution ? this.escapeAuthText(u.institution) : "No Institution"}</span>
+              ${u.banReason ? `<span class="admin-meta-chip admin-suspect-chip">${this.escapeAuthText(u.banReason)}</span>` : ""}
+              ${(u.suspectReasons || []).map(r => `<span class="admin-meta-chip admin-suspect-chip">${this.escapeAuthText(r)}</span>`).join("")}
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
               ${u.location ? `<span class="admin-meta-chip">${this.escapeAuthText(u.location)}</span>` : ""}
@@ -1868,10 +1974,10 @@ class CodexApp {
           </svg>
         </div>
         <div class="auth-gate-copy">
-          <p class="auth-gate-title">Sign in with Google to view this solution</p>
-          <p class="auth-gate-sub">One-time sign-in — you stay logged in across visits.</p>
+          <p class="auth-gate-title">Sign in with your real Google account to view solutions</p>
+          <p class="auth-gate-sub">Fake or throwaway accounts will be permanently banned by Abokash.</p>
         </div>
-        <button type="button" class="google-signin-gate-btn" onclick="app.signInWithGoogle('${qId}')">
+        <button type="button" class="google-signin-gate-btn" onclick="app.openLoginPromptModal('${qId}')">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>

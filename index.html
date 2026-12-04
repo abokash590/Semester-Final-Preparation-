@@ -355,9 +355,21 @@
         </svg>
       </button>
       <img src="assets/avatar_clean.webp" alt="Semester Final Codex" class="login-modal-avatar" width="76" height="76">
-      <h2 class="login-modal-title" id="loginModalTitle">Mate, why so hurry?</h2>
-      <p class="login-modal-sub">Log in first.</p>
-      <button type="button" class="google-signin-gate-btn login-modal-cta" onclick="app.signInWithGoogle()">
+      <h2 class="login-modal-title" id="loginModalTitle">Sign in with your real account</h2>
+      <p class="login-modal-sub">Use your official or professional Google account.</p>
+      <div class="login-modal-warning" role="note">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Fake, burner, or throwaway accounts will be permanently banned by Abokash. No appeal will be accepted.</span>
+      </div>
+      <label class="login-confirm-label" for="loginRealAccountCheck">
+        <input type="checkbox" id="loginRealAccountCheck" onchange="app.toggleLoginConfirmCheck(this)">
+        <span>I confirm I am signing in with my real/professional account.</span>
+      </label>
+      <button type="button" class="google-signin-gate-btn login-modal-cta" id="loginGoogleBtn" onclick="app.signInWithGoogle()" disabled>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
@@ -557,6 +569,7 @@
           <button type="button" class="admin-status-pill active" onclick="app.setAdminStatusFilter('all', this)">All</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('online', this)">Online</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
+          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('suspect', this)">Suspect</button>
           <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
         </div>
         <div class="codex-select" id="adminInstitutionDropdown">

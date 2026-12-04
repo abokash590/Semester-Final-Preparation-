@@ -6113,3 +6113,83 @@ body.page-unfolding .user-chat-widget {
   background: rgba(255, 255, 255, 0.18);
   color: #c8d94d;
 }
+
+
+/* ==========================================================================
+   PROFESSIONAL ACCOUNT LOGIN WARNING & SUSPECT ACCOUNT BADGES
+   ========================================================================== */
+
+.login-modal-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.login-modal-warning svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.login-confirm-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f8faf9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.login-confirm-label input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: #104535;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.google-signin-gate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.admin-suspect-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #b45309;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.admin-suspect-chip {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+  font-weight: 600;
+}
