@@ -370,6 +370,16 @@ class CodexApp {
         oy: 0,
         size: 42,
         clickType: "quill"
+      },
+      default: {
+        key: "default",
+        name: "Default System Cursor",
+        upSrc: "",
+        downSrc: "",
+        ox: 0,
+        oy: 0,
+        size: 24,
+        clickType: "none"
       }
     };
   }
@@ -378,41 +388,64 @@ class CodexApp {
     return {
       mode: "auto",
       fixedCursor: "bird",
-      order: ["bird", "butterfly", "quill"],
+      order: ["bird", "butterfly", "quill", "default"],
+      enabledInLoop: { bird: true, butterfly: true, quill: true, default: false },
       intervalMinutes: 30,
       cycleAnchorMs: 0
     };
   }
 
+  normalizeCursorOrder(rawOrder) {
+    const allKeys = Object.keys(this.getCursorCatalog());
+    const valid = Array.isArray(rawOrder) ? rawOrder.filter(k => allKeys.includes(k)) : [];
+    allKeys.forEach(k => {
+      if (!valid.includes(k)) valid.push(k);
+    });
+    return valid;
+  }
+
+  getLoopOrder() {
+    const cfg = this._cursorConfig || this.getDefaultCursorConfig();
+    const order = this.normalizeCursorOrder(cfg.order);
+    const enabled = cfg.enabledInLoop || { bird: true, butterfly: true, quill: true, default: false };
+    const loop = order.filter(k => enabled[k] !== false);
+    return loop.length > 0 ? loop : [order[0]];
+  }
+
   getActiveCursorKey(nowMs = Date.now()) {
     const cfg = this._cursorConfig || this.getDefaultCursorConfig();
-    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    const order = this.normalizeCursorOrder(cfg.order);
     if (cfg.mode === "fixed" && order.includes(cfg.fixedCursor)) {
       return cfg.fixedCursor;
     }
+    const loop = this.getLoopOrder();
     const intervalMs = Math.max(1, Number(cfg.intervalMinutes || 30)) * 60 * 1000;
     const anchor = Number(cfg.cycleAnchorMs || 0);
     const elapsed = Math.max(0, nowMs - anchor);
-    const idx = Math.floor(elapsed / intervalMs) % order.length;
-    return order[idx] || "bird";
+    const idx = Math.floor(elapsed / intervalMs) % loop.length;
+    return loop[idx] || "bird";
   }
 
   getNextCursorChangeInfo(nowMs = Date.now()) {
     const cfg = this._cursorConfig || this.getDefaultCursorConfig();
-    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    const order = this.normalizeCursorOrder(cfg.order);
     if (cfg.mode === "fixed") {
       const fixedKey = order.includes(cfg.fixedCursor) ? cfg.fixedCursor : order[0];
       return { isFixed: true, activeKey: fixedKey, nextKey: null, remainingMs: 0 };
     }
+    const loop = this.getLoopOrder();
+    if (loop.length === 1) {
+      return { isFixed: false, activeKey: loop[0], nextKey: loop[0], remainingMs: 0, singleLoop: true };
+    }
     const intervalMs = Math.max(1, Number(cfg.intervalMinutes || 30)) * 60 * 1000;
     const anchor = Number(cfg.cycleAnchorMs || 0);
     const elapsed = Math.max(0, nowMs - anchor);
-    const idx = Math.floor(elapsed / intervalMs) % order.length;
+    const idx = Math.floor(elapsed / intervalMs) % loop.length;
     const remainingMs = intervalMs - (elapsed % intervalMs);
     return {
       isFixed: false,
-      activeKey: order[idx],
-      nextKey: order[(idx + 1) % order.length],
+      activeKey: loop[idx],
+      nextKey: loop[(idx + 1) % loop.length],
       remainingMs
     };
   }
@@ -424,6 +457,14 @@ class CodexApp {
     const key = this.getActiveCursorKey();
     const meta = this.getCursorCatalog()[key] || this.getCursorCatalog().bird;
     this._activeCursorMeta = meta;
+    if (meta.key === "default") {
+      document.body.classList.remove("has-bird-cursor");
+      cursorEl.hidden = true;
+      return;
+    }
+    if (this._birdSpritesReady) {
+      document.body.classList.add("has-bird-cursor");
+    }
     cursorEl.style.width = `${meta.size}px`;
     cursorEl.style.height = `${meta.size}px`;
     if (imgEl.getAttribute("src") !== meta.upSrc) {
@@ -444,7 +485,7 @@ class CodexApp {
 
     const catalog = this.getCursorCatalog();
     const allSrcs = Array.from(new Set(
-      Object.values(catalog).flatMap(c => [c.upSrc, c.downSrc])
+      Object.values(catalog).flatMap(c => [c.upSrc, c.downSrc]).filter(Boolean)
     ));
     const preload = (src) => new Promise((resolve) => {
       const im = new Image();
@@ -458,8 +499,8 @@ class CodexApp {
     });
 
     Promise.all(allSrcs.map(preload)).then(() => {
+      this._birdSpritesReady = true;
       this.applyActiveCursorSprite();
-      document.body.classList.add("has-bird-cursor");
 
       let targetX = -100;
       let targetY = -100;
@@ -477,7 +518,7 @@ class CodexApp {
       };
 
       document.addEventListener("pointermove", (e) => {
-        if (e.pointerType && e.pointerType !== "mouse") {
+        if ((e.pointerType && e.pointerType !== "mouse") || this._activeCursorMeta?.key === "default") {
           cursorEl.hidden = true;
           return;
         }
@@ -499,8 +540,8 @@ class CodexApp {
 
       document.addEventListener("pointerdown", (e) => {
         if (e.pointerType && e.pointerType !== "mouse") return;
-        if (cursorEl.hidden) return;
         const meta = this._activeCursorMeta || catalog.bird;
+        if (cursorEl.hidden || meta.key === "default" || meta.clickType === "none") return;
         clearFlaps();
         if (meta.clickType === "quill") {
           imgEl.classList.remove("is-quill-tap");
@@ -1225,7 +1266,8 @@ class CodexApp {
         this._cursorConfig = {
           mode: remote.mode === "fixed" ? "fixed" : "auto",
           fixedCursor: remote.fixedCursor || defaults.fixedCursor,
-          order: Array.isArray(remote.order) && remote.order.length === 3 ? remote.order : defaults.order,
+          order: this.normalizeCursorOrder(remote.order),
+          enabledInLoop: { ...defaults.enabledInLoop, ...(remote.enabledInLoop || {}) },
           intervalMinutes: Number(remote.intervalMinutes || 30),
           cycleAnchorMs: Number(remote.cycleAnchorMs || 0)
         };
@@ -1250,38 +1292,52 @@ class CodexApp {
     if (!this.dom.adminCursorControlPanel) return;
     const cfg = this._cursorConfig || this.getDefaultCursorConfig();
     const catalog = this.getCursorCatalog();
-    const order = Array.isArray(cfg.order) && cfg.order.length === 3 ? cfg.order : ["bird", "butterfly", "quill"];
+    const order = this.normalizeCursorOrder(cfg.order);
     const info = this.getNextCursorChangeInfo();
     const activeMeta = catalog[info.activeKey] || catalog.bird;
     const nextMeta = info.nextKey ? catalog[info.nextKey] : null;
+    const thumbHtml = (meta) => meta.upSrc
+      ? `<img src="${meta.upSrc}" alt="${this.escapeAuthText(meta.name)}" class="admin-cursor-preview-thumb" width="44" height="44">`
+      : `<div class="admin-cursor-preview-thumb" style="display:flex;align-items:center;justify-content:center;color:#104535;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg></div>`;
 
     const statusLine = info.isFixed
       ? "Mode: Fixed (Auto-rotation paused)"
-      : `Next change: ${this.escapeAuthText(nextMeta?.name || "")} in ${this.formatCountdownMs(info.remainingMs)}`;
+      : (info.singleLoop
+        ? "Only 1 cursor enabled in loop (add more to rotate every 30m)"
+        : `Next change: ${this.escapeAuthText(nextMeta?.name || "")} in ${this.formatCountdownMs(info.remainingMs)}`);
 
+    const enabledMap = cfg.enabledInLoop || { bird: true, butterfly: true, quill: true, default: false };
+    const loopCount = this.getLoopOrder().length;
     const orderCardsHtml = order.map((key, idx) => {
       const meta = catalog[key];
       if (!meta) return "";
       const isActive = key === info.activeKey;
       const isFixedHere = cfg.mode === "fixed" && cfg.fixedCursor === key;
+      const inLoop = enabledMap[key] !== false;
+      const clickDesc = meta.clickType === "none"
+        ? "Native OS cursor"
+        : (meta.clickType === "quill" ? "Click effect: Write tilt" : "Click effect: Wing flap");
       return `
         <div class="admin-cursor-item-card${isActive ? " is-active-cursor" : ""}">
           <div class="admin-cursor-item-left">
             <span class="admin-cursor-order-num">#${idx + 1}</span>
-            <img src="${meta.upSrc}" alt="${this.escapeAuthText(meta.name)}" class="admin-cursor-preview-thumb" width="44" height="44">
+            ${thumbHtml(meta)}
             <div>
               <div class="admin-user-name-row">
                 <span class="admin-user-name">${this.escapeAuthText(meta.name)}</span>
                 ${isActive ? '<span class="admin-online-tag">Active</span>' : ""}
                 ${isFixedHere ? '<span class="admin-role-tag">Fixed</span>' : ""}
               </div>
-              <div class="admin-user-email">${meta.clickType === "quill" ? "Click effect: Write tilt" : "Click effect: Wing flap"}</div>
+              <div class="admin-user-email">${clickDesc}</div>
             </div>
           </div>
           <div class="admin-cursor-item-actions">
+            <button type="button" class="admin-cursor-mini-btn ${inLoop ? "is-primary" : ""}" onclick="app.toggleCursorInLoop('${key}')" ${inLoop && loopCount <= 1 ? "disabled" : ""} title="Include or exclude from 30-min rotation loop">
+              ${inLoop ? "In Loop: ON" : "In Loop: OFF"}
+            </button>
             <button type="button" class="admin-cursor-mini-btn" onclick="app.moveCursorOrder('${key}', -1)" ${idx === 0 ? "disabled" : ""}>Move Up</button>
             <button type="button" class="admin-cursor-mini-btn" onclick="app.moveCursorOrder('${key}', 1)" ${idx === order.length - 1 ? "disabled" : ""}>Move Down</button>
-            <button type="button" class="admin-cursor-mini-btn is-primary" onclick="app.switchToCursorNow('${key}')">Use Now</button>
+            <button type="button" class="admin-cursor-mini-btn" onclick="app.switchToCursorNow('${key}')">Use Now</button>
             <button type="button" class="admin-cursor-mini-btn" onclick="app.fixCursorMode('${key}')">${isFixedHere ? "Fixed" : "Fix This"}</button>
           </div>
         </div>`;
@@ -1290,7 +1346,7 @@ class CodexApp {
     this.dom.adminCursorControlPanel.innerHTML = `
       <div class="admin-cursor-status-card">
         <div class="admin-cursor-active-info">
-          <img src="${activeMeta.upSrc}" alt="${this.escapeAuthText(activeMeta.name)}" class="admin-cursor-preview-thumb" width="44" height="44">
+          ${thumbHtml(activeMeta)}
           <div>
             <h3 class="admin-publish-heading">Active Cursor: ${this.escapeAuthText(activeMeta.name)}</h3>
             <div class="admin-cursor-countdown">${statusLine}</div>
@@ -1324,10 +1380,27 @@ class CodexApp {
     this.saveCursorConfigToFirestore();
   }
 
+  toggleCursorInLoop(targetKey) {
+    if (!this.isAdminUser()) return;
+    if (!this._cursorConfig.enabledInLoop) {
+      this._cursorConfig.enabledInLoop = { bird: true, butterfly: true, quill: true, default: false };
+    }
+    const currentlyOn = this._cursorConfig.enabledInLoop[targetKey] !== false;
+    if (currentlyOn && this.getLoopOrder().length <= 1) return;
+    this._cursorConfig.enabledInLoop[targetKey] = !currentlyOn;
+    this.applyActiveCursorSprite();
+    this.renderAdminCursorPanel();
+    this.saveCursorConfigToFirestore();
+  }
+
   switchToCursorNow(targetKey) {
     if (!this.isAdminUser()) return;
-    const order = this._cursorConfig.order || ["bird", "butterfly", "quill"];
-    const idx = order.indexOf(targetKey);
+    if (!this._cursorConfig.enabledInLoop) {
+      this._cursorConfig.enabledInLoop = { bird: true, butterfly: true, quill: true, default: false };
+    }
+    this._cursorConfig.enabledInLoop[targetKey] = true;
+    const loop = this.getLoopOrder();
+    const idx = loop.indexOf(targetKey);
     if (idx === -1) return;
     const intervalMs = Math.max(1, Number(this._cursorConfig.intervalMinutes || 30)) * 60 * 1000;
     this._cursorConfig.mode = "auto";
@@ -1339,10 +1412,10 @@ class CodexApp {
 
   switchToNextCursorNow() {
     if (!this.isAdminUser()) return;
-    const order = this._cursorConfig.order || ["bird", "butterfly", "quill"];
+    const loop = this.getLoopOrder();
     const cur = this.getActiveCursorKey();
-    const nextIdx = (order.indexOf(cur) + 1) % order.length;
-    this.switchToCursorNow(order[nextIdx]);
+    const nextIdx = (loop.indexOf(cur) + 1) % loop.length;
+    this.switchToCursorNow(loop[nextIdx]);
   }
 
   fixCursorMode(targetKey) {
@@ -1356,7 +1429,7 @@ class CodexApp {
 
   moveCursorOrder(targetKey, delta) {
     if (!this.isAdminUser()) return;
-    const order = [...(this._cursorConfig.order || ["bird", "butterfly", "quill"])];
+    const order = this.normalizeCursorOrder(this._cursorConfig.order);
     const idx = order.indexOf(targetKey);
     const nextIdx = idx + delta;
     if (idx === -1 || nextIdx < 0 || nextIdx >= order.length) return;
