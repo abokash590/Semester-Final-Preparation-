@@ -76,6 +76,10 @@ class CodexApp {
     this._wastedTimer = null;
     this._wastedBannerTimer = null;
     this._solutionHtmlCache = {};
+    this._questionObjCache = {};
+    this._cookingHtmlCache = {};
+    this._publishConfigUnsub = null;
+    this._publishConfig = this.getDefaultPublishConfig();
     this._auth = null;
     this._db = null;
     this._authReadyPromise = Promise.resolve();
@@ -120,8 +124,11 @@ class CodexApp {
       adminUserSortSelect: document.getElementById("adminUserSortSelect"),
       adminUsersTabPane: document.getElementById("adminUsersTabPane"),
       adminMessagesTabPane: document.getElementById("adminMessagesTabPane"),
+      adminPublishTabPane: document.getElementById("adminPublishTabPane"),
       adminTabUsersBtn: document.getElementById("adminTabUsersBtn"),
       adminTabMessagesBtn: document.getElementById("adminTabMessagesBtn"),
+      adminTabPublishBtn: document.getElementById("adminTabPublishBtn"),
+      adminPublishControlsGrid: document.getElementById("adminPublishControlsGrid"),
       adminInboxUnreadBadge: document.getElementById("adminInboxUnreadBadge"),
       adminChatThreadsList: document.getElementById("adminChatThreadsList"),
       adminChatThreadView: document.getElementById("adminChatThreadView"),
@@ -383,6 +390,7 @@ class CodexApp {
       this._auth = firebase.auth();
       this._db = firebase.firestore();
       this._db.enablePersistence({ synchronizeTabs: true }).catch(() => { });
+      this.subscribePublishConfig();
 
       let resolveAuthReady;
       this._authReadyPromise = new Promise((resolve) => {
@@ -961,16 +969,171 @@ class CodexApp {
 
   switchAdminTab(tabName = "users") {
     const isMsgs = tabName === "messages";
-    if (this.dom.adminUsersTabPane) this.dom.adminUsersTabPane.hidden = isMsgs;
+    const isPub = tabName === "publish";
+    const isUsers = !isMsgs && !isPub;
+    if (this.dom.adminUsersTabPane) this.dom.adminUsersTabPane.hidden = !isUsers;
     if (this.dom.adminMessagesTabPane) this.dom.adminMessagesTabPane.hidden = !isMsgs;
+    if (this.dom.adminPublishTabPane) this.dom.adminPublishTabPane.hidden = !isPub;
     if (this.dom.adminTabUsersBtn) {
-      this.dom.adminTabUsersBtn.classList.toggle("active", !isMsgs);
-      this.dom.adminTabUsersBtn.setAttribute("aria-selected", String(!isMsgs));
+      this.dom.adminTabUsersBtn.classList.toggle("active", isUsers);
+      this.dom.adminTabUsersBtn.setAttribute("aria-selected", String(isUsers));
     }
     if (this.dom.adminTabMessagesBtn) {
       this.dom.adminTabMessagesBtn.classList.toggle("active", isMsgs);
       this.dom.adminTabMessagesBtn.setAttribute("aria-selected", String(isMsgs));
     }
+    if (this.dom.adminTabPublishBtn) {
+      this.dom.adminTabPublishBtn.classList.toggle("active", isPub);
+      this.dom.adminTabPublishBtn.setAttribute("aria-selected", String(isPub));
+    }
+    if (isPub) {
+      this.renderAdminPublishControls();
+    }
+  }
+
+  getDefaultPublishConfig() {
+    return {
+      "CSE-4101": { final2023: true, final2024: true, termTest: true },
+      "CSE-4102": { final2023: true, final2024: true, termTest: true },
+      "SS-4103": { final2023: false, final2024: false, termTest: false },
+      "CSE-4125": { final2023: true, final2024: true, termTest: true },
+      "CSE-4126": { final2023: true, final2024: true, termTest: true }
+    };
+  }
+
+  subscribePublishConfig() {
+    if (!this._db) return;
+    if (this._publishConfigUnsub) {
+      this._publishConfigUnsub();
+      this._publishConfigUnsub = null;
+    }
+    this._publishConfigUnsub = this._db.collection("settings").doc("publishConfig").onSnapshot((snap) => {
+      const defaults = this.getDefaultPublishConfig();
+      if (snap.exists) {
+        const remote = snap.data() || {};
+        Object.keys(defaults).forEach(code => {
+          if (remote[code] && typeof remote[code] === "object") {
+            defaults[code] = { ...defaults[code], ...remote[code] };
+          }
+        });
+      }
+      this._publishConfig = defaults;
+      if (this.dom.adminPublishTabPane && !this.dom.adminPublishTabPane.hidden) {
+        this.renderAdminPublishControls();
+      }
+      this.syncOpenSolutionDrawers();
+    }, () => { });
+  }
+
+  getQuestionSectionKey(q) {
+    if (!q) return "final2023";
+    const id = String(q.id || "").toLowerCase();
+    const examType = String(q.examType || "").toLowerCase();
+    if (examType === "term" || id.includes("-term-")) return "termTest";
+    if (Number(q.year) === 2024 || id.includes("-2024-")) return "final2024";
+    return "final2023";
+  }
+
+  isSectionPublished(courseCode, sectionKey) {
+    const cfg = this._publishConfig?.[courseCode];
+    if (!cfg) return courseCode !== "SS-4103";
+    return cfg[sectionKey] !== false;
+  }
+
+  getResolvedSolutionHtml(qId) {
+    const q = this._questionObjCache?.[qId];
+    const courseCode = this.activeCourse?.code || "";
+    const secKey = this.getQuestionSectionKey(q);
+    const isPub = this.isSectionPublished(courseCode, secKey);
+    if (!isPub && !this.isAdminUser()) {
+      return this._cookingHtmlCache?.[qId] || "";
+    }
+    const baseHtml = this._solutionHtmlCache?.[qId] || this._cookingHtmlCache?.[qId] || "";
+    if (!isPub && this.isAdminUser() && this._solutionHtmlCache?.[qId]) {
+      return `<div class="admin-draft-preview-banner">Draft • Admin Preview Only (Unpublished for Students)</div>${baseHtml}`;
+    }
+    return baseHtml;
+  }
+
+  renderAdminPublishControls() {
+    if (!this.dom.adminPublishControlsGrid) return;
+    const courses = this.manifest?.courses || [
+      { code: "CSE-4101", short_name: "AI", title: "Artificial Intelligence" },
+      { code: "CSE-4102", short_name: "MSA", title: "Modeling & Simulation" },
+      { code: "SS-4103", short_name: "ENT", title: "Entrepreneurship" },
+      { code: "CSE-4125", short_name: "ML", title: "Machine Learning" },
+      { code: "CSE-4126", short_name: "DS", title: "Data Science" }
+    ];
+    const sections = [
+      { key: "final2023", label: "2023 Final" },
+      { key: "final2024", label: "2024 Final" },
+      { key: "termTest", label: "Term Test" }
+    ];
+
+    this.dom.adminPublishControlsGrid.innerHTML = courses.map(c => {
+      const code = this.escapeAuthText(c.code);
+      const title = this.escapeAuthText(c.title || c.short_name || c.code);
+      const allPub = sections.every(s => this.isSectionPublished(c.code, s.key));
+      const anyDraft = !allPub;
+      const rowsHtml = sections.map(s => {
+        const isOn = this.isSectionPublished(c.code, s.key);
+        return `
+          <div class="admin-publish-section-row">
+            <div class="admin-publish-sec-info">
+              <span class="admin-publish-sec-label">${s.label}</span>
+              <span class="admin-publish-state-pill ${isOn ? "is-live" : "is-draft"}">${isOn ? "Published" : "Draft"}</span>
+            </div>
+            <button type="button" class="admin-switch-btn ${isOn ? "is-on" : ""}" role="switch" aria-checked="${isOn}" aria-label="Toggle ${code} ${s.label}" onclick="app.togglePublishSection('${code}', '${s.key}')"></button>
+          </div>`;
+      }).join("");
+
+      return `
+        <div class="admin-publish-course-card${anyDraft ? " is-draft-course" : ""}">
+          <div class="admin-publish-card-top">
+            <div>
+              <span class="admin-publish-course-code">${code}</span>
+              <h4 class="admin-publish-course-name">${title}</h4>
+            </div>
+            <button type="button" class="admin-publish-bulk-btn${allPub ? " is-unpublish" : ""}" onclick="app.togglePublishAllCourse('${code}', ${!allPub})">
+              ${allPub ? "Unpublish All" : "Publish All"}
+            </button>
+          </div>
+          <div class="admin-publish-sections-list">${rowsHtml}</div>
+        </div>`;
+    }).join("");
+  }
+
+  async savePublishConfigToFirestore() {
+    if (!this._db || !this.isAdminUser()) return;
+    try {
+      await this._db.collection("settings").doc("publishConfig").set(this._publishConfig, { merge: true });
+    } catch (err) {
+      console.error("Publish config save error:", err);
+      alert(`Could not save publish settings (${err?.code || "error"}). Make sure Firestore Rules allow admin write on settings/publishConfig.`);
+    }
+  }
+
+  togglePublishSection(courseCode, sectionKey) {
+    if (!this.isAdminUser()) return;
+    if (!this._publishConfig[courseCode]) {
+      this._publishConfig[courseCode] = { final2023: true, final2024: true, termTest: true };
+    }
+    this._publishConfig[courseCode][sectionKey] = !this.isSectionPublished(courseCode, sectionKey);
+    this.renderAdminPublishControls();
+    this.syncOpenSolutionDrawers();
+    this.savePublishConfigToFirestore();
+  }
+
+  togglePublishAllCourse(courseCode, shouldPublish) {
+    if (!this.isAdminUser()) return;
+    this._publishConfig[courseCode] = {
+      final2023: Boolean(shouldPublish),
+      final2024: Boolean(shouldPublish),
+      termTest: Boolean(shouldPublish)
+    };
+    this.renderAdminPublishControls();
+    this.syncOpenSolutionDrawers();
+    this.savePublishConfigToFirestore();
   }
 
   initCodexSelectListeners() {
@@ -2116,8 +2279,9 @@ class CodexApp {
     document.querySelectorAll(".solution-drawer-body").forEach(solEl => {
       const qId = solEl.id.replace(/^sol-/, "");
       if (this.hasSolutionAccess()) {
-        if (this._solutionHtmlCache[qId]) {
-          solEl.innerHTML = this._solutionHtmlCache[qId];
+        const html = this.getResolvedSolutionHtml(qId);
+        if (html) {
+          solEl.innerHTML = html;
           if (solEl.classList.contains("expanded")) {
             this.renderMathOnContainer(solEl);
             this.renderDiagramsOnContainer(solEl);
@@ -3658,9 +3822,7 @@ class CodexApp {
     const hasValidSolution = (Array.isArray(q.subparts) && q.subparts.some(s => s.solution?.steps?.length > 0)) ||
       (q.solution?.steps?.length > 0);
 
-    const solutionContentHtml = hasValidSolution
-      ? `<div class="subparts-solutions-wrapper">${subpartsSolutionsHtml}${endMarkerHtml}</div>`
-      : `
+    const cookingHtml = `
           <div class="solution-chat-bubble-container">
             <div class="chat-avatar-wrapper">
               <img src="assets/avatar_clean.webp" alt="Abokash" class="chat-sender-avatar" width="38" height="38" decoding="async">
@@ -3687,9 +3849,13 @@ class CodexApp {
           </div>
       `;
 
-    this._solutionHtmlCache[q.id] = solutionContentHtml;
+    this._questionObjCache[q.id] = q;
+    this._cookingHtmlCache[q.id] = cookingHtml;
+    this._solutionHtmlCache[q.id] = hasValidSolution
+      ? `<div class="subparts-solutions-wrapper">${subpartsSolutionsHtml}${endMarkerHtml}</div>`
+      : "";
     const initialDrawerHtml = this.hasSolutionAccess()
-      ? solutionContentHtml
+      ? this.getResolvedSolutionHtml(q.id)
       : this.getLockedSolutionHtml(q.id);
 
     card.innerHTML = `
@@ -3739,8 +3905,9 @@ class CodexApp {
 
     if (isOpen) {
       if (this.hasSolutionAccess()) {
-        if (this._solutionHtmlCache[qId] && solEl.querySelector(".solution-auth-gate")) {
-          solEl.innerHTML = this._solutionHtmlCache[qId];
+        const resolved = this.getResolvedSolutionHtml(qId);
+        if (resolved && solEl.querySelector(".solution-auth-gate")) {
+          solEl.innerHTML = resolved;
         }
         this.renderMathOnContainer(solEl);
         this.renderDiagramsOnContainer(solEl);
