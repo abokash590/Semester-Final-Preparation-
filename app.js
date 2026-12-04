@@ -51,6 +51,7 @@ class CodexApp {
 
     // Firebase Auth & Solution Gate State
     this.ADMIN_EMAIL = "ahmeds89thdoc@gmail.com";
+    this.ADMIN_EMAILS = ["ahmeds89thdoc@gmail.com", "khandakertasmiasumi@gmail.com"];
     this.VIP_CHAT_EMAIL = "marufaafroz90@gmail.com";
     this.UNBANNABLE_EMAILS = ["khandakertasmiasumi@gmail.com"];
     this.VALID_INSTITUTIONS = ["MEC", "FEC", "NITER", "ShEC", "SIMT"];
@@ -1134,10 +1135,11 @@ class CodexApp {
   }
 
   isAdminUser() {
-    return Boolean(
-      this.currentUser?.email &&
-      this.currentUser.email.toLowerCase() === this.ADMIN_EMAIL.toLowerCase()
-    );
+    const clean = String(this.currentUser?.email || "").trim().toLowerCase();
+    if (!clean) return false;
+    return Array.isArray(this.ADMIN_EMAILS)
+      ? this.ADMIN_EMAILS.some(e => e.toLowerCase() === clean)
+      : clean === this.ADMIN_EMAIL.toLowerCase();
   }
 
   isProtectedEmail(email) {
