@@ -150,6 +150,7 @@ class CodexApp {
       history.scrollRestoration = "manual";
     }
     this.initTheme();
+    this.initBirdCursor();
     this.initAuth();
     this.initCodexSelectListeners();
     this.initScrollPositionSaver();
@@ -332,6 +333,93 @@ class CodexApp {
   /**
    * Color Theme Toggle Management
    */
+  initBirdCursor() {
+    if (this._birdCursorBound) return;
+    if (!window.matchMedia("(pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const cursorEl = document.getElementById("birdCursor");
+    const imgEl = document.getElementById("birdCursorImg");
+    if (!cursorEl || !imgEl) return;
+    this._birdCursorBound = true;
+
+    const UP_SRC = "assets/bird_up.webp";
+    const DOWN_SRC = "assets/bird_down.webp";
+    const preload = (src) => new Promise((resolve) => {
+      const im = new Image();
+      im.src = src;
+      if (typeof im.decode === "function") {
+        im.decode().then(resolve).catch(resolve);
+      } else {
+        im.onload = resolve;
+        im.onerror = resolve;
+      }
+    });
+
+    Promise.all([preload(UP_SRC), preload(DOWN_SRC)]).then(() => {
+      document.body.classList.add("has-bird-cursor");
+
+      let targetX = -100;
+      let targetY = -100;
+      let rafPending = false;
+      let flapTimers = [];
+
+      const renderPos = () => {
+        rafPending = false;
+        cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      };
+
+      const clearFlaps = () => {
+        flapTimers.forEach(id => clearTimeout(id));
+        flapTimers = [];
+      };
+
+      document.addEventListener("pointermove", (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") {
+          cursorEl.hidden = true;
+          return;
+        }
+        const onTextInput = e.target && e.target.closest &&
+          e.target.closest("input[type='text'], input[type='search'], textarea, [contenteditable='true']");
+        if (onTextInput) {
+          cursorEl.hidden = true;
+          return;
+        }
+        targetX = e.clientX - 2;
+        targetY = e.clientY - 10;
+        if (cursorEl.hidden) cursorEl.hidden = false;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(renderPos);
+        }
+      }, { passive: true });
+
+      document.addEventListener("pointerdown", (e) => {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        if (cursorEl.hidden) return;
+        clearFlaps();
+        const sequence = [
+          [DOWN_SRC, 0],
+          [UP_SRC, 65],
+          [DOWN_SRC, 130],
+          [UP_SRC, 195],
+          [DOWN_SRC, 260],
+          [UP_SRC, 325]
+        ];
+        sequence.forEach(([src, delay]) => {
+          flapTimers.push(setTimeout(() => {
+            imgEl.src = src;
+          }, delay));
+        });
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => {
+        cursorEl.hidden = true;
+      });
+    });
+  }
+
   initTheme() {
     document.documentElement.setAttribute("data-theme", "light");
     try {
