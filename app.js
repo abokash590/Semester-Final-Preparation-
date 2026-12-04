@@ -475,7 +475,7 @@ class CodexApp {
   initBirdCursor() {
     if (this._birdCursorBound) return;
     if (!window.matchMedia("(pointer: fine)").matches ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const cursorEl = document.getElementById("birdCursor");
@@ -1159,11 +1159,12 @@ class CodexApp {
     this._userDocUnsub = this._db.collection("users").doc(user.uid).onSnapshot(async (snap) => {
       if (!snap.exists) return;
       const data = snap.data() || {};
-      if (data.institution && this.VALID_INSTITUTIONS.includes(data.institution)) {
-        if (this.currentUserInstitution !== data.institution) {
-          this.currentUserInstitution = data.institution;
-          this.syncOpenSolutionDrawers();
-        }
+      const nextInst = (data.institution && this.VALID_INSTITUTIONS.includes(data.institution))
+        ? data.institution
+        : null;
+      if (this.currentUserInstitution !== nextInst) {
+        this.currentUserInstitution = nextInst;
+        this.syncOpenSolutionDrawers();
       }
       if (user.email?.toLowerCase() !== this.ADMIN_EMAIL.toLowerCase() && data.banned === true) {
         this.handleBannedUserSession(user, false);
@@ -2029,6 +2030,7 @@ class CodexApp {
       const banBtnHtml = isAdminRow
         ? ""
         : `
+          ${u.institution ? `<button type="button" class="admin-reset-inst-btn" onclick="app.resetUserInstitution('${safeUid}')" title="Erase institution so user must select again">Reset Inst</button>` : ""}
           <button type="button" class="admin-msg-btn" onclick="app.openAdminChatWithUser('${safeUid}')">Message</button>
           ${u.banned
           ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
@@ -2073,6 +2075,23 @@ class CodexApp {
           </div>
         </div>`;
     }).join("");
+  }
+
+  async resetUserInstitution(uid) {
+    if (!this._db || !this.isAdminUser() || !uid) return;
+    try {
+      await this._db.collection("users").doc(uid).update({
+        institution: firebase.firestore.FieldValue.delete(),
+        institutionSetAt: firebase.firestore.FieldValue.delete()
+      });
+      const target = this._adminUsersCache.find(u => u.uid === uid);
+      if (target) target.institution = "";
+      this.renderAdminDashboardStats();
+      this.renderAdminUsersList();
+    } catch (err) {
+      console.error("Reset institution error:", err);
+      alert(`Could not reset institution (${err?.code || "error"}).`);
+    }
   }
 
   async toggleBanUser(uid, shouldBan) {
