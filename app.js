@@ -1133,6 +1133,11 @@ class CodexApp {
         this._lastStudyBeatAt = 0;
       }
       await this._db.collection("users").doc(this.currentUser.uid).set(payload, { merge: true });
+      this._db.collection("presence").doc(this.currentUser.uid).set({
+        online: Boolean(isOnline),
+        course: this.getCurrentPageLabel(),
+        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }).catch(() => { });
     } catch { }
   }
 
@@ -1142,6 +1147,7 @@ class CodexApp {
       this._presenceTimer = null;
     }
     this.sendPresenceHeartbeat(true);
+    this.startLivePulseListener();
     this._presenceTimer = setInterval(() => {
       if (this.currentUser) {
         this.sendPresenceHeartbeat(true);
@@ -1170,6 +1176,115 @@ class CodexApp {
     }
     if (markOffline && this.currentUser) {
       this.sendPresenceHeartbeat(false);
+    }
+    this.stopLivePulseListener();
+  }
+
+  startLivePulseListener() {
+    const widget = document.getElementById("livePulseWidget");
+    if (widget && this.currentUser) widget.hidden = false;
+    if (!this._livePulseClickBound) {
+      this._livePulseClickBound = true;
+      document.addEventListener("click", (e) => {
+        const w = document.getElementById("livePulseWidget");
+        const pop = document.getElementById("livePulsePopover");
+        if (w && pop && !pop.hidden && !w.contains(e.target)) {
+          this.toggleLivePulsePopover(false);
+        }
+      });
+    }
+    if (!this._db || !this.currentUser || this._livePulseUnsub) {
+      this.renderLivePulseUI();
+      return;
+    }
+    try {
+      this._livePulseUnsub = this._db.collection("presence")
+        .where("online", "==", true)
+        .onSnapshot((snap) => {
+          const docs = [];
+          snap.forEach((doc) => {
+            const d = doc.data() || {};
+            docs.push({
+              id: doc.id,
+              course: d.course || "Home",
+              lastSeenMs: d.lastSeen?.toMillis ? d.lastSeen.toMillis() : Date.now()
+            });
+          });
+          this._livePresenceDocs = docs;
+          this.renderLivePulseUI();
+        }, () => {
+          this._livePresenceDocs = [];
+          this.renderLivePulseUI();
+        });
+      if (!this._livePulseRefreshTimer) {
+        this._livePulseRefreshTimer = setInterval(() => this.renderLivePulseUI(), 15000);
+      }
+    } catch {
+      this.renderLivePulseUI();
+    }
+  }
+
+  stopLivePulseListener() {
+    if (this._livePulseUnsub) {
+      try { this._livePulseUnsub(); } catch { }
+      this._livePulseUnsub = null;
+    }
+    if (this._livePulseRefreshTimer) {
+      clearInterval(this._livePulseRefreshTimer);
+      this._livePulseRefreshTimer = null;
+    }
+    this._livePresenceDocs = [];
+    this.toggleLivePulsePopover(false);
+    const widget = document.getElementById("livePulseWidget");
+    if (widget) widget.hidden = true;
+  }
+
+  toggleLivePulsePopover(force) {
+    const pop = document.getElementById("livePulsePopover");
+    const pill = document.getElementById("livePulsePill");
+    if (!pop || !pill) return;
+    const nextOpen = typeof force === "boolean" ? force : pop.hidden;
+    pop.hidden = !nextOpen;
+    pill.setAttribute("aria-expanded", String(nextOpen));
+    pill.classList.toggle("is-open", nextOpen);
+    if (nextOpen) this.renderLivePulseUI();
+  }
+
+  renderLivePulseUI() {
+    const countEl = document.getElementById("livePulseCount");
+    const totalBadgeEl = document.getElementById("livePulseTotalBadge");
+    const coursesEl = document.getElementById("livePulseCourses");
+    if (!countEl) return;
+
+    const now = Date.now();
+    const docs = Array.isArray(this._livePresenceDocs) ? this._livePresenceDocs : [];
+    const active = docs.filter(d => (now - (d.lastSeenMs || 0)) <= 95000);
+    const uid = this.currentUser?.uid;
+    if (uid && !active.some(d => d.id === uid)) {
+      active.push({
+        id: uid,
+        course: this.getCurrentPageLabel(),
+        lastSeenMs: now
+      });
+    }
+
+    const total = active.length;
+    countEl.textContent = String(total);
+    if (totalBadgeEl) totalBadgeEl.textContent = `${total} online`;
+
+    const currentCourseLabel = this.getCurrentPageLabel();
+    const courseCounts = {};
+    active.forEach((d) => {
+      const c = d.course || "Home";
+      courseCounts[c] = (courseCounts[c] || 0) + 1;
+    });
+
+    if (coursesEl) {
+      const sortedCourses = Object.entries(courseCounts).sort((a, b) => b[1] - a[1]);
+      coursesEl.innerHTML = sortedCourses.map(([c, n]) => {
+        const isCurrent = c === currentCourseLabel;
+        return `<span class="live-pulse-chip${isCurrent ? " is-current" : ""}">${this.escapeAuthText(c)} <strong>${n}</strong></span>`;
+      }).join("");
     }
   }
 
