@@ -515,10 +515,26 @@ class CodexApp {
       let moveWingDown = false;
       let moveIdleTimer = null;
       let clickFlapUntil = 0;
+      let lastDirX = null;
+      let lastDirY = null;
+      let currentAngleDeg = 0;
+      let targetAngleDeg = 0;
 
       const renderPos = () => {
         rafPending = false;
         cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+        if (this._activeCursorMeta?.key === "butterfly") {
+          const angleDiff = ((targetAngleDeg - currentAngleDeg + 540) % 360) - 180;
+          if (Math.abs(angleDiff) > 0.5) {
+            currentAngleDeg += angleDiff * 0.38;
+            imgEl.style.transform = `rotate(${currentAngleDeg.toFixed(1)}deg)`;
+            rafPending = true;
+            requestAnimationFrame(renderPos);
+          } else if (Math.abs(angleDiff) > 0.01) {
+            currentAngleDeg += angleDiff;
+            imgEl.style.transform = `rotate(${currentAngleDeg.toFixed(1)}deg)`;
+          }
+        }
       };
 
       const clearFlaps = () => {
@@ -534,6 +550,13 @@ class CodexApp {
         moveWingDown = false;
         lastFlapX = null;
         lastFlapY = null;
+        lastDirX = null;
+        lastDirY = null;
+        if (!restoreUp && this._activeCursorMeta?.key !== "butterfly") {
+          imgEl.style.transform = "";
+          currentAngleDeg = 0;
+          targetAngleDeg = 0;
+        }
         if (restoreUp && this._activeCursorMeta?.key === "butterfly" && performance.now() >= clickFlapUntil) {
           imgEl.src = this._activeCursorMeta.upSrc;
         }
@@ -554,14 +577,32 @@ class CodexApp {
         targetX = e.clientX - meta.ox;
         targetY = e.clientY - meta.oy;
         if (cursorEl.hidden) cursorEl.hidden = false;
+
+        if (meta.key !== "butterfly") {
+          if (moveIdleTimer || moveWingDown || imgEl.style.transform) resetMoveFlap(false);
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(renderPos);
+          }
+          return;
+        }
+
+        if (lastDirX !== null) {
+          const dirDx = e.clientX - lastDirX;
+          const dirDy = e.clientY - lastDirY;
+          if (dirDx * dirDx + dirDy * dirDy >= 25) {
+            targetAngleDeg = Math.atan2(dirDy, dirDx) * (180 / Math.PI) + 135;
+            lastDirX = e.clientX;
+            lastDirY = e.clientY;
+          }
+        } else {
+          lastDirX = e.clientX;
+          lastDirY = e.clientY;
+        }
+
         if (!rafPending) {
           rafPending = true;
           requestAnimationFrame(renderPos);
-        }
-
-        if (meta.key !== "butterfly") {
-          if (moveIdleTimer || moveWingDown) resetMoveFlap(false);
-          return;
         }
 
         if (moveIdleTimer) clearTimeout(moveIdleTimer);
