@@ -509,6 +509,12 @@ class CodexApp {
       let targetY = -100;
       let rafPending = false;
       let flapTimers = [];
+      let lastMoveFlapAt = 0;
+      let lastFlapX = null;
+      let lastFlapY = null;
+      let moveWingDown = false;
+      let moveIdleTimer = null;
+      let clickFlapUntil = 0;
 
       const renderPos = () => {
         rafPending = false;
@@ -518,6 +524,19 @@ class CodexApp {
       const clearFlaps = () => {
         flapTimers.forEach(id => clearTimeout(id));
         flapTimers = [];
+      };
+
+      const resetMoveFlap = (restoreUp = false) => {
+        if (moveIdleTimer) {
+          clearTimeout(moveIdleTimer);
+          moveIdleTimer = null;
+        }
+        moveWingDown = false;
+        lastFlapX = null;
+        lastFlapY = null;
+        if (restoreUp && this._activeCursorMeta?.key === "butterfly" && performance.now() >= clickFlapUntil) {
+          imgEl.src = this._activeCursorMeta.upSrc;
+        }
       };
 
       document.addEventListener("pointermove", (e) => {
@@ -539,6 +558,35 @@ class CodexApp {
           rafPending = true;
           requestAnimationFrame(renderPos);
         }
+
+        if (meta.key !== "butterfly") {
+          if (moveIdleTimer || moveWingDown) resetMoveFlap(false);
+          return;
+        }
+
+        if (moveIdleTimer) clearTimeout(moveIdleTimer);
+        moveIdleTimer = setTimeout(() => {
+          moveIdleTimer = null;
+          moveWingDown = false;
+          if (this._activeCursorMeta?.key === "butterfly" && performance.now() >= clickFlapUntil) {
+            imgEl.src = meta.upSrc;
+          }
+        }, 220);
+
+        const now = performance.now();
+        if (now < clickFlapUntil) return;
+
+        const dx = lastFlapX === null ? 999 : (e.clientX - lastFlapX);
+        const dy = lastFlapY === null ? 999 : (e.clientY - lastFlapY);
+        const distSq = dx * dx + dy * dy;
+
+        if (now - lastMoveFlapAt >= 170 && distSq >= 256) {
+          moveWingDown = !moveWingDown;
+          imgEl.src = moveWingDown ? meta.downSrc : meta.upSrc;
+          lastMoveFlapAt = now;
+          lastFlapX = e.clientX;
+          lastFlapY = e.clientY;
+        }
       }, { passive: true });
 
       document.addEventListener("pointerdown", (e) => {
@@ -553,6 +601,8 @@ class CodexApp {
           flapTimers.push(setTimeout(() => imgEl.classList.remove("is-quill-tap"), 140));
           return;
         }
+        clickFlapUntil = performance.now() + 340;
+        moveWingDown = false;
         const sequence = [
           [meta.downSrc, 0],
           [meta.upSrc, 65],
@@ -569,6 +619,7 @@ class CodexApp {
       }, { passive: true });
 
       document.addEventListener("mouseleave", () => {
+        resetMoveFlap(true);
         cursorEl.hidden = true;
       });
 
