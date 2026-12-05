@@ -1791,13 +1791,11 @@ class CodexApp {
 
     const onlineCount = users.filter(u => this.isUserOnline(u)).length;
     const bannedCount = users.filter(u => u.banned).length;
-    const suspectCount = users.filter(u => !u.banned && u.suspectReasons?.length > 0).length;
     const activeCount = users.length - bannedCount;
     const statusMap = {
       all: `All (${users.length})`,
       online: `Online (${onlineCount})`,
       active: `Active (${activeCount})`,
-      suspect: `Suspect (${suspectCount})`,
       banned: `Banned (${bannedCount})`
     };
     document.querySelectorAll("#adminStatusPills .admin-status-pill").forEach(pill => {
@@ -2073,8 +2071,6 @@ class CodexApp {
       list = list.filter(u => this.isUserOnline(u));
     } else if (this._adminStatusFilter === "banned") {
       list = list.filter(u => u.banned);
-    } else if (this._adminStatusFilter === "suspect") {
-      list = list.filter(u => !u.banned && u.suspectReasons?.length > 0);
     } else if (this._adminStatusFilter === "active") {
       list = list.filter(u => !u.banned);
     }
@@ -2107,7 +2103,15 @@ class CodexApp {
       return;
     }
 
+    const joinSerialMap = {};
+    [...(this._adminUsersCache || [])]
+      .sort((a, b) => (a.firstLoginMs || a.lastLoginMs || Number.MAX_SAFE_INTEGER) - (b.firstLoginMs || b.lastLoginMs || Number.MAX_SAFE_INTEGER))
+      .forEach((u, idx) => {
+        joinSerialMap[u.uid] = String(idx + 1).padStart(2, "0");
+      });
+
     this.dom.adminUsersList.innerHTML = list.map(u => {
+      const serial = joinSerialMap[u.uid] || "--";
       const name = this.escapeAuthText(u.name);
       const email = this.escapeAuthText(u.email);
       const photo = this.escapeAuthText(u.photoURL);
@@ -2115,7 +2119,6 @@ class CodexApp {
       const device = this.escapeAuthText(u.osBrowser || u.device);
       const currentPage = this.escapeAuthText(u.currentPage || "-");
       const onlineNow = this.isUserOnline(u);
-      const tier = this.getEngagementTier(u);
       const studyStr = this.formatDurationSec(u.studySeconds);
       const avgSessionMin = Math.round(((u.studySeconds || 0) / 60) / Math.max(1, u.loginCount || 1));
       const isAdminRow = u.email.toLowerCase() === this.ADMIN_EMAIL.toLowerCase();
@@ -2143,23 +2146,21 @@ class CodexApp {
           </div>
           <div class="admin-user-meta">
             <div class="admin-user-name-row">
+              <span class="admin-join-serial">${serial}</span>
               <span class="admin-user-name">${name}</span>
-              ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : `<span class="admin-tier-tag ${tier.cls}">${tier.label}</span>`}
+              <span class="admin-meta-chip ${u.institution ? "admin-inst-chip" : "admin-inst-chip-missing"}">${u.institution ? this.escapeAuthText(u.institution) : "No Institution"}</span>
+              ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
               ${onlineNow ? '<span class="admin-online-tag">Online</span>' : ""}
-              ${!u.banned && u.suspectReasons?.length ? '<span class="admin-suspect-tag">Suspect</span>' : ""}
               ${u.banned ? '<span class="admin-banned-tag">Banned</span>' : ""}
             </div>
             <div class="admin-user-email">${email}</div>
             <div class="admin-user-tags">
               ${onlineNow && currentPage !== "-" ? `<span class="admin-meta-chip admin-reading-chip">On: ${currentPage}</span>` : ""}
-              <span class="admin-meta-chip ${u.institution ? "admin-inst-chip" : "admin-inst-chip-missing"}">${u.institution ? this.escapeAuthText(u.institution) : "No Institution"}</span>
               ${u.banReason ? `<span class="admin-meta-chip admin-suspect-chip">${this.escapeAuthText(u.banReason)}</span>` : ""}
-              ${(u.suspectReasons || []).map(r => `<span class="admin-meta-chip admin-suspect-chip">${this.escapeAuthText(r)}</span>`).join("")}
               <span class="admin-meta-chip">${course}</span>
               <span class="admin-meta-chip">${device}</span>
               ${u.location ? `<span class="admin-meta-chip">${this.escapeAuthText(u.location)}</span>` : ""}
               ${u.referrer && u.referrer !== "Direct" ? `<span class="admin-meta-chip">Via ${this.escapeAuthText(u.referrer)}</span>` : ""}
-              ${u.studyPeriod ? `<span class="admin-meta-chip">${this.escapeAuthText(u.studyPeriod)}</span>` : ""}
               <span class="admin-meta-chip">Study: ${studyStr} (~${avgSessionMin}m/visit)</span>
               <span class="admin-meta-chip">${u.solutionsViewed || 0} sols</span>
               ${u.lastQuestion ? `<span class="admin-meta-chip">Last Q: ${this.escapeAuthText(u.lastQuestion)}</span>` : ""}
