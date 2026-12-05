@@ -630,11 +630,46 @@ class CodexApp {
         }
       }, { passive: true });
 
+      const spawnClickFx = (x, y, key) => {
+        if (!document.body) return;
+        const active = document.querySelectorAll(".cursor-click-fx");
+        if (active.length >= 6) active[0].remove();
+        const fx = document.createElement("span");
+        fx.className = `cursor-click-fx is-${key}`;
+        fx.style.left = `${x}px`;
+        fx.style.top = `${y}px`;
+        if (key === "quill") {
+          const ring = document.createElement("i");
+          ring.className = "cursor-ink-ring";
+          fx.appendChild(ring);
+          const drops = [[-9, -11], [11, -7], [5, 10]];
+          drops.forEach(([dx, dy], idx) => {
+            const dot = document.createElement("i");
+            dot.className = `cursor-fx-mote mote-${idx}`;
+            dot.style.setProperty("--dx", `${dx}px`);
+            dot.style.setProperty("--dy", `${dy}px`);
+            fx.appendChild(dot);
+          });
+        } else {
+          const offsets = [[-13, -12], [14, -10], [-11, 12], [12, 11]];
+          offsets.forEach(([dx, dy], idx) => {
+            const dot = document.createElement("i");
+            dot.className = `cursor-fx-mote mote-${idx}`;
+            dot.style.setProperty("--dx", `${dx}px`);
+            dot.style.setProperty("--dy", `${dy}px`);
+            fx.appendChild(dot);
+          });
+        }
+        document.body.appendChild(fx);
+        setTimeout(() => fx.remove(), 460);
+      };
+
       document.addEventListener("pointerdown", (e) => {
         if (e.pointerType && e.pointerType !== "mouse") return;
         const meta = this._activeCursorMeta || catalog.bird;
         if (cursorEl.hidden || meta.key === "default" || meta.clickType === "none") return;
         clearFlaps();
+        spawnClickFx(e.clientX, e.clientY, meta.key);
         if (meta.clickType === "quill") {
           imgEl.classList.remove("is-quill-tap");
           void imgEl.offsetWidth;
