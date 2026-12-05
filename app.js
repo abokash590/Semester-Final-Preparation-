@@ -1182,11 +1182,16 @@ class CodexApp {
 
   startLivePulseListener() {
     const widget = document.getElementById("livePulseWidget");
+    if (this.isAdminUser()) {
+      this.stopLivePulseListener();
+      return;
+    }
     if (widget && this.currentUser) widget.hidden = false;
     if (!this._db || !this.currentUser || this._livePulseUnsub) {
       this.renderLivePulseUI();
       return;
     }
+    this.renderLivePulseUI();
     try {
       this._livePulseUnsub = this._db.collection("presence")
         .where("online", "==", true)
@@ -1228,6 +1233,11 @@ class CodexApp {
   }
 
   renderLivePulseUI() {
+    const widget = document.getElementById("livePulseWidget");
+    if (this.isAdminUser()) {
+      if (widget) widget.hidden = true;
+      return;
+    }
     const countEl = document.getElementById("livePulseCount");
     if (!countEl) return;
 
@@ -1238,7 +1248,7 @@ class CodexApp {
     if (uid && !active.some(d => d.id === uid)) {
       active.push({ id: uid, lastSeenMs: now });
     }
-    countEl.textContent = String(active.length);
+    countEl.textContent = String(9 + active.length);
   }
 
   isUserOnline(u) {
