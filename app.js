@@ -1251,6 +1251,30 @@ class CodexApp {
     countEl.textContent = String(9 + active.length);
   }
 
+  syncAdminOnlineToPresence() {
+    if (!this._db || !this.isAdminUser()) return;
+    if (!this._adminSyncedPresenceMap) this._adminSyncedPresenceMap = {};
+    const users = Array.isArray(this._adminUsersCache) ? this._adminUsersCache : [];
+    users.forEach((u) => {
+      if (!u.uid) return;
+      const online = this.isUserOnline(u);
+      if (online) {
+        if (this._adminSyncedPresenceMap[u.uid] === u.lastHeartbeatMs) return;
+        this._adminSyncedPresenceMap[u.uid] = u.lastHeartbeatMs;
+        this._db.collection("presence").doc(u.uid).set({
+          online: true,
+          lastSeen: firebase.firestore.Timestamp.fromMillis(u.lastHeartbeatMs)
+        }, { merge: true }).catch(() => { });
+      } else if (this._adminSyncedPresenceMap[u.uid]) {
+        delete this._adminSyncedPresenceMap[u.uid];
+        this._db.collection("presence").doc(u.uid).set({
+          online: false,
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(() => { });
+      }
+    });
+  }
+
   isUserOnline(u) {
     if (!u || !u.isOnline || !u.lastHeartbeatMs) return false;
     return (Date.now() - u.lastHeartbeatMs) <= 95000;
@@ -2061,6 +2085,7 @@ class CodexApp {
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
       this.renderAdminChatThreadsList();
+      this.syncAdminOnlineToPresence();
     }, (err) => {
       console.error("Admin users fetch error:", err);
       this.dom.adminUsersList.innerHTML = `<p class="admin-error-text">Could not load users (${this.escapeAuthText(err?.code || "error")}). Make sure Firestore Rules allow read for ${this.escapeAuthText(this.ADMIN_EMAIL)}.</p>`;
@@ -2071,6 +2096,7 @@ class CodexApp {
         this.renderAdminDashboardStats();
         this.renderAdminUsersList();
         this.renderAdminChatThreadsList();
+        this.syncAdminOnlineToPresence();
       }
     }, 15000);
 
