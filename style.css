@@ -6600,19 +6600,19 @@ body.has-bird-cursor [contenteditable="true"] {
   top: 8px;
   right: 4px;
   bottom: 8px;
-  width: 8px;
+  width: 6px;
   border-radius: 999px;
-  background: rgba(16, 69, 53, 0.08);
+  background: transparent;
   z-index: 9000;
-  opacity: 0.88;
-  transition: width 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+  opacity: 0.78;
+  transition: width 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 
 .codex-scrollbar:hover,
 .codex-scrollbar.is-dragging {
-  width: 10px;
+  width: 8px;
   opacity: 1;
-  background: rgba(16, 69, 53, 0.14);
+  background: rgba(16, 69, 53, 0.07);
 }
 
 .codex-scrollbar[hidden] {
@@ -6626,9 +6626,9 @@ body.has-bird-cursor [contenteditable="true"] {
   width: 100%;
   min-height: 36px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #104535 0%, #16a34a 35%, #c8d94d 68%, #104535 100%);
-  background-size: 100% 300%;
-  animation: codexScrollbarFlow 3.6s linear infinite;
+  background: linear-gradient(180deg, #104535 0%, #1c6b52 35%, #34a87d 50%, #1c6b52 65%, #104535 100%);
+  background-size: 100% 260%;
+  animation: codexScrollbarFlow 5.5s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -6636,8 +6636,11 @@ body.has-bird-cursor [contenteditable="true"] {
   0% {
     background-position: 0% 0%;
   }
+  50% {
+    background-position: 0% 100%;
+  }
   100% {
-    background-position: 0% 300%;
+    background-position: 0% 0%;
   }
 }
 
