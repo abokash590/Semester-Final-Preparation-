@@ -137,7 +137,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Core App Stylesheet (Mobile-First, System Fonts) -->
-  <link rel="stylesheet" href="style.css?v=20261205_2305">
+  <link rel="stylesheet" href="style.css?v=20261205_2310">
 </head>
 
 <body class="is-home-view">
@@ -734,29 +734,13 @@
     </button>
   </div>
 
-  <!-- Live Study Pulse Pill & Breakdown Popover -->
-  <div class="live-pulse-widget" id="livePulseWidget" hidden>
-    <div class="live-pulse-popover" id="livePulsePopover" hidden role="region" aria-label="Live Studying Breakdown">
-      <div class="live-pulse-popover-head">
-        <span class="live-pulse-popover-title">
-          <span class="live-pulse-dot" aria-hidden="true"></span>
-          Studying Live Now
-        </span>
-        <span class="live-pulse-total-badge" id="livePulseTotalBadge">1</span>
-      </div>
-      <div class="live-pulse-section" id="livePulseCoursesWrap">
-        <div class="live-pulse-section-label">By Course</div>
-        <div class="live-pulse-chips" id="livePulseCourses"></div>
-      </div>
-    </div>
-    <button type="button" class="live-pulse-pill" id="livePulsePill" onclick="app.toggleLivePulsePopover()" aria-expanded="false" aria-controls="livePulsePopover" title="See who is studying live">
+  <!-- Live Study Count Pill -->
+  <div class="live-pulse-widget" id="livePulseWidget" hidden aria-live="polite">
+    <div class="live-pulse-pill" id="livePulsePill">
       <span class="live-pulse-dot" aria-hidden="true"></span>
       <span class="live-pulse-count" id="livePulseCount">1</span>
       <span class="live-pulse-label">Live</span>
-      <svg class="live-pulse-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="18 15 12 9 6 15"></polyline>
-      </svg>
-    </button>
+    </div>
   </div>
 
   <!-- Zero-Lag Emerald Hummingbird Cursor -->
@@ -778,7 +762,7 @@
   <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script defer src="app.js?v=20261205_2305"></script>
+  <script defer src="app.js?v=20261205_2310"></script>
 </body>
 
 </html>
