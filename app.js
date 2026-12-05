@@ -2139,14 +2139,16 @@ class CodexApp {
           ? `<button type="button" class="admin-unban-btn" onclick="app.toggleBanUser('${safeUid}', false)">Unban</button>`
           : (isProtectedRow ? "" : `<button type="button" class="admin-ban-btn" onclick="app.toggleBanUser('${safeUid}', true)">Ban</button>`)}`;
       return `
-        <div class="admin-user-row${u.banned ? " is-banned-row" : (onlineNow ? " is-online-row" : "")}">
-          <div class="admin-avatar-wrap">
-            <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="38" height="38">
-            ${onlineNow ? '<span class="admin-avatar-online-dot" title="Tab currently open"></span>' : ""}
+        <div class="admin-user-row${u.banned ? " is-banned-row" : (isAdminRow ? " is-admin-row" : "")}${onlineNow ? " is-online-row" : ""}">
+          <div class="admin-user-lead">
+            <span class="admin-join-serial" title="Join Serial #${serial}">${serial}</span>
+            <div class="admin-avatar-wrap">
+              <img src="${photo}" alt="${name}" class="admin-user-avatar" referrerpolicy="no-referrer" width="40" height="40">
+              ${onlineNow ? '<span class="admin-avatar-online-dot" title="Tab currently open"></span>' : ""}
+            </div>
           </div>
           <div class="admin-user-meta">
             <div class="admin-user-name-row">
-              <span class="admin-join-serial">${serial}</span>
               <span class="admin-user-name">${name}</span>
               <span class="admin-meta-chip ${u.institution ? "admin-inst-chip" : "admin-inst-chip-missing"}">${u.institution ? this.escapeAuthText(u.institution) : "No Institution"}</span>
               ${isAdminRow ? '<span class="admin-role-tag">Admin</span>' : ""}
