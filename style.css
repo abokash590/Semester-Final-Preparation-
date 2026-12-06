@@ -5565,6 +5565,8 @@ html.direct-course-route #appLayout[hidden] {
 }
 
 .user-chat-fab {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -5582,18 +5584,72 @@ html.direct-course-route #appLayout[hidden] {
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
+.user-chat-fab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(16, 69, 53, 0.07) 42%, rgba(200, 217, 77, 0.24) 52%, transparent 100%);
+  pointer-events: none;
+  animation: chatFabSheen 8s ease-in-out infinite;
+}
+
 .user-chat-fab-avatar {
   width: 28px;
   height: 28px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+  transform-origin: center bottom;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .user-chat-fab:hover {
   background: #f8faf9;
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(16, 69, 53, 0.2);
+}
+
+.user-chat-fab:hover .user-chat-fab-avatar,
+.user-chat-fab:focus-visible .user-chat-fab-avatar {
+  animation: chatAvatarPoke 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes chatAvatarPoke {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  22% {
+    transform: scale(1.14) rotate(-11deg);
+  }
+  48% {
+    transform: scale(1.14) rotate(9deg);
+  }
+  72% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(0deg);
+  }
+}
+
+@keyframes chatFabSheen {
+  0%, 82% {
+    left: -120%;
+  }
+  96%, 100% {
+    left: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-chat-fab::after,
+  .user-chat-fab:hover .user-chat-fab-avatar,
+  .user-chat-fab:focus-visible .user-chat-fab-avatar {
+    animation: none;
+  }
 }
 
 .user-chat-unread {
