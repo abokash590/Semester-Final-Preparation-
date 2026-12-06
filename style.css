@@ -2192,6 +2192,12 @@ body.is-home-view .app-header,
   margin: var(--space-md) 0 var(--space-sm) 0;
 }
 
+@media (min-width: 900px) {
+  .term-test-college-pills-bar {
+    display: none;
+  }
+}
+
 .term-college-pill {
   font-family: var(--font-sans);
   padding: 6px 14px;
