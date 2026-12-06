@@ -1132,6 +1132,9 @@ class CodexApp {
       } else {
         this._lastStudyBeatAt = 0;
       }
+      if (isOnline) {
+        this._lastBeatSentLocalMs = Date.now();
+      }
       await this._db.collection("users").doc(this.currentUser.uid).set(payload, { merge: true });
       this._db.collection("presence").doc(this.currentUser.uid).set({
         online: Boolean(isOnline),
@@ -1243,7 +1246,7 @@ class CodexApp {
 
     const now = Date.now();
     const docs = Array.isArray(this._livePresenceDocs) ? this._livePresenceDocs : [];
-    const active = docs.filter(d => (now - (d.lastSeenMs || 0)) <= 95000);
+    const active = docs.filter(d => (now - (d.lastSeenMs || 0)) <= 135000);
     const uid = this.currentUser?.uid;
     if (uid && !active.some(d => d.id === uid)) {
       active.push({ id: uid, lastSeenMs: now });
@@ -1276,8 +1279,11 @@ class CodexApp {
   }
 
   isUserOnline(u) {
-    if (!u || !u.isOnline || !u.lastHeartbeatMs) return false;
-    return (Date.now() - u.lastHeartbeatMs) <= 95000;
+    if (!u) return false;
+    if (this.currentUser && u.uid === this.currentUser.uid && !u.banned) return true;
+    if (!u.isOnline || !u.lastHeartbeatMs) return false;
+    const serverNow = Date.now() + (this._serverTimeOffsetMs || 0);
+    return (serverNow - u.lastHeartbeatMs) <= 135000;
   }
 
   escapeAuthText(str) {
@@ -2082,6 +2088,19 @@ class CodexApp {
         });
       });
 
+      this._adminUsersCache.forEach((u) => {
+        if (
+          this.currentUser &&
+          u.uid === this.currentUser.uid &&
+          u.isOnline &&
+          u.lastHeartbeatMs > 0 &&
+          this._lastBeatSentLocalMs &&
+          (Date.now() - this._lastBeatSentLocalMs) < 20000
+        ) {
+          this._serverTimeOffsetMs = u.lastHeartbeatMs - this._lastBeatSentLocalMs;
+        }
+      });
+
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
       this.renderAdminChatThreadsList();
@@ -2093,7 +2112,20 @@ class CodexApp {
 
     this._onlineTickTimer = setInterval(() => {
       if (this.dom.adminDashboardSection && !this.dom.adminDashboardSection.hidden) {
-        this.renderAdminDashboardStats();
+        this._adminUsersCache.forEach((u) => {
+        if (
+          this.currentUser &&
+          u.uid === this.currentUser.uid &&
+          u.isOnline &&
+          u.lastHeartbeatMs > 0 &&
+          this._lastBeatSentLocalMs &&
+          (Date.now() - this._lastBeatSentLocalMs) < 20000
+        ) {
+          this._serverTimeOffsetMs = u.lastHeartbeatMs - this._lastBeatSentLocalMs;
+        }
+      });
+
+      this.renderAdminDashboardStats();
         this.renderAdminUsersList();
         this.renderAdminChatThreadsList();
         this.syncAdminOnlineToPresence();
@@ -2420,6 +2452,19 @@ class CodexApp {
       });
       const target = this._adminUsersCache.find(u => u.uid === uid);
       if (target) target.institution = "";
+      this._adminUsersCache.forEach((u) => {
+        if (
+          this.currentUser &&
+          u.uid === this.currentUser.uid &&
+          u.isOnline &&
+          u.lastHeartbeatMs > 0 &&
+          this._lastBeatSentLocalMs &&
+          (Date.now() - this._lastBeatSentLocalMs) < 20000
+        ) {
+          this._serverTimeOffsetMs = u.lastHeartbeatMs - this._lastBeatSentLocalMs;
+        }
+      });
+
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
     } catch (err) {
@@ -2444,6 +2489,19 @@ class CodexApp {
         target.banned = Boolean(shouldBan);
         if (!shouldBan) target.banReason = "";
       }
+      this._adminUsersCache.forEach((u) => {
+        if (
+          this.currentUser &&
+          u.uid === this.currentUser.uid &&
+          u.isOnline &&
+          u.lastHeartbeatMs > 0 &&
+          this._lastBeatSentLocalMs &&
+          (Date.now() - this._lastBeatSentLocalMs) < 20000
+        ) {
+          this._serverTimeOffsetMs = u.lastHeartbeatMs - this._lastBeatSentLocalMs;
+        }
+      });
+
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
     } catch (err) {
