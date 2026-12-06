@@ -3986,6 +3986,10 @@ class CodexApp {
     if (this.qCardObserver) {
       this.qCardObserver.disconnect();
     }
+    if (this.termCollegeObserver) {
+      this.termCollegeObserver.disconnect();
+      this.termCollegeObserver = null;
+    }
 
     const sections = document.querySelectorAll(".year-section-wrapper");
     if (sections.length === 0) return;
@@ -4003,6 +4007,37 @@ class CodexApp {
     });
 
     sections.forEach(sec => this.scrollspyObserver.observe(sec));
+
+    if (!this._termCollegeScrollBound) {
+      this._termCollegeScrollBound = true;
+      let collegeRaf = false;
+      window.addEventListener("scroll", () => {
+        if (collegeRaf) return;
+        collegeRaf = true;
+        requestAnimationFrame(() => {
+          collegeRaf = false;
+          if (this._collegeScrollLockUntil && Date.now() < this._collegeScrollLockUntil) return;
+          const termSec = document.getElementById("year-section-term-test");
+          if (!termSec) return;
+          const secRect = termSec.getBoundingClientRect();
+          if (secRect.bottom < 100 || secRect.top > window.innerHeight * 0.55) return;
+
+          const groups = document.querySelectorAll(".term-college-group");
+          if (!groups.length) return;
+          const triggerY = Math.min(260, window.innerHeight * 0.35);
+          let matched = null;
+          groups.forEach((g) => {
+            const r = g.getBoundingClientRect();
+            if (r.top <= triggerY && r.bottom >= 90) {
+              matched = g.dataset.college;
+            }
+          });
+          if (matched && matched !== this.activeTermCollege) {
+            this.setActiveTermCollegeUI(matched);
+          }
+        });
+      }, { passive: true });
+    }
 
     // Question card observer: Focuses strictly on the card occupying the primary reading zone (12%-65% from top)
     const cards = document.querySelectorAll(".question-set-card");
@@ -4045,84 +4080,103 @@ class CodexApp {
     });
   }
 
-  renderTermTestCards(college) {
+  setActiveTermCollegeUI(college) {
+    this.activeTermCollege = college;
+    this.renderScrollspyNav();
+    this.setActiveScrollspyYear("term-test");
+    document.querySelectorAll(".term-college-pill").forEach(pill => {
+      pill.classList.toggle("active", pill.innerText.trim() === college);
+    });
+  }
+
+  renderTermTestCards() {
     const container = document.getElementById("termTestCardsContainer");
     if (!container) return;
     container.innerHTML = "";
 
     const list = this.rawQuestions || [];
-    const termQuestions = list.filter(q => q.exam === "term" && (q.college === college || (!q.college && college === "MEC")));
     const courseTitle = this.activeCourse ? `${this.activeCourse.code}: ${this.activeCourse.name}` : "Core Course";
+    const colleges = ["MEC", "FEC", "NITER", "ShEC", "SIMT"];
 
-    if (termQuestions.length > 0) {
-      const listEl = document.createElement("div");
-      listEl.className = "year-cards-list term-cards-list";
-      termQuestions.forEach(q => {
-        const card = this.createQuestionCard(q);
-        listEl.appendChild(card);
-      });
-      container.appendChild(listEl);
+    colleges.forEach((college) => {
+      const groupEl = document.createElement("div");
+      groupEl.className = "term-college-group";
+      groupEl.id = `term-college-${college}`;
+      groupEl.dataset.college = college;
 
-      // Render math and diagrams on newly injected cards
-      listEl.querySelectorAll(".question-set-card").forEach(card => {
-        if (card.innerHTML.includes("$") || card.innerHTML.includes("\\(") || card.innerHTML.includes("\\[")) {
-          this.renderMathOnContainer(card);
-        }
-        if (card.querySelector(".mermaid-raw-source")) {
-          this.renderDiagramsOnContainer(card);
-        }
-      });
+      const termQuestions = list.filter(q => q.exam === "term" && (q.college === college || (!q.college && college === "MEC")));
+      const headerEl = document.createElement("div");
+      headerEl.className = "term-college-group-header";
+      headerEl.innerHTML = `
+        <span class="term-college-group-badge">${college}</span>
+        <span class="term-college-group-meta">${termQuestions.length > 0 ? `${termQuestions.length} Question Set${termQuestions.length > 1 ? "s" : ""}` : "Placeholder"}</span>
+      `;
+      groupEl.appendChild(headerEl);
 
-      // Re-observe cards for scrollspy active-q indicator
-      if (this.qCardObserver) {
-        listEl.querySelectorAll(".question-set-card").forEach(card => {
-          this.qCardObserver.observe(card);
+      if (termQuestions.length > 0) {
+        const listEl = document.createElement("div");
+        listEl.className = "year-cards-list term-cards-list";
+        termQuestions.forEach(q => {
+          const card = this.createQuestionCard(q);
+          listEl.appendChild(card);
         });
+        groupEl.appendChild(listEl);
+
+        listEl.querySelectorAll(".question-set-card").forEach(card => {
+          if (card.innerHTML.includes("$") || card.innerHTML.includes("\\(") || card.innerHTML.includes("\\[")) {
+            this.renderMathOnContainer(card);
+          }
+          if (card.querySelector(".mermaid-raw-source")) {
+            this.renderDiagramsOnContainer(card);
+          }
+        });
+
+        if (this.qCardObserver) {
+          listEl.querySelectorAll(".question-set-card").forEach(card => {
+            this.qCardObserver.observe(card);
+          });
+        }
+      } else {
+        const emptyWrap = document.createElement("div");
+        emptyWrap.innerHTML = `
+          <div class="term-test-placeholder-card reveal-on-scroll">
+            <div style="width:44px; height:44px; border-radius:12px; background:rgba(16,69,53,0.08); display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:#104535;" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                <path d="M9 12h6"/>
+                <path d="M9 16h6"/>
+              </svg>
+            </div>
+            <h3 style="margin:0 0 6px 0; font-size:var(--text-base); color:var(--text-primary); font-weight:800;">
+              ${college} Term Test Examination
+            </h3>
+            <p style="margin:0; font-size:var(--text-sm); color:var(--text-muted); line-height:1.5; max-width:580px; margin-left:auto; margin-right:auto;">
+              Term Test questions for <strong>${courseTitle}</strong> for <em>${college}</em> will be added here.
+            </p>
+          </div>
+        `;
+        groupEl.appendChild(emptyWrap.firstElementChild);
       }
 
-      this.initScrollReveal();
-    } else {
-      container.innerHTML = `
-        <div class="term-test-placeholder-card reveal-on-scroll">
-          <div style="width:48px; height:48px; border-radius:12px; background:rgba(16,69,53,0.08); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto; color:#104535;" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
-              <path d="M9 12h6"/>
-              <path d="M9 16h6"/>
-            </svg>
-          </div>
-          <h3 id="termTestHeading" style="margin:0 0 8px 0; font-size:var(--text-base); color:var(--text-primary); font-weight:800;">
-            ${college} Term Test Examination
-          </h3>
-          <p style="margin:0 0 12px 0; font-size:var(--text-sm); color:var(--text-muted); line-height:1.6; max-width:620px; margin-left:auto; margin-right:auto;">
-            Term Test questions for <strong>${courseTitle}</strong> for <em>${college}</em> will be added here.
-          </p>
-          <span style="display:inline-flex; align-items:center; gap:6px; font-size:var(--text-xs); font-weight:700; color:#104535; background:rgba(16,69,53,0.08); padding:5px 14px; border-radius:var(--radius-pill);">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            Questions Ready for Upload
-          </span>
-        </div>
-      `;
-    }
+      container.appendChild(groupEl);
+    });
+
+    this.initScrollReveal();
   }
 
   selectTermTestCollege(college) {
-    this.activeTermCollege = college;
+    this._collegeScrollLockUntil = Date.now() + 750;
+    this.setActiveTermCollegeUI(college);
 
-    // Re-render left rail scrollspy navigation so the active college's subthread expands
-    this.renderScrollspyNav();
-    document.querySelectorAll(".scrollspy-item").forEach(item => {
-      item.classList.toggle("active", item.dataset.year === "term-test");
-    });
-
-    // Update main section pills
-    document.querySelectorAll(".term-college-pill").forEach(pill => {
-      pill.classList.toggle("active", pill.innerText.trim() === college);
-    });
-
-    this.renderTermTestCards(college);
-    this.scrollToSection("term-test");
+    const targetEl = document.getElementById(`term-college-${college}`);
+    if (targetEl) {
+      const yOffset = -85;
+      const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    } else {
+      this.scrollToSection("term-test");
+    }
   }
 
   scrollToSection(sectionId) {

@@ -2198,6 +2198,43 @@ body.is-home-view .app-header,
   }
 }
 
+.term-college-group {
+  margin-top: var(--space-lg);
+}
+
+.term-college-group:first-child {
+  margin-top: var(--space-sm);
+}
+
+.term-college-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: var(--space-sm);
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.term-college-group-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #104535;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.term-college-group-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 .term-college-pill {
   font-family: var(--font-sans);
   padding: 6px 14px;
