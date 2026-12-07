@@ -1113,6 +1113,10 @@ class CodexApp {
 
   async sendPresenceHeartbeat(isOnline = true) {
     if (!this._db || !this.currentUser) return;
+    const now = Date.now();
+    if (isOnline && this._lastBeatSentLocalMs && (now - this._lastBeatSentLocalMs) < 30000) {
+      return;
+    }
     try {
       const payload = {
         isOnline: Boolean(isOnline),
@@ -1121,9 +1125,8 @@ class CodexApp {
         lastHeartbeat: firebase.firestore.FieldValue.serverTimestamp()
       };
       if (isOnline && document.visibilityState === "visible") {
-        const now = Date.now();
         if (this._lastStudyBeatAt > 0) {
-          const elapsedSec = Math.min(60, Math.round((now - this._lastStudyBeatAt) / 1000));
+          const elapsedSec = Math.min(180, Math.round((now - this._lastStudyBeatAt) / 1000));
           if (elapsedSec >= 10) {
             payload.studySeconds = firebase.firestore.FieldValue.increment(elapsedSec);
           }
@@ -1132,14 +1135,13 @@ class CodexApp {
       } else {
         this._lastStudyBeatAt = 0;
       }
-      if (isOnline) {
-        this._lastBeatSentLocalMs = Date.now();
-      }
+      this._lastBeatSentLocalMs = isOnline ? now : 0;
       await this._db.collection("users").doc(this.currentUser.uid).set(payload, { merge: true });
       this._db.collection("presence").doc(this.currentUser.uid).set({
         online: Boolean(isOnline),
-        course: this.getCurrentPageLabel(),
-        lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        lastSeen: isOnline
+          ? firebase.firestore.FieldValue.serverTimestamp()
+          : firebase.firestore.Timestamp.fromMillis(0)
       }, { merge: true }).catch(() => { });
     } catch { }
   }
@@ -1152,10 +1154,10 @@ class CodexApp {
     this.sendPresenceHeartbeat(true);
     this.startLivePulseListener();
     this._presenceTimer = setInterval(() => {
-      if (this.currentUser) {
+      if (this.currentUser && document.visibilityState === "visible") {
         this.sendPresenceHeartbeat(true);
       }
-    }, 40000);
+    }, 120000);
 
     if (!this._presenceListenersBound) {
       this._presenceListenersBound = true;
@@ -1190,47 +1192,44 @@ class CodexApp {
       return;
     }
     if (widget && this.currentUser) widget.hidden = false;
-    if (!this._db || !this.currentUser || this._livePulseUnsub) {
-      this.renderLivePulseUI();
-      return;
+    this.renderLivePulseUI();
+    if (!this._db || !this.currentUser) return;
+    if (this._livePulseRefreshTimer) return;
+
+    this.fetchLivePulseCount();
+    this._livePulseRefreshTimer = setInterval(() => {
+      if (this.currentUser && document.visibilityState === "visible") {
+        this.fetchLivePulseCount();
+      }
+    }, 90000);
+  }
+
+  async fetchLivePulseCount() {
+    if (!this._db || !this.currentUser || this.isAdminUser()) return;
+    try {
+      const cutoff = firebase.firestore.Timestamp.fromMillis(Date.now() - 270000);
+      const q = this._db.collection("presence").where("lastSeen", ">=", cutoff);
+      let count = 1;
+      if (typeof q.count === "function") {
+        const snap = await q.count().get();
+        count = Number(snap?.data?.()?.count ?? 1);
+      } else {
+        const snap = await q.get();
+        count = Number(snap?.size ?? 1);
+      }
+      this._livePresenceCount = Math.max(1, count);
+    } catch {
+      this._livePresenceCount = Math.max(1, this._livePresenceCount || 1);
     }
     this.renderLivePulseUI();
-    try {
-      this._livePulseUnsub = this._db.collection("presence")
-        .where("online", "==", true)
-        .onSnapshot((snap) => {
-          const docs = [];
-          snap.forEach((doc) => {
-            const d = doc.data() || {};
-            docs.push({
-              id: doc.id,
-              lastSeenMs: d.lastSeen?.toMillis ? d.lastSeen.toMillis() : Date.now()
-            });
-          });
-          this._livePresenceDocs = docs;
-          this.renderLivePulseUI();
-        }, () => {
-          this._livePresenceDocs = [];
-          this.renderLivePulseUI();
-        });
-      if (!this._livePulseRefreshTimer) {
-        this._livePulseRefreshTimer = setInterval(() => this.renderLivePulseUI(), 15000);
-      }
-    } catch {
-      this.renderLivePulseUI();
-    }
   }
 
   stopLivePulseListener() {
-    if (this._livePulseUnsub) {
-      try { this._livePulseUnsub(); } catch { }
-      this._livePulseUnsub = null;
-    }
     if (this._livePulseRefreshTimer) {
       clearInterval(this._livePulseRefreshTimer);
       this._livePulseRefreshTimer = null;
     }
-    this._livePresenceDocs = [];
+    this._livePresenceCount = 1;
     const widget = document.getElementById("livePulseWidget");
     if (widget) widget.hidden = true;
   }
@@ -1244,38 +1243,8 @@ class CodexApp {
     const countEl = document.getElementById("livePulseCount");
     if (!countEl) return;
 
-    const now = Date.now();
-    const docs = Array.isArray(this._livePresenceDocs) ? this._livePresenceDocs : [];
-    const active = docs.filter(d => (now - (d.lastSeenMs || 0)) <= 135000);
-    const uid = this.currentUser?.uid;
-    if (uid && !active.some(d => d.id === uid)) {
-      active.push({ id: uid, lastSeenMs: now });
-    }
-    countEl.textContent = String(9 + active.length);
-  }
-
-  syncAdminOnlineToPresence() {
-    if (!this._db || !this.isAdminUser()) return;
-    if (!this._adminSyncedPresenceMap) this._adminSyncedPresenceMap = {};
-    const users = Array.isArray(this._adminUsersCache) ? this._adminUsersCache : [];
-    users.forEach((u) => {
-      if (!u.uid) return;
-      const online = this.isUserOnline(u);
-      if (online) {
-        if (this._adminSyncedPresenceMap[u.uid] === u.lastHeartbeatMs) return;
-        this._adminSyncedPresenceMap[u.uid] = u.lastHeartbeatMs;
-        this._db.collection("presence").doc(u.uid).set({
-          online: true,
-          lastSeen: firebase.firestore.Timestamp.fromMillis(u.lastHeartbeatMs)
-        }, { merge: true }).catch(() => { });
-      } else if (this._adminSyncedPresenceMap[u.uid]) {
-        delete this._adminSyncedPresenceMap[u.uid];
-        this._db.collection("presence").doc(u.uid).set({
-          online: false,
-          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true }).catch(() => { });
-      }
-    });
+    const liveTotal = Math.max(1, Number(this._livePresenceCount || 1));
+    countEl.textContent = String(9 + liveTotal);
   }
 
   isUserOnline(u) {
@@ -1283,7 +1252,7 @@ class CodexApp {
     if (this.currentUser && u.uid === this.currentUser.uid && !u.banned) return true;
     if (!u.isOnline || !u.lastHeartbeatMs) return false;
     const serverNow = Date.now() + (this._serverTimeOffsetMs || 0);
-    return (serverNow - u.lastHeartbeatMs) <= 135000;
+    return (serverNow - u.lastHeartbeatMs) <= 270000;
   }
 
   escapeAuthText(str) {
@@ -2104,7 +2073,6 @@ class CodexApp {
       this.renderAdminDashboardStats();
       this.renderAdminUsersList();
       this.renderAdminChatThreadsList();
-      this.syncAdminOnlineToPresence();
     }, (err) => {
       console.error("Admin users fetch error:", err);
       this.dom.adminUsersList.innerHTML = `<p class="admin-error-text">Could not load users (${this.escapeAuthText(err?.code || "error")}). Make sure Firestore Rules allow read for ${this.escapeAuthText(this.ADMIN_EMAIL)}.</p>`;
@@ -2112,25 +2080,11 @@ class CodexApp {
 
     this._onlineTickTimer = setInterval(() => {
       if (this.dom.adminDashboardSection && !this.dom.adminDashboardSection.hidden) {
-        this._adminUsersCache.forEach((u) => {
-        if (
-          this.currentUser &&
-          u.uid === this.currentUser.uid &&
-          u.isOnline &&
-          u.lastHeartbeatMs > 0 &&
-          this._lastBeatSentLocalMs &&
-          (Date.now() - this._lastBeatSentLocalMs) < 20000
-        ) {
-          this._serverTimeOffsetMs = u.lastHeartbeatMs - this._lastBeatSentLocalMs;
-        }
-      });
-
-      this.renderAdminDashboardStats();
+        this.renderAdminDashboardStats();
         this.renderAdminUsersList();
         this.renderAdminChatThreadsList();
-        this.syncAdminOnlineToPresence();
       }
-    }, 15000);
+    }, 30000);
 
     this.subscribeAdminChatThreads();
   }
