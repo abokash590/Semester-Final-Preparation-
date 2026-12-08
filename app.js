@@ -2224,18 +2224,18 @@ class CodexApp {
       ];
       const instBarsHtml = instItems.map(item => {
         const pct = Math.round((item.count / maxInst) * 100);
-        const liveHtml = item.live > 0
-          ? `<span class="admin-inst-live-badge"><span class="admin-inst-live-dot" aria-hidden="true"></span>${item.live} live</span>`
-          : "";
+        const isLive = item.live > 0;
+        const liveHtml = `<span class="admin-inst-live-badge${isLive ? "" : " is-zero"}"><span class="admin-inst-live-num${isLive ? " is-blinking" : ""}">${item.live}</span> live</span>`;
         return `
           <div class="admin-course-bar-item">
             <div class="admin-course-bar-top">
               <span class="admin-course-bar-label">${this.escapeAuthText(item.label)}</span>
-              <span class="admin-course-bar-val admin-inst-bar-val">${liveHtml}<span>${item.count}</span></span>
+              ${liveHtml}
             </div>
             <div class="admin-course-bar-track">
               <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
             </div>
+            <div class="admin-inst-signed-row">${item.count} signed</div>
           </div>`;
       }).join("");
       this.dom.adminInstitutionBreakdown.innerHTML = `
