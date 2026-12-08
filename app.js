@@ -2200,27 +2200,38 @@ class CodexApp {
 
     if (this.dom.adminInstitutionBreakdown) {
       const instCounts = {};
-      this.VALID_INSTITUTIONS.forEach(inst => { instCounts[inst] = 0; });
+      const instLiveCounts = {};
+      this.VALID_INSTITUTIONS.forEach(inst => {
+        instCounts[inst] = 0;
+        instLiveCounts[inst] = 0;
+      });
       let notSetCount = 0;
+      let notSetLiveCount = 0;
       users.forEach(u => {
+        const isLive = this.isUserOnline(u);
         if (u.institution && Object.prototype.hasOwnProperty.call(instCounts, u.institution)) {
           instCounts[u.institution] += 1;
+          if (isLive) instLiveCounts[u.institution] += 1;
         } else {
           notSetCount += 1;
+          if (isLive) notSetLiveCount += 1;
         }
       });
       const maxInst = Math.max(1, ...Object.values(instCounts), notSetCount);
       const instItems = [
-        ...this.VALID_INSTITUTIONS.map(inst => ({ label: inst, count: instCounts[inst] })),
-        ...(notSetCount > 0 ? [{ label: "Not Set", count: notSetCount }] : [])
+        ...this.VALID_INSTITUTIONS.map(inst => ({ label: inst, count: instCounts[inst], live: instLiveCounts[inst] })),
+        ...(notSetCount > 0 ? [{ label: "Not Set", count: notSetCount, live: notSetLiveCount }] : [])
       ];
       const instBarsHtml = instItems.map(item => {
         const pct = Math.round((item.count / maxInst) * 100);
+        const liveHtml = item.live > 0
+          ? `<span class="admin-inst-live-badge"><span class="admin-inst-live-dot" aria-hidden="true"></span>${item.live} live</span>`
+          : "";
         return `
           <div class="admin-course-bar-item">
             <div class="admin-course-bar-top">
               <span class="admin-course-bar-label">${this.escapeAuthText(item.label)}</span>
-              <span class="admin-course-bar-val">${item.count}</span>
+              <span class="admin-course-bar-val admin-inst-bar-val">${liveHtml}<span>${item.count}</span></span>
             </div>
             <div class="admin-course-bar-track">
               <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
