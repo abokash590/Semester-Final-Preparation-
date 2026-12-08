@@ -137,7 +137,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Core App Stylesheet (Mobile-First, System Fonts) -->
-  <link rel="stylesheet" href="style.css?v=20261209_0045">
+  <link rel="stylesheet" href="style.css?v=20261209_0058">
 </head>
 
 <body class="is-home-view">
@@ -734,6 +734,35 @@
     </button>
   </div>
 
+  <!-- Split Study Mode (Side-by-Side Question & Solution) -->
+  <div class="split-study-modal" id="splitStudyModal" hidden role="dialog" aria-modal="true" aria-labelledby="splitStudyTitle" onclick="if (event.target === this) app.closeSplitStudyModal()">
+    <div class="split-study-dialog">
+      <div class="split-study-header">
+        <div class="split-study-title-wrap">
+          <span class="split-study-course-badge" id="splitStudyCourseBadge">COURSE</span>
+          <h2 class="split-study-title" id="splitStudyTitle">Question &amp; Solution</h2>
+        </div>
+        <button type="button" class="split-study-close" onclick="app.closeSplitStudyModal()" aria-label="Close split view" title="Close (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="split-study-body">
+        <section class="split-study-pane split-study-question-pane" aria-label="Question">
+          <div class="split-study-pane-label">Question</div>
+          <div class="split-study-pane-content q-body-text" id="splitStudyQuestionContent"></div>
+        </section>
+        <section class="split-study-pane split-study-solution-pane" aria-label="Solution">
+          <div class="split-study-pane-label">Solution</div>
+          <div class="split-study-pane-content" id="splitStudySolutionContent"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Study Count Pill -->
   <div class="live-pulse-widget" id="livePulseWidget" hidden aria-live="polite">
     <div class="live-pulse-pill" id="livePulsePill">
@@ -762,7 +791,7 @@
   <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script defer src="app.js?v=20261209_0045"></script>
+  <script defer src="app.js?v=20261209_0058"></script>
 </body>
 
 </html>
