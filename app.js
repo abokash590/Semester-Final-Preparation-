@@ -4751,7 +4751,7 @@ class CodexApp {
         <div class="card-title-group">
           <span class="q-label">${q.qno}</span>
         </div>
-        <button type="button" class="split-view-btn" onclick="app.openSplitStudyModal('${q.id}')" title="Open side-by-side Question &amp; Solution view">
+        <button type="button" class="split-view-btn" aria-pressed="false" onclick="app.toggleSplitView('${q.id}', this)" title="Toggle side-by-side Question &amp; Solution on screen">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="12" y1="3" x2="12" y2="21"></line>
@@ -4810,74 +4810,43 @@ class CodexApp {
       } else {
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
       }
-    } else if (anchorBottom && card && bottomBefore !== null) {
-      const bottomAfter = card.getBoundingClientRect().bottom;
-      const delta = bottomAfter - bottomBefore;
-      if (delta !== 0) {
-        window.scrollBy({ top: delta, behavior: "instant" });
+    } else {
+      const parentCard = solEl.closest(".question-set-card");
+      if (parentCard && parentCard.classList.contains("is-split-view")) {
+        parentCard.classList.remove("is-split-view");
+        const splitBtn = parentCard.querySelector(".split-view-btn");
+        if (splitBtn) {
+          splitBtn.classList.remove("is-active");
+          splitBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+      if (anchorBottom && card && bottomBefore !== null) {
+        const bottomAfter = card.getBoundingClientRect().bottom;
+        const delta = bottomAfter - bottomBefore;
+        if (delta !== 0) {
+          window.scrollBy({ top: delta, behavior: "instant" });
+        }
       }
     }
   }
 
-  openSplitStudyModal(qId) {
+  toggleSplitView(qId, btnEl) {
     if (this.currentUser && !this.hasSolutionAccess()) {
       this.openInstitutionGateModal(qId);
       return;
     }
-    const modal = document.getElementById("splitStudyModal");
-    const qContent = document.getElementById("splitStudyQuestionContent");
-    const sContent = document.getElementById("splitStudySolutionContent");
-    const badge = document.getElementById("splitStudyCourseBadge");
-    const titleEl = document.getElementById("splitStudyTitle");
-    if (!modal || !qContent || !sContent) return;
-
-    const qObj = this._questionObjCache?.[qId] || this.rawQuestions?.find(q => q.id === qId);
-    const card = document.querySelector(`.question-card[data-id="${qId}"], .question-set-card[data-id="${qId}"]`);
-    const cardQuestionBody = card?.querySelector(".question-set-body");
-
-    if (badge) badge.textContent = this.activeCourse?.code || "COURSE";
-    if (titleEl) {
-      const yearLabel = qObj?.exam === "term" ? `${qObj.college || "Term Test"}` : (qObj?.year ? `${qObj.year} Final` : "");
-      titleEl.textContent = [qObj?.qno || "Question", yearLabel].filter(Boolean).join(" • ");
+    const cardEl = btnEl?.closest(".question-set-card") || document.querySelector(`.question-set-card[data-id="${qId}"]`);
+    if (!cardEl) return;
+    const isSplit = cardEl.classList.toggle("is-split-view");
+    const splitBtn = btnEl || cardEl.querySelector(".split-view-btn");
+    if (splitBtn) {
+      splitBtn.classList.toggle("is-active", isSplit);
+      splitBtn.setAttribute("aria-pressed", String(isSplit));
     }
-
-    qContent.innerHTML = cardQuestionBody
-      ? cardQuestionBody.innerHTML
-      : this.formatMarkdownText(qObj?.question || "");
-
-    if (this.hasSolutionAccess()) {
-      sContent.innerHTML = this.getResolvedSolutionHtml(qId) || `<p class="split-study-empty">Solution not available yet.</p>`;
-      this.trackSolutionView(qId);
-    } else {
-      sContent.innerHTML = this.getLockedSolutionHtml(qId);
+    const solEl = document.getElementById(`sol-${qId}`);
+    if (isSplit && solEl && !solEl.classList.contains("expanded")) {
+      this.toggleSolution(qId);
     }
-
-    this.renderMathOnContainer(qContent);
-    this.renderDiagramsOnContainer(qContent);
-    this.renderMathOnContainer(sContent);
-    this.renderDiagramsOnContainer(sContent);
-
-    qContent.scrollTop = 0;
-    sContent.scrollTop = 0;
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-
-    if (!this._splitStudyEscBound) {
-      this._splitStudyEscBound = true;
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          const m = document.getElementById("splitStudyModal");
-          if (m && !m.hidden) this.closeSplitStudyModal();
-        }
-      });
-    }
-  }
-
-  closeSplitStudyModal() {
-    const modal = document.getElementById("splitStudyModal");
-    if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
   }
 
   trackSolutionView(qId) {
