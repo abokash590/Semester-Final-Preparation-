@@ -4751,13 +4751,6 @@ class CodexApp {
         <div class="card-title-group">
           <span class="q-label">${q.qno}</span>
         </div>
-        <button type="button" class="split-view-btn" aria-pressed="false" onclick="app.toggleSplitView('${q.id}', this)" title="Toggle side-by-side Question &amp; Solution on screen">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="12" y1="3" x2="12" y2="21"></line>
-          </svg>
-          <span>Split View</span>
-        </button>
       </div>
 
       <!-- Question Set Content: All subquestions (a, b, c, d) and diagrams together -->
@@ -4810,42 +4803,12 @@ class CodexApp {
       } else {
         solEl.innerHTML = this.getLockedSolutionHtml(qId);
       }
-    } else {
-      const parentCard = solEl.closest(".question-set-card");
-      if (parentCard && parentCard.classList.contains("is-split-view")) {
-        parentCard.classList.remove("is-split-view");
-        const splitBtn = parentCard.querySelector(".split-view-btn");
-        if (splitBtn) {
-          splitBtn.classList.remove("is-active");
-          splitBtn.setAttribute("aria-pressed", "false");
-        }
+    } else if (anchorBottom && card && bottomBefore !== null) {
+      const bottomAfter = card.getBoundingClientRect().bottom;
+      const delta = bottomAfter - bottomBefore;
+      if (delta !== 0) {
+        window.scrollBy({ top: delta, behavior: "instant" });
       }
-      if (anchorBottom && card && bottomBefore !== null) {
-        const bottomAfter = card.getBoundingClientRect().bottom;
-        const delta = bottomAfter - bottomBefore;
-        if (delta !== 0) {
-          window.scrollBy({ top: delta, behavior: "instant" });
-        }
-      }
-    }
-  }
-
-  toggleSplitView(qId, btnEl) {
-    if (this.currentUser && !this.hasSolutionAccess()) {
-      this.openInstitutionGateModal(qId);
-      return;
-    }
-    const cardEl = btnEl?.closest(".question-set-card") || document.querySelector(`.question-set-card[data-id="${qId}"]`);
-    if (!cardEl) return;
-    const isSplit = cardEl.classList.toggle("is-split-view");
-    const splitBtn = btnEl || cardEl.querySelector(".split-view-btn");
-    if (splitBtn) {
-      splitBtn.classList.toggle("is-active", isSplit);
-      splitBtn.setAttribute("aria-pressed", String(isSplit));
-    }
-    const solEl = document.getElementById(`sol-${qId}`);
-    if (isSplit && solEl && !solEl.classList.contains("expanded")) {
-      this.toggleSolution(qId);
     }
   }
 
