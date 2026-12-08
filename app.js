@@ -2225,17 +2225,19 @@ class CodexApp {
       const instBarsHtml = instItems.map(item => {
         const pct = Math.round((item.count / maxInst) * 100);
         const isLive = item.live > 0;
-        const liveHtml = `<span class="admin-inst-live-badge${isLive ? "" : " is-zero"}"><span class="admin-inst-live-num${isLive ? " is-blinking" : ""}">${item.live}</span> live</span>`;
+        const liveHtml = isLive
+          ? `<span class="admin-inst-live-tag"><span class="admin-inst-live-num is-blinking">${item.live}</span> live</span>`
+          : "";
         return `
-          <div class="admin-course-bar-item">
-            <div class="admin-course-bar-top">
-              <span class="admin-course-bar-label">${this.escapeAuthText(item.label)}</span>
+          <div class="admin-inst-mini-card${isLive ? " is-live" : ""}">
+            <div class="admin-inst-mini-top">
+              <span class="admin-inst-mini-name">${this.escapeAuthText(item.label)}</span>
               ${liveHtml}
             </div>
-            <div class="admin-course-bar-track">
-              <div class="admin-course-bar-fill" style="width: ${pct}%;"></div>
+            <div class="admin-inst-mini-track">
+              <div class="admin-inst-mini-fill" style="width: ${pct}%;"></div>
             </div>
-            <div class="admin-inst-signed-row">${item.count} signed</div>
+            <div class="admin-inst-mini-foot">${item.count} signed</div>
           </div>`;
       }).join("");
       this.dom.adminInstitutionBreakdown.innerHTML = `

@@ -6944,26 +6944,42 @@ body.has-bird-cursor [contenteditable="true"] {
   }
 }
 
-.admin-inst-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #dcfce7;
-  border: 1px solid #86efac;
-  color: #15803d;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.68rem;
-  font-weight: 800;
-  line-height: 1.35;
+.admin-inst-mini-card {
+  background: #fafcfb;
+  border: 1px solid #e6ece8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.15s ease;
 }
 
-.admin-inst-live-badge.is-zero {
-  background: #f4f4f5;
-  border-color: #e4e4e7;
-  color: #71717a;
-  font-weight: 700;
+.admin-inst-mini-card.is-live {
+  background: #f7fcf9;
+  border-color: #bbf7d0;
+}
+
+.admin-inst-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.admin-inst-mini-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #104535;
+  letter-spacing: 0.02em;
+}
+
+.admin-inst-live-tag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #15803d;
 }
 
 .admin-inst-live-num.is-blinking {
@@ -6980,11 +6996,22 @@ body.has-bird-cursor [contenteditable="true"] {
   }
 }
 
-.admin-inst-signed-row {
-  margin-top: 3px;
+.admin-inst-mini-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e8eeea;
+  overflow: hidden;
+}
+
+.admin-inst-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #104535, #16a34a);
+}
+
+.admin-inst-mini-foot {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 600;
   color: #64748b;
-  text-align: right;
 }
