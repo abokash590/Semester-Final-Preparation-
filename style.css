@@ -5664,30 +5664,39 @@ html.direct-course-route #appLayout[hidden] {
   0% {
     transform: scale(1) rotate(0deg);
   }
+
   22% {
     transform: scale(1.14) rotate(-11deg);
   }
+
   48% {
     transform: scale(1.14) rotate(9deg);
   }
+
   72% {
     transform: scale(1.1) rotate(-6deg);
   }
+
   100% {
     transform: scale(1.08) rotate(0deg);
   }
 }
 
 @keyframes chatFabSheen {
-  0%, 82% {
+
+  0%,
+  82% {
     left: -120%;
   }
-  96%, 100% {
+
+  96%,
+  100% {
     left: 150%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .user-chat-fab::after,
   .user-chat-fab:hover .user-chat-fab-avatar,
   .user-chat-fab:focus-visible .user-chat-fab-avatar {
@@ -6176,6 +6185,7 @@ body.page-unfolding .user-chat-widget {
     opacity: 0;
     transform: translateY(-4px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -6513,177 +6523,6 @@ body.page-unfolding .user-chat-widget {
    ZERO-LAG EMERALD HUMMINGBIRD CURSOR
    ========================================================================== */
 
-body.has-bird-cursor,
-body.has-bird-cursor * {
-  cursor: none !important;
-}
-
-body.has-bird-cursor input[type="text"],
-body.has-bird-cursor input[type="search"],
-body.has-bird-cursor textarea,
-body.has-bird-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-
-.bird-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 44px;
-  height: 44px;
-  pointer-events: none;
-  z-index: 99999;
-  will-change: transform;
-  transform: translate3d(-100px, -100px, 0);
-}
-
-.bird-cursor[hidden] {
-  display: none !important;
-}
-
-.bird-cursor img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-}
-
-
-/* ==========================================================================
-   CURSOR ROTATION & ADMIN CURSOR CONTROL PANEL
-   ========================================================================== */
-
-.bird-cursor img.is-quill-tap {
-  transform: rotate(-16deg) scale(0.9);
-  transition: transform 0.08s ease-out;
-}
-
-.admin-cursor-status-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  border: 1px solid #e4e4e7;
-  background: #ffffff;
-  margin-bottom: 14px;
-}
-
-.admin-cursor-active-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.admin-cursor-preview-thumb {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  padding: 4px;
-  border-radius: 10px;
-  background: #f8faf9;
-  border: 1px solid #cbd5e1;
-}
-
-.admin-cursor-countdown {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #104535;
-  margin-top: 2px;
-}
-
-.admin-cursor-mode-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.admin-cursor-order-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.admin-cursor-item-card {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid #e4e4e7;
-  background: #ffffff;
-}
-
-.admin-cursor-item-card.is-active-cursor {
-  border-color: #104535;
-  background: #f0fdf4;
-}
-
-.admin-cursor-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.admin-cursor-order-num {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #52525b;
-  background: #f4f4f5;
-  border-radius: 8px;
-  padding: 4px 8px;
-}
-
-.admin-cursor-item-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.admin-cursor-mini-btn {
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid #d4d4d8;
-  background: #ffffff;
-  color: #18181b;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.admin-cursor-mini-btn:hover:not(:disabled) {
-  border-color: #104535;
-  background: #ecfdf5;
-  color: #104535;
-}
-
-.admin-cursor-mini-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.admin-cursor-mini-btn.is-primary {
-  background: #104535;
-  border-color: #104535;
-  color: #ffffff;
-}
-
-.admin-cursor-mini-btn.is-primary:hover {
-  background: #0c3528;
-  color: #ffffff;
-}
-
 
 .admin-reset-inst-btn {
   padding: 5px 10px;
@@ -6712,6 +6551,7 @@ body.has-bird-cursor [contenteditable="true"] {
   html {
     scrollbar-width: none;
   }
+
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
     display: none;
@@ -6759,9 +6599,11 @@ body.has-bird-cursor [contenteditable="true"] {
   0% {
     background-position: 0% 0%;
   }
+
   50% {
     background-position: 0% 100%;
   }
+
   100% {
     background-position: 0% 0%;
   }
@@ -6800,80 +6642,6 @@ body.has-bird-cursor [contenteditable="true"] {
   color: #ecfdf5;
 }
 
-.cursor-click-fx {
-  position: fixed;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  z-index: 99998;
-}
-
-.cursor-fx-mote {
-  position: absolute;
-  left: -2.5px;
-  top: -2.5px;
-  width: 5px;
-  height: 5px;
-  border-radius: 1.5px;
-  background: #10b981;
-  animation: cursorMotePop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-}
-
-.cursor-click-fx.is-butterfly .cursor-fx-mote.mote-1,
-.cursor-click-fx.is-butterfly .cursor-fx-mote.mote-3 {
-  background: #a3e635;
-}
-
-.cursor-click-fx.is-bird .cursor-fx-mote.mote-1,
-.cursor-click-fx.is-bird .cursor-fx-mote.mote-3 {
-  background: #34d399;
-}
-
-.cursor-click-fx.is-quill .cursor-fx-mote {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #064e3b;
-}
-
-.cursor-click-fx.is-quill .cursor-fx-mote.mote-1 {
-  background: #10b981;
-}
-
-.cursor-ink-ring {
-  position: absolute;
-  left: -9px;
-  top: -9px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(6, 95, 70, 0.55);
-  animation: cursorInkRipple 0.38s ease-out forwards;
-  will-change: transform, opacity;
-}
-
-@keyframes cursorMotePop {
-  0% {
-    opacity: 0.95;
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--dx, 10px), var(--dy, -10px), 0) scale(0.3) rotate(45deg);
-  }
-}
-
-@keyframes cursorInkRipple {
-  0% {
-    opacity: 0.85;
-    transform: scale(0.25);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.35);
-  }
-}
 
 /* ==========================================================================
    LIVE STUDY COUNT PILL
@@ -6929,9 +6697,11 @@ body.has-bird-cursor [contenteditable="true"] {
   0% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
   }
+
   70% {
     box-shadow: 0 0 0 7px rgba(22, 163, 74, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
   }
@@ -6988,9 +6758,12 @@ body.has-bird-cursor [contenteditable="true"] {
 }
 
 @keyframes instLiveNumBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.2;
   }

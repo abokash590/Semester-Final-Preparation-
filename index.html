@@ -139,7 +139,7 @@
   <meta http-equiv="Expires" content="0">
 
   <!-- Core App Stylesheet (Mobile-First, System Fonts) -->
-  <link rel="stylesheet" href="style.css?v=20261209_0108">
+  <link rel="stylesheet" href="style.css?v=20261209_2110">
 </head>
 
 <body class="is-home-view">
@@ -561,15 +561,6 @@
           </svg>
           <span>Publish</span>
         </button>
-        <button type="button" class="admin-tab-btn" id="adminTabCursorBtn" role="tab" aria-selected="false"
-          onclick="app.switchAdminTab('cursor')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
-            <path d="M13 13l6 6"></path>
-          </svg>
-          <span>Cursor</span>
-        </button>
       </div>
 
       <div id="adminUsersTabPane" class="admin-tab-pane">
@@ -752,11 +743,6 @@
         </div>
         <div class="admin-publish-grid" id="adminPublishControlsGrid"></div>
       </div>
-
-      <!-- Admin Cursor Rotation & Override Pane -->
-      <div id="adminCursorTabPane" class="admin-tab-pane" hidden>
-        <div id="adminCursorControlPanel"></div>
-      </div>
     </div>
   </section>
 
@@ -811,11 +797,6 @@
     </div>
   </div>
 
-  <!-- Zero-Lag Emerald Hummingbird Cursor -->
-  <div id="birdCursor" class="bird-cursor" aria-hidden="true" hidden>
-    <img id="birdCursorImg" src="assets/bird_up.webp" alt="" width="44" height="44" decoding="sync">
-  </div>
-
   <!-- Custom Moving-Gradient Scrollbar -->
   <div id="codexScrollbar" class="codex-scrollbar" aria-hidden="true" hidden>
     <div id="codexScrollbarThumb" class="codex-scrollbar-thumb"></div>
@@ -830,7 +811,7 @@
   <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script defer src="app.js?v=20261209_1940"></script>
+  <script defer src="app.js?v=20261209_2110"></script>
 </body>
 
 </html>
