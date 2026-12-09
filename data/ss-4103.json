@@ -1354,5 +1354,586 @@
         }
       }
     ]
+  },
+  {
+    "id": "ss-4103-niter-suggestion-1",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 1,
+    "qno": "Suggestion 1",
+    "marks": 14,
+    "topics": [
+      "Entrepreneurship Foundations"
+    ],
+    "question": "(a) Entrepreneurship definitions and Functions of an entrepreneur.\n(b) The role of profit in business and Importance of entrepreneurship in tech business.\n(c) Are entrepreneurs born or made? Entrepreneurs as innovator and imitator.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-1a",
+        "qno": "1(a)",
+        "label": "(a)",
+        "marks": 5,
+        "topics": [
+          "Entrepreneurship Foundations"
+        ],
+        "question": "Entrepreneurship definitions and Functions of an entrepreneur.",
+        "solution": {
+          "steps": [
+            "**Entrepreneur & Entrepreneurship Definitions (Slide Ch-1):**\n- **Entrepreneur:** One who creates a new business in the face of **risk and uncertainty** for the purpose of achieving **profit and growth** by identifying opportunities and assembling the necessary resources to capitalize on them.\n- **Entrepreneurship:** The dynamic process of creating incremental wealth by spotting unmet market opportunities, taking calculated risks, mobilizing resources, and building a sustainable enterprise.",
+            "**Core Functions of an Entrepreneur:**\n1. **Idea Generation & Opportunity Sensing:** Spot unmet market needs and viable business ideas.\n2. **Risk-Taking & Uncertainty Bearing:** Bear financial, technical, and operational uncertainty with calculated preference for moderate risk.\n3. **Resource Mobilization:** Assemble capital, land, labor, technology, and raw materials.\n4. **Organization & Management:** Coordinate operations, skilled at organizing people and workflows.\n5. **Innovation & Commercialization:** Introduce new products, services, or better processes to earn profit and growth."
+          ],
+          "answer": "An entrepreneur creates a venture under risk and uncertainty to achieve profit and growth; core functions are opportunity sensing, calculated risk-taking, resource mobilization, organizing/management, and innovation."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-1b",
+        "qno": "1(b)",
+        "label": "(b)",
+        "marks": 5,
+        "topics": [
+          "Entrepreneurship Foundations"
+        ],
+        "question": "The role of profit in business and Importance of entrepreneurship in tech business.",
+        "solution": {
+          "steps": [
+            "**Role of Profit in Business:**\n1. **Measure of Success & Feedback:** Signals that customer value exceeds cost (entrepreneurs desire immediate feedback).\n2. **Reward for Risk-Taking:** Compensates the entrepreneur for financial and personal risk.\n3. **Capital for Reinvestment & Growth:** Funds R&D, scaling, and expansion without heavy debt.\n4. **Business Survival:** Ensures liquidity and long-term continuity.",
+            "**Importance of Entrepreneurship in Tech Business (Slide Ch-1):**\n1. **Superior Innovation Output:** Small entrepreneurial firms produce **4x more innovations per R&D dollar** than medium firms and **24x more** than large corporations.\n2. **Economic & GDP Contribution:** Small businesses make up **99%** of businesses, employ **53%** of the private workforce, and produce **51% of private GDP**.\n3. **Digital & E-Commerce Growth:** Leverages technological advancements, cloud/AI tools, and online platforms to launch with low capital.\n4. **Job Creation & Problem Solving:** Turns local/global technical pain points into scalable software and IT services."
+          ],
+          "answer": "Profit acts as performance feedback, risk reward, and growth capital; in tech business, entrepreneurship drives 4x–24x higher R&D innovation, GDP/job growth, and rapid digital commercialization."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-1c",
+        "qno": "1(c)",
+        "label": "(c)",
+        "marks": 4,
+        "topics": [
+          "Entrepreneurship Foundations"
+        ],
+        "question": "Entrepreneurs are born or made? Entrepreneurs as innovator and imitator.",
+        "solution": {
+          "steps": [
+            "**Are Entrepreneurs Born or Made? (Slide Ch-1 & Ch-2):**\n- **Entrepreneurs are MADE, not merely born.** While traits like energy and confidence help, **entrepreneurial education**, **work experience**, **creativity training** (books, seminars, workshops), and learning from mistakes (*\"not an end, but a learning experience\"*) systematically develop entrepreneurial capability.\n- **Entrepreneurial Mindset (Ch-2):** A learned way of thinking—constantly improving skills, accepting responsibility, and taking continuous action on ideas.",
+            "**Entrepreneurs as Innovator vs. Imitator:**\n- **Innovator:** Creates genuinely new products, technologies, or business models (e.g., Schumpeterian *creative destruction*—destroying old ways to create new value).\n- **Imitator (Adaptive Entrepreneur):** Adopts a proven idea or model from elsewhere and adapts it to local market conditions, lower cost, or better execution (e.g., local ride-sharing or e-commerce platforms). Both drive market competition and growth."
+          ],
+          "answer": "Entrepreneurs are primarily made through education, experience, and mindset training; they act either as innovators (creating new solutions) or imitators (adapting proven models to local markets)."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-2",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 2,
+    "qno": "Suggestion 2",
+    "marks": 14,
+    "topics": [
+      "Creativity and Innovation"
+    ],
+    "question": "(a) Conceptualization of creativity and innovation; differences between creativity and innovation.\n(b) Application of creativity and innovation in entrepreneurship; 10 creative techniques for Savvy Solutions.\n(c) The creativity process.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-2a",
+        "qno": "2(a)",
+        "label": "(a)",
+        "marks": 4,
+        "topics": [
+          "Creativity and Innovation"
+        ],
+        "question": "Conceptualization of creativity and innovation; differences between creativity and innovation.",
+        "solution": {
+          "steps": [
+            "**Conceptualization (Slide Ch-2):**\n- **Creativity:** The ability to develop new ideas and to discover new ways of looking at problems and opportunities (**Thinking new things**).\n- **Innovation:** The ability to apply creative solutions to those problems and opportunities to enhance or enrich people's lives (**Doing new things**).",
+            "**Key Differences:**\n\n| Dimension | Creativity | Innovation |\n| :--- | :--- | :--- |\n| **Core Essence** | Thinking new things (mental act) | Doing new things (practical execution) |\n| **Output** | Original ideas, concepts, insights | Commercial products, services, processes |\n| **Measurability** | Subjective / hard to quantify | Measurable via sales, adoption, ROI |\n| **Role in Business** | Raw input for entrepreneurship | Converts ideas into market value |"
+          ],
+          "answer": "Creativity is thinking new things (idea generation), while Innovation is doing new things (turning ideas into measurable market value)."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-2b",
+        "qno": "2(b)",
+        "label": "(b)",
+        "marks": 5,
+        "topics": [
+          "Creativity and Innovation"
+        ],
+        "question": "Application of creativity and innovation in entrepreneurship; 10 creative techniques for Savvy Solutions.",
+        "solution": {
+          "steps": [
+            "**Application in Entrepreneurship (Slide Ch-2):**\n- Creativity and innovation are the **fuel of competitive advantage**. Entrepreneurs use them to spot unmet customer needs, differentiate products against large competitors, launch low-cost bootstrap marketing, and continuously improve operations.",
+            "**10 Creative Techniques / Breaking the 10 Mental Locks (Slide Ch-2):**\n1. **Look for Multiple Right Answers:** Avoid searching for only the one \"right\" answer.\n2. **Think Metaphorically:** Step beyond rigid logic to tap intuition.\n3. **Challenge Existing Rules:** Question \"how things have always been done.\"\n4. **Ask Impractical \"What If\" Questions:** Use wild ideas as stepping-stones to practical breakthroughs.\n5. **Adopt a Playful Attitude:** Connect the \"haha\" of humor with the \"aha\" of discovery.\n6. **Explore Outside Your Specialty:** Borrow ideas from unrelated industries.\n7. **Embrace Ambiguity:** Treat uncertainty as motivation to think differently.\n8. **Overcome Fear of Looking Foolish:** Reject conformity and ask \"Is there a better way?\"\n9. **Treat Mistakes as Learning:** View failure as feedback, not an end.\n10. **Give Yourself Permission to Be Creative:** Drop \"I am not creative,\" keep an idea journal, and use **Brainstorming** (40–60 min, small group), **Mind-Mapping**, and **Rapid Prototyping** (Rough, Rapid, Right)."
+          ],
+          "answer": "Entrepreneurs apply creativity/innovation for differentiation and survival, unlocked by breaking the 10 mental locks and using Brainstorming, Mind-Mapping, and Rapid Prototyping (Rough, Rapid, Right)."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-2c",
+        "qno": "2(c)",
+        "label": "(c)",
+        "marks": 5,
+        "topics": [
+          "Creativity and Innovation"
+        ],
+        "question": "The creativity process.",
+        "solution": {
+          "steps": [
+            "**The 6 Steps of the Creative Process (Slide Ch-2, Pages 42–45):**\n\n```mermaid\nflowchart LR\n  S1[\"1. Preparation\"] --> S2[\"2. Investigation\"] --> S3[\"3. Transformation\"] --> S4[\"4. Incubation\"] --> S5[\"5. Illumination\"] --> S6[\"6. Verification\"]\n```",
+            "1. **Preparation:** Build background knowledge through formal education, on-the-job training, work experience, and learning opportunities.\n2. **Investigation:** Develop a clear, thorough understanding of the problem or decision.\n3. **Transformation:** View similarities and differences in collected data using **Convergent thinking** (seeing connections) and **Divergent thinking** (seeing differences).\n4. **Incubation:** Step away and let the subconscious mind reflect while engaged in unrelated activities (walk away, daydream, relax, change environment).\n5. **Illumination:** The \"Aha!\" breakthrough moment when all previous stages converge into a clear innovative idea.\n6. **Verification:** Validate that the idea is accurate and practical using experiments, simulations, or test marketing."
+          ],
+          "answer": "The creative process follows 6 steps from the slides: (1) Preparation, (2) Investigation, (3) Transformation (Convergent & Divergent thinking), (4) Incubation, (5) Illumination, and (6) Verification."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-3",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 3,
+    "qno": "Suggestion 3",
+    "marks": 14,
+    "topics": [
+      "Forms of Business Ownership"
+    ],
+    "question": "(a) Nature and Types of Business: Definition and conceptualization of business.\n(b) Definition and conceptualization of Sole-Proprietorship and Partnership along with advantages and disadvantages.\n(c) Definition and conceptualization of Company (Corporation) business along with advantages and disadvantages.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-3a",
+        "qno": "3(a)",
+        "label": "(a)",
+        "marks": 4,
+        "topics": [
+          "Forms of Business Ownership"
+        ],
+        "question": "Nature and Types of Business: Definition and conceptualization of business.",
+        "solution": {
+          "steps": [
+            "**Definition & Nature of Business (Slide Ch-5):**\n- **Business:** An organized economic activity involved in producing, buying, or selling goods and services to satisfy customer needs and earn profit.\n- **Business Ownership:** The legal framework through which a business is organized, owned, controlled, managed, and how profits/losses are shared.",
+            "**Main Types of Business Ownership (Slide Ch-5):**\n1. **Sole Proprietorship** (single owner)\n2. **Partnership** (General, Limited Partnership [LP], Limited Liability Partnership [LLP])\n3. **Corporation / Joint-Stock Company** (Private Ltd, Public Ltd [PLC], Non-profit)\n4. **Cooperative (Co-op)** (Consumer, Producer, Agricultural, Worker)\n5. **Public Sector Ownership** (government-owned/financed)"
+          ],
+          "answer": "Business is an organized activity producing or trading goods/services for profit; main legal ownership types are Sole Proprietorship, Partnership, Corporation (Company), Cooperative, and Public Sector."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-3b",
+        "qno": "3(b)",
+        "label": "(b)",
+        "marks": 5,
+        "topics": [
+          "Forms of Business Ownership"
+        ],
+        "question": "Definition and conceptualization of Sole-Proprietorship and Partnership along with advantages and disadvantages.",
+        "solution": {
+          "steps": [
+            "**1. Sole Proprietorship (Slide Ch-5):**\n- **Definition:** A business owned and managed by a **single individual** (owner has full control and **unlimited personal liability**).\n- **Advantages:** Easy and inexpensive to start; full decision-making authority; minimal legal formalities; owner keeps all profits.\n- **Disadvantages:** Unlimited personal liability; limited capital and resources; continuity ends with the owner; skills limited to one person.",
+            "**2. Partnership (Slide Ch-5):**\n- **Definition:** A business owned by **two or more individuals** who share profits, losses, and responsibilities (**Types:** *General Partnership*, *Limited Partnership [LP]*, *Limited Liability Partnership [LLP]*).\n- **Advantages:** More capital than sole proprietorship; shared decision-making and diverse skills; easy to establish; shared workload and risk.\n- **Disadvantages:** Unlimited liability for general partners; potential conflicts among partners; profit must be shared; business may dissolve if a partner leaves."
+          ],
+          "answer": "Sole proprietorship offers full control and all profits to one owner but carries unlimited liability and limited capital; Partnership pools capital and skills across 2+ owners but risks partner conflict and shared/unlimited liability."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-3c",
+        "qno": "3(c)",
+        "label": "(c)",
+        "marks": 5,
+        "topics": [
+          "Forms of Business Ownership"
+        ],
+        "question": "Definition and conceptualization of Company (Corporation) business along with advantages and disadvantages.",
+        "solution": {
+          "steps": [
+            "**Company / Corporation (Slide Ch-5):**\n- **Definition:** A **separate legal entity** distinct from its owners (shareholders). It can own property, enter contracts, sue/be sued, and be taxed independently. Ownership is divided into **shares** with **professional management**.\n- **Types:** Private Limited Company (`Ltd`), Public Limited Company (`PLC`), and Non-profit Corporation.",
+            "**Advantages:**\n1. **Limited Liability:** Shareholders' personal assets are protected.\n2. **Easier to Raise Large Capital:** Can issue shares or attract institutional investors.\n3. **Perpetual Existence:** Continues even if shareholders/founders leave or pass away.\n4. **Stable & Transferable Ownership:** Shares can be transferred easily.",
+            "**Disadvantages:**\n1. **Complex Formation Process:** Extensive registration and regulatory compliance.\n2. **Costly Legal Requirements:** Higher incorporation, audit, and reporting costs.\n3. **Double Taxation:** Profits may be taxed at corporate and dividend levels.\n4. **Less Control for Individual Shareholders:** Separation of ownership and management."
+          ],
+          "answer": "A Company (Corporation) is a separate legal entity (Ltd/PLC) offering limited liability, large capital raising, and perpetual existence, at the cost of complex/costly legal setup, double taxation, and diluted owner control."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-4",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 4,
+    "qno": "Suggestion 4",
+    "marks": 10,
+    "topics": [
+      "Strategic Management Process"
+    ],
+    "question": "(a) What is Strategic Planning? Why is it critical for small and IT businesses?\n(b) Explain the steps of the Strategic Management Process.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-4a",
+        "qno": "4(a)",
+        "label": "(a)",
+        "marks": 4,
+        "topics": [
+          "Strategic Management Process"
+        ],
+        "question": "What is Strategic Planning? Why is it critical for small and IT businesses?",
+        "solution": {
+          "steps": [
+            "**Strategic Planning (Slide Ch-1 & Ch-6):**\n- **Definition:** The process of developing a long-term game plan (3–5+ years) to guide an organization toward its vision, align resources, and build a sustainable competitive advantage.\n- **Why Critical:** Failure to develop a strategic plan is listed among the **Nine Deadly Mistakes of Entrepreneurship (Ch-1)**—without it, firms suffer uncontrolled growth, poor location/pricing, and lose direction against larger rivals."
+          ],
+          "answer": "Strategic planning is the long-term roadmap aligning vision, resources, and competitive advantage; failing to create one is one of the Nine Deadly Mistakes of Entrepreneurship."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-4b",
+        "qno": "4(b)",
+        "label": "(b)",
+        "marks": 6,
+        "topics": [
+          "Strategic Management Process"
+        ],
+        "question": "Explain the steps of the Strategic Management Process.",
+        "solution": {
+          "steps": [
+            "**Steps of the Strategic Management Process (Aligned with Marketing & Operational Plan Lectures):**\n1. **Define Vision & Mission:** Establish the firm's core purpose, long-term direction, and values.\n2. **Situational Analysis (SWOT & Market/Competitor Scan):** Assess internal **Strengths & Weaknesses** and external **Opportunities & Threats** alongside market demand and rivals.\n3. **Set SMART Objectives:** Define goals that are **Specific, Measurable, Achievable, Realistic, and Time-bound** (e.g., increase market share by 5% in one year).\n4. **Formulate Strategies:** Choose competitive positioning (differentiation, cost leadership, focus) and functional plans (**4Ps/7Ps Marketing**, Financial, and Operational plans).\n5. **Implement Action Plans & Allocate Budgets:** Assign clear roles, timelines, schedules, and operating budgets.\n6. **Monitor, Evaluate & Control:** Track **KPIs** (sales, conversion rates, customer satisfaction, cost variance) and make timely corrective adjustments."
+          ],
+          "answer": "The Strategic Management Process spans 6 steps: (1) Vision & Mission, (2) Situational/SWOT Analysis, (3) SMART Objectives, (4) Strategy Formulation, (5) Implementation & Budgeting, and (6) KPI Monitoring & Control."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-5",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 5,
+    "qno": "Suggestion 5",
+    "marks": 10,
+    "topics": [
+      "Economic & Social Factors in Entrepreneurship"
+    ],
+    "question": "Discuss the Factors Affecting Entrepreneurship Development (Driving Forces & Environmental Factors).",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-5a",
+        "qno": "5(a)",
+        "label": "(a)",
+        "marks": 10,
+        "topics": [
+          "Economic & Social Factors in Entrepreneurship"
+        ],
+        "question": "Discuss the Factors Affecting Entrepreneurship Development.",
+        "solution": {
+          "steps": [
+            "**Factors Affecting Entrepreneurship Development (Slide: *Driving Forces Behind Small Business* & *Ch-1 Feeding the Entrepreneurial Fire*):**\n1. **Entrepreneurial Motivation & Education:** Desire for independence (*\"be your own boss\"*), personal freedom, and growing university entrepreneurship programs.\n2. **Availability of Technology:** Easy access to smartphones, internet, cloud tools, and digital infrastructure lowers startup costs.\n3. **Capital & Financial Access:** Low capital barriers for micro/tech startups alongside availability of loans, equity, and SME financing.\n4. **Government Support & Legal Environment:** Training programs, subsidies, tax incentives, and ease of business registration/licensing.\n5. **Market Demand & Demographic/Economic Factors:** Local unmet needs, rising middle-class purchasing power, and shift toward a **service economy**.\n6. **Unemployment & Self-Employment Push:** Lack of formal jobs pushes graduates toward starting their own ventures.\n7. **Social & Cultural Factors:** Family support, business traditions, and entrepreneurs being celebrated as **heroes**.\n8. **Growth of E-Commerce & International Opportunities:** Online marketplaces (Daraz, Facebook Marketplace, Shopify) and global remote access.\n9. **Innovation, Creativity & Flexibility:** Ability of small ventures to quickly adapt prices, products, and strategies."
+          ],
+          "answer": "Entrepreneurship development is driven by entrepreneurial motivation/education, technology availability, capital access, government support, market demand, unemployment push, socio-cultural support, e-commerce growth, and adaptability."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-6",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 6,
+    "qno": "Suggestion 6",
+    "marks": 14,
+    "topics": [
+      "Feasibility & Market Analysis"
+    ],
+    "question": "(a) What is a Feasibility Study? Explain the Types of feasibility study.\n(b) Importance of feasibility study and Steps to conduct a feasibility study.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-6a",
+        "qno": "6(a)",
+        "label": "(a)",
+        "marks": 7,
+        "topics": [
+          "Feasibility & Market Analysis"
+        ],
+        "question": "What is a Feasibility Study? Explain the Types of feasibility study.",
+        "solution": {
+          "steps": [
+            "**Definition (Slide: *Conducting a Feasibility Analysis*):**\n- A **Feasibility Study** is a structured pre-launch evaluation conducted before investing significant time and money to determine whether a business idea is **realistic, profitable, and sustainable**.",
+            "**Types / Dimensions of Feasibility Study (Slide Points):**\n1. **Market Feasibility:** Studies market demand, target customers (*who will buy and why?*), market size, and competition.\n2. **Technical Feasibility:** Identifies required technology, equipment, machinery, and skilled labor/expertise.\n3. **Financial Feasibility:** Estimates startup cost, operating cost, expected profit, **cash flow**, and **break-even analysis**.\n4. **Operational Feasibility:** Evaluates management capability, HR, supply chain, production, sales, and delivery systems.\n5. **Legal & Regulatory Feasibility:** Ensures compliance with government laws, licenses, permits, and registration."
+          ],
+          "answer": "A feasibility study tests whether an idea is realistic, profitable, and sustainable across 5 core types: Market, Technical, Financial, Operational, and Legal feasibility."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-6b",
+        "qno": "6(b)",
+        "label": "(b)",
+        "marks": 7,
+        "topics": [
+          "Feasibility & Market Analysis"
+        ],
+        "question": "Importance of feasibility study and Steps to conduct a feasibility study.",
+        "solution": {
+          "steps": [
+            "**Importance of Feasibility Study (Slide Points):**\n1. **Saves Time & Money:** Screens out unviable ideas before committing heavy capital.\n2. **Reduces Business Risk:** Identifies potential market, technical, and legal roadblocks early.\n3. **Clarifies Strengths & Weaknesses:** Helps the entrepreneur understand what is needed to succeed.\n4. **Supports Go / No-Go Decision:** Provides objective evidence for founders, lenders, and investors.",
+            "**Steps to Conduct a Feasibility Study (Slide Pages 3–9):**\n1. **Step 1 — Preliminary Analysis:** Screen the idea quickly for practicality and real market need; drop overly risky/costly concepts.\n2. **Step 2 — Market Analysis:** Analyze demand, target segment, and competitors.\n3. **Step 3 — Technical Assessment:** Check technology, equipment, and skilled manpower.\n4. **Step 4 — Financial Analysis:** Estimate startup/operating costs, cash flow, and break-even point.\n5. **Step 5 — Operational & Legal Check:** Verify management/supply chain readiness and legal permits/licenses.\n6. **Step 6 — Review & Final Decision:** Compare costs, benefits, and risks to **start, modify, or reject** the idea."
+          ],
+          "answer": "Feasibility studies save time/money, cut risk, and guide investment; conducted in 6 steps: Preliminary screening, Market, Technical, Financial, Operational/Legal checks, and Final Go/Modify/Reject decision."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-7",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 7,
+    "qno": "Suggestion 7",
+    "marks": 12,
+    "topics": [
+      "Financial Planning & Valuation"
+    ],
+    "question": "(a) What is Financial Planning? Explain the different types of financial planning.\n(b) Differences between Debt Financing and Equity Financing.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-7a",
+        "qno": "7(a)",
+        "label": "(a)",
+        "marks": 6,
+        "topics": [
+          "Financial Planning & Valuation"
+        ],
+        "question": "What is Financial Planning? Explain the different types of financial planning.",
+        "solution": {
+          "steps": [
+            "**Definition & Purpose (Slide Ch-7, Page 5):**\n- **Financial Planning** is the core of the overall business plan, containing detailed financial statements and projections (completed at least annually and revised monthly).\n- **Two Main Purposes:** (1) Enables sound decisions on what financial resources the company needs, and (2) helps plan and obtain financing to establish, operate, and grow.",
+            "**Key Types / Components of Financial Planning (Slide Ch-7):**\n1. **Start-up Cost & Capital Budgeting:** Estimating initial setup costs, equipment, and fixed assets.\n2. **Cash Flow & Operating (Working Capital) Planning:** Monthly cash flow projections, **Income Statements**, **Balance Sheets**, and **Break-even / Ratio Analysis**.\n3. **Financing Mix Planning:**\n   - **Equity Financing:** Personal savings, friends/relatives, partners, shareholders, employees, **Venture Capital**.\n   - **Debt Financing:** **Business Term Loans** (for fixed assets) and **Operating Loans** (for working capital).\n   - **Internal & Alternative Financing:** Collecting accounts receivable, reducing inventory (JIT), leasing fixed assets, factoring, and supplier (trade) credit."
+          ],
+          "answer": "Financial planning builds financial statements/projections for resource decisions and funding across start-up budgeting, cash-flow/working-capital planning, and financing mix (Equity, Debt, and Internal/Leasing)."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-7b",
+        "qno": "7(b)",
+        "label": "(b)",
+        "marks": 6,
+        "topics": [
+          "Financial Planning & Valuation"
+        ],
+        "question": "Differences between Debt Financing and Equity Financing.",
+        "solution": {
+          "steps": [
+            "**Debt Financing vs. Equity Financing (Slide Ch-7, Pages 12–17):**\n\n| Basis | Debt Financing | Equity Financing |\n| :--- | :--- | :--- |\n| **Nature** | Borrowed money (loan) that **must be repaid** with interest | Sale of **ownership stake**; not a loan, no mandatory repayment |\n| **Ownership & Control** | Owner retains **full independence and control** | Ownership and decision-making are **shared** with investors/partners |\n| **Profit Sharing** | If business succeeds, **no profit sharing** with lender | Profits must be **shared** with shareholders/partners |\n| **Flexibility in Hard Times** | Fixed repayment schedule creates pressure during downturns | **Greater flexibility** if business faces difficult times |\n| **Credit & Borrowing Power** | Increases debt burden/leverage | **Improves credit rating** and future debt capacity |\n| **Examples (Slide Ch-7)** | Business Term Loans, Operating Loans, Trade Credit | Personal investment, Friends/Family, Partners, Venture Capital |"
+          ],
+          "answer": "Debt financing is a repayable loan with interest that preserves full ownership and profits; Equity financing trades ownership shares for capital without repayment obligations, improving credit rating and downturn flexibility."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-8",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 8,
+    "qno": "Suggestion 8",
+    "marks": 14,
+    "topics": [
+      "Operational & Supply Chain Management"
+    ],
+    "question": "(a) Maintenance management: Objectives and Types.\n(b) Materials management: Types, Functions, and Objectives.\n(c) Inventory Management: Benefits and Importance.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-8a",
+        "qno": "8(a)",
+        "label": "(a)",
+        "marks": 4,
+        "topics": [
+          "Operational & Supply Chain Management"
+        ],
+        "question": "Maintenance management: Objectives and Types.",
+        "solution": {
+          "steps": [
+            "**Maintenance Management:**\n- **Definition:** Planning, organizing, and controlling upkeep of machinery, equipment, and IT infrastructure so operations run smoothly without unexpected breakdowns (supports *Step 7: Utilities & maintenance costs* and *Step 8: Quality Control* in Ch-8 Operational Plan).",
+            "**Objectives:**\n1. Maximize equipment availability and uptime.\n2. Reduce unplanned breakdown losses and repair costs.\n3. Maintain consistent product/service quality and workplace safety.\n4. Extend useful life of fixed assets.",
+            "**Types of Maintenance:**\n1. **Preventive Maintenance:** Scheduled routine inspection and servicing to prevent failure.\n2. **Corrective / Breakdown Maintenance:** Repairing equipment after a fault occurs.\n3. **Predictive Maintenance:** Monitoring machine condition (sensors/KPIs) to service right before failure.\n4. **Routine / Daily Maintenance:** Basic cleaning, lubrication, and calibration."
+          ],
+          "answer": "Maintenance management keeps machinery/systems reliable to minimize downtime, cut repair cost, and ensure quality via Preventive, Corrective, Predictive, and Routine maintenance."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-8b",
+        "qno": "8(b)",
+        "label": "(b)",
+        "marks": 5,
+        "topics": [
+          "Operational & Supply Chain Management"
+        ],
+        "question": "Materials management: Types, Functions, and Objectives.",
+        "solution": {
+          "steps": [
+            "**Materials Management (Aligned with Slide Ch-8 & Ch-8.1 SCM):**\n- **Definition:** Integrated planning, sourcing, purchasing, storing, and controlling of raw materials, components, and supplies needed for smooth production.",
+            "**Types of Materials Managed:** (1) Raw Materials, (2) Work-in-Process (WIP), (3) Finished Goods, and (4) Maintenance/Repair/Operating (MRO) supplies.",
+            "**Functions & Objectives (Slide Ch-8.1):**\n1. **Sourcing & Procurement:** Select reliable suppliers, negotiate prices, and purchase materials on time.\n2. **Cost Reduction:** Minimize purchasing, storage, and wastage costs.\n3. **Improved Quality:** Ensure materials meet quality specifications.\n4. **Inventory Optimization & Warehousing:** Store safely and avoid both excess stock and shortages.\n5. **Continuous Production:** Ensure uninterrupted material flow from suppliers to manufacturers."
+          ],
+          "answer": "Materials management coordinates sourcing, storing, and controlling raw materials, WIP, finished goods, and MRO supplies to cut costs, assure quality, and prevent production stoppages."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-8c",
+        "qno": "8(c)",
+        "label": "(c)",
+        "marks": 5,
+        "topics": [
+          "Operational & Supply Chain Management"
+        ],
+        "question": "Inventory Management: Benefits and Importance.",
+        "solution": {
+          "steps": [
+            "**Inventory Management (Slide Ch-7 Page 18 & Ch-8.1 Page 6):**\n- **Definition:** Controlling the quantity of **raw materials, work-in-process (WIP) items, and finished products** held by an organization so it avoids both **excessive stock** and **shortages**.",
+            "**Benefits & Importance (Slide Ch-1, Ch-7, Ch-8.1):**\n1. **Prevents Capital Tie-Up (Liquidity):** Holding excess stock ties up working capital; **Just-in-Time (JIT)** ordering keeps inventory minimal so cash stays free.\n2. **Avoids Stockouts & Lost Sales:** Ensures customer orders are fulfilled on time.\n3. **Reduces Storage & Wastage Costs:** Cuts warehousing, spoilage, and obsolescence expenses.\n4. **Prevents Business Failure:** *Improper inventory control* is one of the **Nine Deadly Mistakes of Entrepreneurship (Ch-1)**.\n5. **Modern Tracking:** Uses **RFID, barcodes, ERP, and AI demand forecasting** (Ch-8.1) to maintain optimal stock."
+          ],
+          "answer": "Inventory management balances raw materials, WIP, and finished goods to avoid stockouts and excess stock—preserving working capital (e.g., via JIT), cutting storage costs, and preventing business failure."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-9",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 9,
+    "qno": "Suggestion 9",
+    "marks": 14,
+    "topics": [
+      "Business Plan & Competitive Strategy"
+    ],
+    "question": "(a) Business Plan and Michael Porter's Five Forces Model.\n(b) SWOT Analysis.\n(c) Entrepreneurial initiatives: Starting from scratch vs. Buying an existing business.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-9a",
+        "qno": "9(a)",
+        "label": "(a)",
+        "marks": 5,
+        "topics": [
+          "Business Plan & Competitive Strategy"
+        ],
+        "question": "Business Plan and Michael Porter's Five Forces Model.",
+        "solution": {
+          "steps": [
+            "**Business Plan:** A written roadmap outlining a venture's vision, market analysis, marketing plan (4Ps/7Ps), operational plan, and financial projections (Income Statement, Cash Flow, Balance Sheet) to guide execution and attract lenders/investors.",
+            "**Michael Porter's Five Forces Model (Industry Attractiveness):**\n\n```mermaid\nflowchart TB\n  NE[\"Threat of New Entrants\"] --> R[\"Industry Rivalry Among Competitors\"]\n  BP[\"Bargaining Power of Buyers\"] --> R\n  SP[\"Bargaining Power of Suppliers\"] --> R\n  SUB[\"Threat of Substitutes\"] --> R\n```\n\n1. **Rivalry Among Existing Competitors:** Intensity of price/feature competition.\n2. **Threat of New Entrants:** How easily new startups can enter (barriers to entry, capital).\n3. **Threat of Substitutes:** Availability of alternative products solving the same need.\n4. **Bargaining Power of Buyers:** Customers' ability to demand lower prices or higher quality.\n5. **Bargaining Power of Suppliers:** Suppliers' leverage over input prices and availability."
+          ],
+          "answer": "A Business Plan integrates market, operational, and financial plans; Porter's Five Forces evaluates industry profitability via Rivalry, New Entrants, Substitutes, Buyer Power, and Supplier Power."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-9b",
+        "qno": "9(b)",
+        "label": "(b)",
+        "marks": 4,
+        "topics": [
+          "Business Plan & Competitive Strategy"
+        ],
+        "question": "SWOT Analysis.",
+        "solution": {
+          "steps": [
+            "**SWOT Analysis (Slide Ch-6, Page 7):**\nA core **Situational Analysis** tool used in marketing and strategic planning to evaluate internal capabilities and external conditions:\n\n| Category | Dimension | Meaning & Examples |\n| :--- | :--- | :--- |\n| **S — Strengths** | Internal (+) | Internal advantages (skilled tech team, proprietary product, strong brand) |\n| **W — Weaknesses** | Internal (-) | Internal limitations (limited capital, lack of experience, narrow reach) |\n| **O — Opportunities** | External (+) | External prospects (growing e-commerce, unmet market demand, govt. subsidies) |\n| **T — Threats** | External (-) | External challenges (strong rivals, regulatory changes, rising input costs) |"
+          ],
+          "answer": "SWOT Analysis evaluates internal Strengths and Weaknesses alongside external Opportunities and Threats to guide strategic decisions."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-9c",
+        "qno": "9(c)",
+        "label": "(c)",
+        "marks": 5,
+        "topics": [
+          "Business Plan & Competitive Strategy"
+        ],
+        "question": "Entrepreneurial initiatives: Starting from scratch vs. Buying an existing business.",
+        "solution": {
+          "steps": [
+            "**Starting from Scratch vs. Buying an Existing Business:**\n\n| Basis | Starting from Scratch | Buying an Existing Business |\n| :--- | :--- | :--- |\n| **Creative Freedom** | Full freedom to choose name, product, tech stack, and culture | Bound by existing brand, location, staff, and legacy systems |\n| **Risk & Track Record** | Higher uncertainty; must prove Product-Market Fit | Lower risk; proven cash flow, customer base, and supplier ties |\n| **Time to Revenue** | Takes time to build facilities, customers, and operations | Generates immediate revenue from day one |\n| **Hidden Problems** | No inherited debt, bad reputation, or obsolete stock | Risk of hidden liabilities, overvaluation, or departing key staff |\n| **Financing** | Harder to get bank loans without track record | Easier to secure financing using historical financial statements |"
+          ],
+          "answer": "Starting from scratch gives full creative control and zero legacy baggage but higher startup risk; buying an existing business gives immediate cash flow and customers but risks hidden liabilities and legacy constraints."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "ss-4103-niter-suggestion-10",
+    "course": "SS-4103",
+    "exam": "suggestion",
+    "set_no": 10,
+    "qno": "Suggestion 10",
+    "marks": 14,
+    "topics": [
+      "Facility Location, Capacity & Layout"
+    ],
+    "question": "(a) Factors affecting plant location decision.\n(b) Plant capacity and Factors affecting determining plant capacity.\n(c) Plant layout and Types of plant layout.",
+    "subparts": [
+      {
+        "id": "ss-4103-niter-sug-10a",
+        "qno": "10(a)",
+        "label": "(a)",
+        "marks": 5,
+        "topics": [
+          "Facility Location, Capacity & Layout"
+        ],
+        "question": "Factors affecting plant location decision.",
+        "solution": {
+          "steps": [
+            "**Factors Affecting Plant Location Decision (Aligned with Ch-1 & Ch-8 Operational Plan):**\n1. **Proximity to Raw Materials & Suppliers:** Reduces inbound transportation cost and delays.\n2. **Proximity to Target Market & Customers:** Lowers delivery cost and speeds up order fulfillment.\n3. **Transportation & Infrastructure:** Access to road, rail, ports, reliable electricity, water, and high-speed internet.\n4. **Availability & Cost of Labor:** Supply of skilled/unskilled workers and local wage rates.\n5. **Land Cost & Expansion Space:** Affordable rent/land with room for future scaling.\n6. **Government Policies & Tax Incentives:** Industrial zones, tax holidays, environmental regulations, and local permits.\n*(Note from Ch-1: **Poor location** is one of the Nine Deadly Mistakes of Entrepreneurship.)*"
+          ],
+          "answer": "Plant location depends on proximity to raw materials and markets, transport/utilities, skilled labor availability, land cost, and government/tax policies."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-10b",
+        "qno": "10(b)",
+        "label": "(b)",
+        "marks": 4,
+        "topics": [
+          "Facility Location, Capacity & Layout"
+        ],
+        "question": "Plant capacity and Factors affecting determining plant capacity.",
+        "solution": {
+          "steps": [
+            "**Plant Capacity:**\n- **Definition:** The maximum rate of output (units produced or services delivered per unit time) that a facility can achieve under normal operating conditions (planned in *Step 3 & Step 4 of Ch-8 Operational Plan*).",
+            "**Factors Affecting Plant Capacity:**\n1. **Forecasted Market Demand:** Expected sales volume and seasonal demand peaks.\n2. **Capital & Financial Resources:** Available investment for machinery and facility size.\n3. **Availability of Raw Materials & Utilities:** Steady supply of inputs and power.\n4. **Technology & Equipment Efficiency:** Automation level and machine throughput.\n5. **Skilled Workforce & Shift Policy:** Number of shifts and labor productivity.\n6. **Future Expansion Plans:** Building buffer capacity for projected growth."
+          ],
+          "answer": "Plant capacity is the maximum normal output rate of a facility, determined by forecasted demand, available capital, material/utility supply, machine technology, workforce shifts, and expansion needs."
+        }
+      },
+      {
+        "id": "ss-4103-niter-sug-10c",
+        "qno": "10(c)",
+        "label": "(c)",
+        "marks": 5,
+        "topics": [
+          "Facility Location, Capacity & Layout"
+        ],
+        "question": "Plant layout and Types of plant layout.",
+        "solution": {
+          "steps": [
+            "**Plant Layout:**\n- **Definition:** The systematic physical arrangement of machines, workstations, storage areas, and service facilities inside a plant to ensure smooth workflow, safety, and minimum material-handling cost.",
+            "**Types of Plant Layout:**\n1. **Product (Line) Layout:** Machines arranged in the sequence of operations along an assembly line (best for high-volume, standardized production like garments or electronics).\n2. **Process (Functional) Layout:** Similar machines/activities grouped together (e.g., cutting section, sewing section, testing lab; best for customized/batch jobs).\n3. **Fixed-Position Layout:** The product remains stationary while workers, tools, and materials move to it (e.g., shipbuilding, aircraft, large construction).\n4. **Cellular (Group Technology) Layout:** Machines grouped into small cells to produce a family of similar parts, combining flexibility with line efficiency."
+          ],
+          "answer": "Plant layout is the physical arrangement of equipment and workspaces for smooth, safe workflow; the four main types are Product (Line), Process (Functional), Fixed-Position, and Cellular layout."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
   }
 ]

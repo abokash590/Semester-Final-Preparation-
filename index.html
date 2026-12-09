@@ -31,7 +31,7 @@
     (function () {
       function neutralize() {
         document.querySelectorAll('style.darkreader, style[class*="darkreader"], link[class*="darkreader"], style[class*="sdm"]').forEach(function (el) {
-          try { el.remove(); } catch (e) {}
+          try { el.remove(); } catch (e) { }
         });
         ['data-darkreader-mode', 'data-darkreader-scheme', 'data-darkreader-proxy'].forEach(function (attr) {
           if (document.documentElement.hasAttribute(attr)) {
@@ -59,7 +59,7 @@
                   var cls = (n.className && typeof n.className === 'string') ? n.className.toLowerCase() : '';
                   var nid = (n.id && typeof n.id === 'string') ? n.id.toLowerCase() : '';
                   if (cls.indexOf('darkreader') !== -1 || nid.indexOf('darkreader') !== -1 || cls.indexOf('sdm') !== -1) {
-                    try { n.remove(); } catch (e) {}
+                    try { n.remove(); } catch (e) { }
                   }
                 }
               }
@@ -81,7 +81,7 @@
           attributes: true,
           attributeFilter: ['data-darkreader-mode', 'data-darkreader-scheme', 'style', 'class']
         });
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
@@ -94,7 +94,7 @@
         if (validCourses.indexOf(h) !== -1) {
           document.documentElement.classList.add("direct-course-route");
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 
@@ -112,7 +112,9 @@
   <!-- Inter & JetBrains Mono Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Calistoga&family=Caveat:wght@600;700&family=Sacramento&family=Space+Grotesk:wght@700;800&family=MedievalSharp&family=Carter+One&display=swap"
     rel="stylesheet">
@@ -152,7 +154,8 @@
       <div class="brand-group" onclick="app.showHomePortal()" style="cursor: pointer;"
         title="Back to Home Hub (Press [H] or [Esc])">
         <div class="brand-mark" aria-hidden="true">
-          <img src="assets/avatar_clean.webp" alt="Semester Final" class="brand-avatar-img" width="38" height="38" decoding="async">
+          <img src="assets/avatar_clean.webp" alt="Semester Final" class="brand-avatar-img" width="38" height="38"
+            decoding="async">
         </div>
         <div class="brand-text">
           <h1 class="brand-title">Semester Final</h1>
@@ -254,19 +257,19 @@
           class="portal-avatar-core" title="Visit Abokash on Facebook (Opens in new tab)"
           aria-label="Visit Abokash on Facebook">
           <div class="avatar-glow-ring"></div>
-          <img src="assets/avatar_clean.webp" alt="Abokash" class="portal-core-avatar-img" width="78" height="78" decoding="async" fetchpriority="high">
+          <img src="assets/avatar_clean.webp" alt="Abokash" class="portal-core-avatar-img" width="78" height="78"
+            decoding="async" fetchpriority="high">
           <div class="core-avatar-badge" aria-label="Abokash">
-            <svg class="signature-svg" viewBox="0 0 180 46" width="100" height="26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="signature-svg" viewBox="0 0 180 46" width="100" height="26" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
               <defs>
                 <mask id="abokashSignMask" maskUnits="userSpaceOnUse">
                   <!-- Stroke 1: Capital A main sweep (left curve up to apex, down to baseline) -->
-                  <path class="sig-mask-a" pathLength="100"
-                    d="M 27 30 C 37 35, 50 25, 64 7 L 67 34"
-                    fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="sig-mask-a" pathLength="100" d="M 27 30 C 37 35, 50 25, 64 7 L 67 34" fill="none"
+                    stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
                   <!-- Stroke 2: Capital A horizontal crossbar loop -->
-                  <path class="sig-mask-a-bar" pathLength="100"
-                    d="M 32 19 C 34 25, 55 24, 72 21"
-                    fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="sig-mask-a-bar" pathLength="100" d="M 32 19 C 34 25, 55 24, 72 21" fill="none"
+                    stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
                   <!-- Stroke 3: Connected cursive 'b -> o -> k -> a -> s -> h' -->
                   <path class="sig-mask-body" pathLength="100"
                     d="M 70 30 C 74 20, 80 12, 79 7 C 77 16, 75 29, 80 33 C 83 34, 86 27, 92 26 C 97 26, 97 34, 91 34 C 87 34, 95 31, 100 24 C 105 16, 107 10, 105 7 C 103 16, 101 28, 101 34 C 103 28, 108 24, 111 26 C 109 30, 107 32, 112 33 C 117 33, 121 25, 117 25 C 113 25, 112 33, 117 34 C 121 34, 125 27, 128 22 C 130 27, 132 33, 127 34 C 131 33, 137 22, 141 7 C 139 17, 137 28, 137 34 C 139 27, 145 24, 147 28 C 148 32, 149 34, 155 29"
@@ -275,9 +278,8 @@
               </defs>
               <g class="sig-ink-group">
                 <text x="90" y="32" text-anchor="middle" class="sig-text" mask="url(#abokashSignMask)">Abokash</text>
-                <path class="sig-flourish" pathLength="100"
-                  d="M 28 40 Q 86 35, 153 38"
-                  fill="none" stroke-width="1.6" stroke-linecap="round" />
+                <path class="sig-flourish" pathLength="100" d="M 28 40 Q 86 35, 153 38" fill="none" stroke-width="1.6"
+                  stroke-linecap="round" />
               </g>
             </svg>
           </div>
@@ -346,10 +348,12 @@
   </div>
 
   <!-- Login Prompt Modal (Shown when unauthenticated user clicks a course) -->
-  <div class="codex-modal-backdrop" id="loginPromptModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+  <div class="codex-modal-backdrop" id="loginPromptModal" role="dialog" aria-modal="true"
+    aria-labelledby="loginModalTitle" hidden>
     <div class="codex-modal-card login-modal-card">
       <button type="button" class="codex-modal-close" onclick="app.closeLoginPromptModal()" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -358,23 +362,30 @@
       <h2 class="login-modal-title" id="loginModalTitle">Mate, why so hurry?</h2>
       <p class="login-modal-sub">Take a breath, and log in first.</p>
       <div class="login-modal-warning" role="note">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
           <line x1="12" y1="9" x2="12" y2="13"></line>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
         </svg>
-        <span>Fake, burner, or throwaway accounts will be permanently banned by Abokash. No appeal will be accepted.</span>
+        <span>Fake, burner, or throwaway accounts will be permanently banned by Abokash. No appeal will be
+          accepted.</span>
       </div>
       <label class="login-confirm-label" for="loginRealAccountCheck">
         <input type="checkbox" id="loginRealAccountCheck" onchange="app.toggleLoginConfirmCheck(this)">
         <span>I confirm I am signing in with my real/professional account.</span>
       </label>
-      <button type="button" class="google-signin-gate-btn login-modal-cta" id="loginGoogleBtn" onclick="app.signInWithGoogle()" disabled>
+      <button type="button" class="google-signin-gate-btn login-modal-cta" id="loginGoogleBtn"
+        onclick="app.signInWithGoogle()" disabled>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          <path fill="#4285F4"
+            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+          <path fill="#34A853"
+            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+          <path fill="#FBBC05"
+            d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+          <path fill="#EA4335"
+            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
         </svg>
         <span>Continue with Google</span>
       </button>
@@ -383,16 +394,19 @@
   </div>
 
   <!-- Banned User Modal (Shown when a banned account is logged out / tries to sign in) -->
-  <div class="codex-modal-backdrop" id="bannedModal" role="alertdialog" aria-modal="true" aria-labelledby="bannedModalTitle" hidden>
+  <div class="codex-modal-backdrop" id="bannedModal" role="alertdialog" aria-modal="true"
+    aria-labelledby="bannedModalTitle" hidden>
     <div class="codex-modal-card banned-modal-card">
       <button type="button" class="codex-modal-close" onclick="app.closeBannedModal()" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
       <div class="banned-icon-badge" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
         </svg>
@@ -404,10 +418,12 @@
   </div>
 
   <!-- Institution Gate Modal (Shown when user reveals a solution without institution set) -->
-  <div class="codex-modal-backdrop inst-gate-backdrop" id="institutionGateModal" role="dialog" aria-modal="true" aria-labelledby="instGateTitle" hidden>
+  <div class="codex-modal-backdrop inst-gate-backdrop" id="institutionGateModal" role="dialog" aria-modal="true"
+    aria-labelledby="instGateTitle" hidden>
     <div class="codex-modal-card inst-gate-card">
       <div class="inst-gate-icon" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 21h18"></path>
           <path d="M5 21V7l8-4v18"></path>
           <path d="M19 21V11l-6-4"></path>
@@ -421,23 +437,31 @@
       <p class="inst-gate-sub">Select your institution to unlock solutions.</p>
 
       <div class="inst-gate-options" id="instGateOptions" role="radiogroup" aria-label="Select your institution">
-        <button type="button" class="inst-option-btn" data-inst="MEC" onclick="app.selectInstitutionOption('MEC', this)">MEC</button>
-        <button type="button" class="inst-option-btn" data-inst="FEC" onclick="app.selectInstitutionOption('FEC', this)">FEC</button>
-        <button type="button" class="inst-option-btn" data-inst="NITER" onclick="app.selectInstitutionOption('NITER', this)">NITER</button>
-        <button type="button" class="inst-option-btn" data-inst="ShEC" onclick="app.selectInstitutionOption('ShEC', this)">ShEC</button>
-        <button type="button" class="inst-option-btn" data-inst="SIMT" onclick="app.selectInstitutionOption('SIMT', this)">SIMT</button>
+        <button type="button" class="inst-option-btn" data-inst="MEC"
+          onclick="app.selectInstitutionOption('MEC', this)">MEC</button>
+        <button type="button" class="inst-option-btn" data-inst="FEC"
+          onclick="app.selectInstitutionOption('FEC', this)">FEC</button>
+        <button type="button" class="inst-option-btn" data-inst="NITER"
+          onclick="app.selectInstitutionOption('NITER', this)">NITER</button>
+        <button type="button" class="inst-option-btn" data-inst="ShEC"
+          onclick="app.selectInstitutionOption('ShEC', this)">ShEC</button>
+        <button type="button" class="inst-option-btn" data-inst="SIMT"
+          onclick="app.selectInstitutionOption('SIMT', this)">SIMT</button>
       </div>
 
       <div class="inst-gate-warning" role="note">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
           <line x1="12" y1="9" x2="12" y2="13"></line>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
         </svg>
-        <span>If you select the wrong institution, you will be permanently banned by Abokash. No appeal will be acceptable.</span>
+        <span>If you select the wrong institution, you will be permanently banned by Abokash. No appeal will be
+          acceptable.</span>
       </div>
 
-      <button type="button" class="inst-confirm-btn" id="instConfirmBtn" onclick="app.confirmInstitutionSelection()" disabled>
+      <button type="button" class="inst-confirm-btn" id="instConfirmBtn" onclick="app.confirmInstitutionSelection()"
+        disabled>
         Confirm &amp; Unlock Solutions
       </button>
     </div>
@@ -448,7 +472,8 @@
     <defs>
       <filter id="paperCrumpleFilter" x="-15%" y="-15%" width="130%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves="1" seed="7" result="crumpleNoise" />
-        <feDisplacementMap id="paperCrumpleDisp" in="SourceGraphic" in2="crumpleNoise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap id="paperCrumpleDisp" in="SourceGraphic" in2="crumpleNoise" scale="0" xChannelSelector="R"
+          yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -461,7 +486,8 @@
       <div class="admin-page-header">
         <div class="admin-modal-title-group">
           <span class="admin-brand-badge" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1"></rect>
               <rect x="14" y="3" width="7" height="7" rx="1"></rect>
               <rect x="14" y="14" width="7" height="7" rx="1"></rect>
@@ -475,21 +501,26 @@
         </div>
         <div class="admin-modal-actions">
           <button type="button" class="admin-action-btn" onclick="app.exportAdminUsersCsv()" title="Export CSV">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
             <span>Export CSV</span>
           </button>
-          <button type="button" class="admin-refresh-btn" onclick="app.loadAdminUsers()" title="Refresh data" aria-label="Refresh data">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="admin-refresh-btn" onclick="app.loadAdminUsers()" title="Refresh data"
+            aria-label="Refresh data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
           </button>
-          <button type="button" class="admin-action-btn admin-back-btn" onclick="app.launchFirstCourse()" title="Back to courses">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="admin-action-btn admin-back-btn" onclick="app.launchFirstCourse()"
+            title="Back to courses">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
@@ -500,8 +531,10 @@
 
       <!-- Admin Section Tabs -->
       <div class="admin-tabs-bar" role="tablist">
-        <button type="button" class="admin-tab-btn active" id="adminTabUsersBtn" role="tab" aria-selected="true" onclick="app.switchAdminTab('users')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="admin-tab-btn active" id="adminTabUsersBtn" role="tab" aria-selected="true"
+          onclick="app.switchAdminTab('users')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -509,23 +542,29 @@
           </svg>
           <span>Users &amp; Telemetry</span>
         </button>
-        <button type="button" class="admin-tab-btn" id="adminTabMessagesBtn" role="tab" aria-selected="false" onclick="app.switchAdminTab('messages')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="admin-tab-btn" id="adminTabMessagesBtn" role="tab" aria-selected="false"
+          onclick="app.switchAdminTab('messages')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
           <span>Messages</span>
           <span class="admin-tab-badge" id="adminInboxUnreadBadge" hidden>0</span>
         </button>
-        <button type="button" class="admin-tab-btn" id="adminTabPublishBtn" role="tab" aria-selected="false" onclick="app.switchAdminTab('publish')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="admin-tab-btn" id="adminTabPublishBtn" role="tab" aria-selected="false"
+          onclick="app.switchAdminTab('publish')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
             <polyline points="16 6 12 2 8 6"></polyline>
             <line x1="12" y1="2" x2="12" y2="15"></line>
           </svg>
           <span>Publish</span>
         </button>
-        <button type="button" class="admin-tab-btn" id="adminTabCursorBtn" role="tab" aria-selected="false" onclick="app.switchAdminTab('cursor')">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="admin-tab-btn" id="adminTabCursorBtn" role="tab" aria-selected="false"
+          onclick="app.switchAdminTab('cursor')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
             <path d="M13 13l6 6"></path>
           </svg>
@@ -535,126 +574,150 @@
 
       <div id="adminUsersTabPane" class="admin-tab-pane">
 
-      <!-- KPI Summary Grid -->
-      <div class="admin-kpi-grid admin-kpi-grid-6">
-        <div class="admin-kpi-card admin-kpi-card-online">
-          <span class="admin-kpi-label"><span class="admin-live-dot" aria-hidden="true"></span>Online Now</span>
-          <strong class="admin-kpi-value" id="adminOnlineNowCount">0</strong>
-        </div>
-        <div class="admin-kpi-card">
-          <span class="admin-kpi-label">Total Users</span>
-          <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
-        </div>
-        <div class="admin-kpi-card">
-          <span class="admin-kpi-label">Active (24h)</span>
-          <strong class="admin-kpi-value" id="adminActiveTodayCount">0</strong>
-        </div>
-        <div class="admin-kpi-card">
-          <span class="admin-kpi-label">Total Logins</span>
-          <strong class="admin-kpi-value" id="adminTotalLoginsCount">0</strong>
-        </div>
-        <div class="admin-kpi-card admin-kpi-card-danger">
-          <span class="admin-kpi-label">Banned</span>
-          <strong class="admin-kpi-value" id="adminBannedCount">0</strong>
-        </div>
-        <div class="admin-kpi-card">
-          <span class="admin-kpi-label">Top Course</span>
-          <strong class="admin-kpi-value admin-kpi-course" id="adminTopCourse">-</strong>
-        </div>
-      </div>
-
-      <!-- Analytics Breakdown Row -->
-      <div class="admin-analytics-grid">
-        <div class="admin-section-card" id="adminCourseBreakdown"></div>
-        <div class="admin-section-card" id="adminDeviceBreakdown"></div>
-      </div>
-      <div class="admin-section-card" id="adminInstitutionBreakdown"></div>
-      <div class="admin-section-card" id="adminCalculatedInsights"></div>
-
-      <!-- Search, Status Filter & Sort Controls -->
-      <div class="admin-toolbar">
-        <div class="admin-search-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="adminUserSearchInput" placeholder="Search by name, email, institution, or course..." oninput="app.renderAdminUsersList()">
-        </div>
-        <div class="admin-status-pills" id="adminStatusPills" role="group" aria-label="Filter by user status">
-          <button type="button" class="admin-status-pill active" onclick="app.setAdminStatusFilter('all', this)">All</button>
-          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('online', this)">Online</button>
-          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('active', this)">Active</button>
-          <button type="button" class="admin-status-pill" onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
-        </div>
-        <div class="codex-select" id="adminInstitutionDropdown">
-          <input type="hidden" id="adminInstitutionFilterSelect" value="all">
-          <button type="button" class="codex-select-trigger" onclick="app.toggleCodexSelect('adminInstitutionDropdown', event)" aria-haspopup="listbox" aria-expanded="false">
-            <span class="codex-select-label" id="adminInstTriggerLabel">All Institutions</span>
-            <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="codex-select-menu" id="adminInstMenu" role="listbox" aria-label="Filter by institution" hidden>
-            <button type="button" class="codex-select-option selected" data-value="all" onclick="app.selectAdminInstFilter('all', this)">
-              <span class="codex-opt-text">All Institutions</span>
-              <span class="codex-opt-count" data-inst-count="all">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="MEC" onclick="app.selectAdminInstFilter('MEC', this)">
-              <span class="codex-opt-text">MEC</span>
-              <span class="codex-opt-count" data-inst-count="MEC">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="FEC" onclick="app.selectAdminInstFilter('FEC', this)">
-              <span class="codex-opt-text">FEC</span>
-              <span class="codex-opt-count" data-inst-count="FEC">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="NITER" onclick="app.selectAdminInstFilter('NITER', this)">
-              <span class="codex-opt-text">NITER</span>
-              <span class="codex-opt-count" data-inst-count="NITER">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="ShEC" onclick="app.selectAdminInstFilter('ShEC', this)">
-              <span class="codex-opt-text">ShEC</span>
-              <span class="codex-opt-count" data-inst-count="ShEC">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="SIMT" onclick="app.selectAdminInstFilter('SIMT', this)">
-              <span class="codex-opt-text">SIMT</span>
-              <span class="codex-opt-count" data-inst-count="SIMT">0</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="none" onclick="app.selectAdminInstFilter('none', this)">
-              <span class="codex-opt-text">Not Set</span>
-              <span class="codex-opt-count" data-inst-count="none">0</span>
-            </button>
+        <!-- KPI Summary Grid -->
+        <div class="admin-kpi-grid admin-kpi-grid-6">
+          <div class="admin-kpi-card admin-kpi-card-online">
+            <span class="admin-kpi-label"><span class="admin-live-dot" aria-hidden="true"></span>Online Now</span>
+            <strong class="admin-kpi-value" id="adminOnlineNowCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Total Users</span>
+            <strong class="admin-kpi-value" id="adminUsersCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Active (24h)</span>
+            <strong class="admin-kpi-value" id="adminActiveTodayCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Total Logins</span>
+            <strong class="admin-kpi-value" id="adminTotalLoginsCount">0</strong>
+          </div>
+          <div class="admin-kpi-card admin-kpi-card-danger">
+            <span class="admin-kpi-label">Banned</span>
+            <strong class="admin-kpi-value" id="adminBannedCount">0</strong>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Top Course</span>
+            <strong class="admin-kpi-value admin-kpi-course" id="adminTopCourse">-</strong>
           </div>
         </div>
 
-        <div class="codex-select" id="adminSortDropdown">
-          <input type="hidden" id="adminUserSortSelect" value="recent">
-          <button type="button" class="codex-select-trigger" onclick="app.toggleCodexSelect('adminSortDropdown', event)" aria-haspopup="listbox" aria-expanded="false">
-            <span class="codex-select-label" id="adminSortTriggerLabel">Sort: Latest Login</span>
-            <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
+        <!-- Analytics Breakdown Row -->
+        <div class="admin-analytics-grid">
+          <div class="admin-section-card" id="adminCourseBreakdown"></div>
+          <div class="admin-section-card" id="adminDeviceBreakdown"></div>
+        </div>
+        <div class="admin-section-card" id="adminInstitutionBreakdown"></div>
+        <div class="admin-section-card" id="adminCalculatedInsights"></div>
+
+        <!-- Search, Status Filter & Sort Controls -->
+        <div class="admin-toolbar">
+          <div class="admin-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-          </button>
-          <div class="codex-select-menu" id="adminSortMenu" role="listbox" aria-label="Sort users" hidden>
-            <button type="button" class="codex-select-option selected" data-value="recent" onclick="app.selectAdminSortOption('recent', 'Sort: Latest Login', this)">
-              <span class="codex-opt-text">Sort: Latest Login</span>
+            <input type="search" id="adminUserSearchInput"
+              placeholder="Search by name, email, institution, or course..." oninput="app.renderAdminUsersList()">
+          </div>
+          <div class="admin-status-pills" id="adminStatusPills" role="group" aria-label="Filter by user status">
+            <button type="button" class="admin-status-pill active"
+              onclick="app.setAdminStatusFilter('all', this)">All</button>
+            <button type="button" class="admin-status-pill"
+              onclick="app.setAdminStatusFilter('online', this)">Online</button>
+            <button type="button" class="admin-status-pill"
+              onclick="app.setAdminStatusFilter('active', this)">Active</button>
+            <button type="button" class="admin-status-pill"
+              onclick="app.setAdminStatusFilter('banned', this)">Banned</button>
+          </div>
+          <div class="codex-select" id="adminInstitutionDropdown">
+            <input type="hidden" id="adminInstitutionFilterSelect" value="all">
+            <button type="button" class="codex-select-trigger"
+              onclick="app.toggleCodexSelect('adminInstitutionDropdown', event)" aria-haspopup="listbox"
+              aria-expanded="false">
+              <span class="codex-select-label" id="adminInstTriggerLabel">All Institutions</span>
+              <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
             </button>
-            <button type="button" class="codex-select-option" data-value="first" onclick="app.selectAdminSortOption('first', 'Sort: First Sign-In', this)">
-              <span class="codex-opt-text">Sort: First Sign-In</span>
+            <div class="codex-select-menu" id="adminInstMenu" role="listbox" aria-label="Filter by institution" hidden>
+              <button type="button" class="codex-select-option selected" data-value="all"
+                onclick="app.selectAdminInstFilter('all', this)">
+                <span class="codex-opt-text">All Institutions</span>
+                <span class="codex-opt-count" data-inst-count="all">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="MEC"
+                onclick="app.selectAdminInstFilter('MEC', this)">
+                <span class="codex-opt-text">MEC</span>
+                <span class="codex-opt-count" data-inst-count="MEC">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="FEC"
+                onclick="app.selectAdminInstFilter('FEC', this)">
+                <span class="codex-opt-text">FEC</span>
+                <span class="codex-opt-count" data-inst-count="FEC">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="NITER"
+                onclick="app.selectAdminInstFilter('NITER', this)">
+                <span class="codex-opt-text">NITER</span>
+                <span class="codex-opt-count" data-inst-count="NITER">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="ShEC"
+                onclick="app.selectAdminInstFilter('ShEC', this)">
+                <span class="codex-opt-text">ShEC</span>
+                <span class="codex-opt-count" data-inst-count="ShEC">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="SIMT"
+                onclick="app.selectAdminInstFilter('SIMT', this)">
+                <span class="codex-opt-text">SIMT</span>
+                <span class="codex-opt-count" data-inst-count="SIMT">0</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="none"
+                onclick="app.selectAdminInstFilter('none', this)">
+                <span class="codex-opt-text">Not Set</span>
+                <span class="codex-opt-count" data-inst-count="none">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="codex-select" id="adminSortDropdown">
+            <input type="hidden" id="adminUserSortSelect" value="recent">
+            <button type="button" class="codex-select-trigger"
+              onclick="app.toggleCodexSelect('adminSortDropdown', event)" aria-haspopup="listbox" aria-expanded="false">
+              <span class="codex-select-label" id="adminSortTriggerLabel">Sort: Latest Login</span>
+              <svg class="codex-select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
             </button>
-            <button type="button" class="codex-select-option" data-value="logins" onclick="app.selectAdminSortOption('logins', 'Sort: Most Logins', this)">
-              <span class="codex-opt-text">Sort: Most Logins</span>
-            </button>
-            <button type="button" class="codex-select-option" data-value="name" onclick="app.selectAdminSortOption('name', 'Sort: Name (A-Z)', this)">
-              <span class="codex-opt-text">Sort: Name (A-Z)</span>
-            </button>
+            <div class="codex-select-menu" id="adminSortMenu" role="listbox" aria-label="Sort users" hidden>
+              <button type="button" class="codex-select-option selected" data-value="recent"
+                onclick="app.selectAdminSortOption('recent', 'Sort: Latest Login', this)">
+                <span class="codex-opt-text">Sort: Latest Login</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="first"
+                onclick="app.selectAdminSortOption('first', 'Sort: First Sign-In', this)">
+                <span class="codex-opt-text">Sort: First Sign-In</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="logins"
+                onclick="app.selectAdminSortOption('logins', 'Sort: Most Logins', this)">
+                <span class="codex-opt-text">Sort: Most Logins</span>
+              </button>
+              <button type="button" class="codex-select-option" data-value="name"
+                onclick="app.selectAdminSortOption('name', 'Sort: Name (A-Z)', this)">
+                <span class="codex-opt-text">Sort: Name (A-Z)</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Users List -->
-      <div class="admin-users-list" id="adminUsersList">
-        <p class="admin-loading-text">Loading users...</p>
-      </div>
+        <!-- Users List -->
+        <div class="admin-users-list" id="adminUsersList">
+          <p class="admin-loading-text">Loading users...</p>
+        </div>
       </div><!-- /adminUsersTabPane -->
 
       <!-- Admin Messages Inbox Pane -->
@@ -668,7 +731,8 @@
           </aside>
           <div class="admin-chat-pane" id="adminChatThreadView">
             <div class="admin-chat-empty">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
               <p>Select a student from the left or click <strong>Message</strong> on any user card.</p>
@@ -682,7 +746,8 @@
         <div class="admin-publish-header-card">
           <div>
             <h3 class="admin-publish-heading">Solution Visibility Controls</h3>
-            <p class="admin-publish-sub">Unpublished sections stay hidden from students (only Admin can preview them). Changes go live immediately.</p>
+            <p class="admin-publish-sub">Unpublished sections stay hidden from students (only Admin can preview them).
+              Changes go live immediately.</p>
           </div>
         </div>
         <div class="admin-publish-grid" id="adminPublishControlsGrid"></div>
@@ -706,8 +771,10 @@
             <div class="user-chat-status">Direct message to Admin</div>
           </div>
         </div>
-        <button type="button" class="codex-modal-close static-close" onclick="app.toggleUserChatDrawer(false)" aria-label="Close chat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="codex-modal-close static-close" onclick="app.toggleUserChatDrawer(false)"
+          aria-label="Close chat">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -719,7 +786,8 @@
       <form class="user-chat-form" onsubmit="app.sendUserChatMessage(event)">
         <input type="text" id="userChatInput" placeholder="Write a message..." autocomplete="off" maxlength="600">
         <button type="submit" class="user-chat-send-btn" aria-label="Send message">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
           </svg>
@@ -762,7 +830,7 @@
   <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script defer src="app.js?v=20261209_0108"></script>
+  <script defer src="app.js?v=20261209_1940"></script>
 </body>
 
 </html>

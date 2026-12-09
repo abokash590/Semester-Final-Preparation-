@@ -3828,7 +3828,7 @@ class CodexApp {
     // 1. Final Exam Years (Chronological: 2023 first, then 2024)
     const years = [2023, 2024];
     const navHtml = years.map((yr, idx) => {
-      const yrQuestions = this.rawQuestions.filter(q => q.year == yr && q.exam !== 'term' && !String(q.qno || '').toUpperCase().includes('TERM'));
+      const yrQuestions = this.rawQuestions.filter(q => q.year == yr && q.exam !== 'term' && q.exam !== 'suggestion' && !String(q.qno || '').toUpperCase().includes('TERM'));
       const isActive = idx === 0;
 
       const qNodes = yrQuestions.map(q => {
@@ -3883,7 +3883,23 @@ class CodexApp {
       </div>
     `;
 
-    this.dom.yearScrollspyNav.innerHTML = navHtml + termTestHtml;
+    const suggestionQuestions = this.rawQuestions.filter(q => q.exam === 'suggestion');
+    const suggestionNavHtml = suggestionQuestions.length > 0 ? `
+      <div class="scrollspy-item" data-year="niter-suggestion" onclick="app.scrollToSection('niter-suggestion')">
+        <div class="scrollspy-link">
+          <span class="scrollspy-indicator-line"></span>
+          <span class="scrollspy-label">NITER SUGGESTION</span>
+        </div>
+        <div class="scrollspy-thread" aria-label="NITER Suggestion Questions">
+          ${suggestionQuestions.map((sq, i) => {
+            const shortS = `Q${i + 1}`;
+            return `<button type="button" class="scrollspy-thread-node scrollspy-q-dot" data-qid="${sq.id}" onclick="event.stopPropagation(); app.scrollToQuestion('${sq.id}')" title="${this.escapeAuthText(sq.qno || shortS)}">${shortS}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    this.dom.yearScrollspyNav.innerHTML = navHtml + termTestHtml + suggestionNavHtml;
 
     // Mobile scrollspy bar (<900px)
     if (this.dom.mobileScrollspyBar) {
@@ -3904,7 +3920,14 @@ class CodexApp {
         </button>
       `;
 
-      this.dom.mobileScrollspyBar.innerHTML = mobileHtml + mobileTermHtml;
+      const mobileSugHtml = suggestionQuestions.length > 0 ? `
+        <button type="button" class="mobile-scrollspy-item" data-year="niter-suggestion" onclick="app.scrollToSection('niter-suggestion')">
+          <span class="scrollspy-indicator-line"></span>
+          <span class="scrollspy-label">NITER SUGGESTION</span>
+        </button>
+      ` : "";
+
+      this.dom.mobileScrollspyBar.innerHTML = mobileHtml + mobileTermHtml + mobileSugHtml;
     }
   }
 
@@ -3925,7 +3948,7 @@ class CodexApp {
     let totalRendered = 0;
 
     years.forEach(yr => {
-      const yrQuestions = list.filter(q => q.year == yr && q.exam !== 'term' && !String(q.qno || '').toUpperCase().includes('TERM'));
+      const yrQuestions = list.filter(q => q.year == yr && q.exam !== 'term' && q.exam !== 'suggestion' && !String(q.qno || '').toUpperCase().includes('TERM'));
       if (yrQuestions.length === 0) return;
 
       const section = document.createElement("section");
@@ -3976,6 +3999,32 @@ class CodexApp {
 
     container.appendChild(termSection);
     this.renderTermTestCards(currentCollege);
+
+    // 4. Append NITER Suggestion Section (when present, e.g., SS-4103)
+    const suggestionQuestions = list.filter(q => q.exam === 'suggestion');
+    if (suggestionQuestions.length > 0) {
+      const sugSection = document.createElement("section");
+      sugSection.className = "year-section-wrapper niter-suggestion-section";
+      sugSection.id = "year-section-niter-suggestion";
+      sugSection.dataset.year = "niter-suggestion";
+
+      sugSection.innerHTML = `
+        <div class="year-section-divider reveal-on-scroll">
+          <span class="year-badge-lg">NITER SUGGESTION</span>
+          <span class="year-section-sub">${suggestionQuestions.length} Important Topics • Note-Aligned Solutions</span>
+        </div>
+        <div class="year-cards-list" id="cards-list-niter-suggestion"></div>
+      `;
+
+      const sugCardsContainer = sugSection.querySelector("#cards-list-niter-suggestion");
+      suggestionQuestions.forEach(q => {
+        const card = this.createQuestionCard(q);
+        sugCardsContainer.appendChild(card);
+        totalRendered++;
+      });
+
+      container.appendChild(sugSection);
+    }
 
     if (this.dom.emptyState) {
       this.dom.emptyState.hidden = totalRendered > 0;
