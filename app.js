@@ -4054,8 +4054,12 @@ class CodexApp {
     out = out.replace(/\n\n+/g, '<div class="set-subpart-gap"></div>');
     out = out.replace(/\n(?!\s*<)/g, '<br>');
 
-    // Bold text **word**
+    // Bold, Highlight, Inline Code, and Italics
     out = out.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(/&lt;mark&gt;([\s\S]*?)&lt;\/mark&gt;/gi, '<mark>$1</mark>');
+    out = out.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
+    out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    out = out.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
 
     // Horizontally align adjacent Initial State and Final State tables (e.g. 8-puzzle problems)
     const puzzlePattern = /(?:<strong>\s*Initial State:?\s*<\/strong>|Initial State:?)\s*(?:<br>|\s)*<div class="table-scroll-wrapper"><table class="data-table">([\s\S]*?)<\/table><\/div>\s*(?:<div class="set-subpart-gap"><\/div>|<br>|\s)*(?:<strong>\s*Final State:?\s*<\/strong>|Final State:?)\s*(?:<br>|\s)*<div class="table-scroll-wrapper"><table class="data-table">([\s\S]*?)<\/table><\/div>/gi;

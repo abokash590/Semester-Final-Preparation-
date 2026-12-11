@@ -3987,7 +3987,26 @@ body.is-home-view .app-header,
 }
 
 .subpart-step-item {
-  line-height: 1.75;
+  line-height: 1.78;
+}
+
+.subpart-step-item ul,
+.subpart-step-item ol {
+  margin: 8px 0 6px 0;
+  padding-left: 20px;
+}
+
+.subpart-step-item li {
+  margin-bottom: 7px;
+}
+
+.subpart-step-item mark {
+  background: #ecfdf5;
+  color: #064e3b;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  border-bottom: 1.5px solid #6ee7b7;
 }
 
 .subpart-step-item strong:first-child {

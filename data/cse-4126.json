@@ -1130,7 +1130,15 @@
         "topics": [
           "Data Science Lifecycle & Pipelines"
         ],
-        "question": "Define Data, Information, Knowledge, and Data Science. Illustrate the relationship among them. [5]"
+        "question": "Define Data, Information, Knowledge, and Data Science. Illustrate the relationship among them. [5]",
+        "solution": {
+          "steps": [
+            "**In Simple Words:** Think of these four terms as a staircase — we start with raw unorganized numbers, give them context to make sense, uncover patterns to act on, and use **Data Science** as the engine that climbs this staircase.\n\n```mermaid\nflowchart LR\n  D[\"1. Data<br/>(Raw Facts)\"] --> I[\"2. Information<br/>(Organized Context)\"] --> K[\"3. Knowledge<br/>(Actionable Patterns)\"] --> DS[\"Data Science<br/>(Methods & Tools Driving It)\"]\n```",
+            "**1. Core Definitions (Point by Point):**\n\n- **Data:** Raw, unprocessed facts, symbols, or measurements with no context on their own (e.g., `38.5`, `102`, `Dhaka`).\n\n- **Information:** <mark>Data that has been cleaned, organized, and given context</mark> so it answers basic questions like *who, what, or when* (e.g., *\"Patient #102 has a body temperature of 38.5 C\"*).\n\n- **Knowledge:** <mark>Actionable rules, patterns, or insights</mark> extracted from information through analysis and experience (e.g., *\"Temperatures above 38 C combined with cough indicate a probable fever infection\"*).\n\n- **Data Science:** An interdisciplinary field combining **statistics, mathematics, programming, and domain knowledge** to turn messy data into reliable knowledge and predictions.",
+            "**2. How They Connect (Step-by-Step Transition):**\n\n1. **Data -> Information:** Cleaning and structuring raw records removes noise and adds labels.\n\n2. **Information -> Knowledge:** Statistical analysis and ML models find hidden relationships and trends.\n\n3. **Role of Data Science:** Data Science provides the full pipeline (collection, preprocessing, EDA, modeling, visualization) that converts raw **Data** into decision-ready **Knowledge**."
+          ],
+          "answer": "Data (raw facts) becomes Information (contextualized data) through organization, which Data Science analyzes to produce Knowledge (actionable insights for decisions)."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt1-q2",
@@ -1140,7 +1148,15 @@
         "topics": [
           "Data Preprocessing & Normalization"
         ],
-        "question": "Explain how correlation between attributes helps reduce attributes without losing much information, with a simple example. [5]"
+        "question": "Explain how correlation between attributes helps reduce attributes without losing much information, with a simple example. [5]",
+        "solution": {
+          "steps": [
+            "**Why Correlation Matters Here:** When two numeric features always move together, keeping both is like carrying two identical keys to the same lock. <mark>Correlation lets us spot redundant attributes and safely drop one without losing information.</mark>",
+            "**Step 1 — Measure Linear Relationship (Pearson's $r$):**\n\nFrom the Data Integration lecture (`03-00`), we compute the correlation coefficient between attributes $A$ and $B$:\n\n$$r_{A,B} = \\frac{\\sum_{i=1}^{n} (a_i - \\bar{a})(b_i - \\bar{b})}{n \\sigma_A \\sigma_B}$$\n\n- If $r_{A,B} \\approx +1$ or $-1$ (strong linear correlation), $A$ and $B$ carry almost identical information.\n- If $r_{A,B} \\approx 0$, the attributes are independent and **both** should be kept.",
+            "**Step 2 — Simple Worked Example:**\n\nSuppose a student dataset has two attributes for 4 students:\n\n| Student | Study Hours ($A$) | Practice Problems Solved ($B = 5A$) |\n| :---: | :---: | :---: |\n| 1 | 2 | 10 |\n| 2 | 4 | 20 |\n| 3 | 6 | 30 |\n| 4 | 8 | 40 |\n\n- Means: $\\bar{A} = 5$, $\\bar{B} = 25$.\n- Notice every increase of $2$ hours adds $10$ problems ($B = 5A$), giving **$r_{A,B} = +1.0$**.\n\n**Step 3 — Decision:** Since $B$ is 100% predictable from $A$, we can drop $B$ and reduce dimensions from 2 attributes to 1 while retaining all predictive signal."
+          ],
+          "answer": "Highly correlated attributes (|r| near 1) are statistically redundant; dropping one (e.g., dropping B when B = 5A gives r = +1.0) reduces dimensionality without losing useful information."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt1-q3",
@@ -1150,7 +1166,16 @@
         "topics": [
           "Data Preprocessing & Normalization"
         ],
-        "question": "Given X = [12, 18, 23, 27, 31, 35, 39, 42, 47, 51, 56, 61], apply smoothing by bin means using 3 equal-width bins. [5]"
+        "question": "Given X = [12, 18, 23, 27, 31, 35, 39, 42, 47, 51, 56, 61], apply smoothing by bin means using 3 equal-width bins. [5]",
+        "solution": {
+          "steps": [
+            "**Goal:** Group the 12 sorted study times into **3 equal-width bins** and smooth noisy fluctuations by replacing every value with its bin's average (`05-01.binning 1.pdf` & `Binning.pdf`).",
+            "**Step 1 — Calculate Equal-Width Bin Intervals:**\n\nGiven $X = [12, 18, 23, 27, 31, 35, 39, 42, 47, 51, 56, 61]$:\n\n- $\\min = 12$, $\\max = 61$, number of bins $N = 3$.\n\n$$\\text{Bin Width} = \\frac{\\max - \\min}{N} = \\frac{61 - 12}{3} = \\frac{49}{3} \\approx 16.33$$\n\n- **Bin 1 interval:** $[12,\\; 28.33]$\n- **Bin 2 interval:** $(28.33,\\; 44.67]$\n- **Bin 3 interval:** $(44.67,\\; 61]$",
+            "**Step 2 — Partition Values & Compute Each Bin Mean:**\n\n| Bin | Interval | Assigned Values | Bin Mean Calculation |\n| :--- | :--- | :--- | :--- |\n| **Bin 1** | $[12,\\; 28.33]$ | $12, 18, 23, 27$ | $\\frac{12 + 18 + 23 + 27}{4} = \\frac{80}{4} = \\mathbf{20}$ |\n| **Bin 2** | $(28.33,\\; 44.67]$ | $31, 35, 39, 42$ | $\\frac{31 + 35 + 39 + 42}{4} = \\frac{147}{4} = \\mathbf{36.75}$ |\n| **Bin 3** | $(44.67,\\; 61]$ | $47, 51, 56, 61$ | $\\frac{47 + 51 + 56 + 61}{4} = \\frac{215}{4} = \\mathbf{53.75}$ |",
+            "**Step 3 — Final Smoothed Dataset:**\n\nReplacing each original value with its corresponding bin mean gives:\n\n$$\\text{Smoothed } X = [20,\\; 20,\\; 20,\\; 20,\\; 36.75,\\; 36.75,\\; 36.75,\\; 36.75,\\; 53.75,\\; 53.75,\\; 53.75,\\; 53.75]$$\n\n*Quick Exam Tip:* Notice here each bin also happens to hold 4 values, so verify your intervals first using $\\frac{\\max - \\min}{N}$ before grouping!"
+          ],
+          "answer": "Bin width = 16.33; Bin means are 20, 36.75, and 53.75, giving [20, 20, 20, 20, 36.75, 36.75, 36.75, 36.75, 53.75, 53.75, 53.75, 53.75]."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt1-q4",
@@ -1160,7 +1185,15 @@
         "topics": [
           "Data Preprocessing & Normalization"
         ],
-        "question": "Explain Concept Hierarchy generation. [5]"
+        "question": "Explain Concept Hierarchy generation. [5]",
+        "solution": {
+          "steps": [
+            "**In Simple Words:** Instead of analyzing thousands of exact addresses or exact ages, <mark>Concept Hierarchy Generation</mark> climbs from detailed low-level values to broader high-level concepts (`Data Discretization and Concept Hierarchy Generation.pdf`).\n\n```mermaid\nflowchart BT\n  L1[\"Street\"] --> L2[\"City\"] --> L3[\"Division / State\"] --> L4[\"Country\"]\n```",
+            "**Why We Generate Concept Hierarchies:**\n\n1. **Simplifies Data:** Replaces many fine-grained values with clean, human-readable groups.\n2. **Enables Multi-Level Analysis:** Supports **Roll-up** (zooming out from city to country) and **Drill-down** (zooming back in).",
+            "**Four Standard Generation Methods (From Lecture Notes):**\n\n1. **Schema-Level Attribute Ordering:** Domain experts specify a natural order among attributes in a schema (e.g., `street < city < province < country`).\n\n2. **Explicit Set-Grouping:** Manually grouping discrete values into meaningful labels (e.g., `{0–17} -> Youth`, `{18–59} -> Adult`, `{60+} -> Senior`).\n\n3. **Automatic Generation by Distinct Value Count:** Attributes with **fewer distinct values** sit higher in the hierarchy (e.g., `country` has far fewer unique values than `city`, and `city` has fewer than `street`).\n\n4. **Numeric Discretization / Binning:** Splitting continuous numbers into intervals (e.g., `0–20k`, `20k–50k`, `50k+`) and recursively merging them into higher tiers."
+          ],
+          "answer": "Concept Hierarchy Generation maps specific low-level data to general high-level concepts (e.g., street -> city -> country) via schema ordering, set-grouping, distinct-value counts, or numeric binning."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt1-q5",
@@ -1170,7 +1203,15 @@
         "topics": [
           "Data Preprocessing & Normalization"
         ],
-        "question": "What is data normalization? Normalize [45, 52, 60, 68, 70, 75, 82, 90] using Z-score normalization. [1+4]"
+        "question": "What is data normalization? Normalize [45, 52, 60, 68, 70, 75, 82, 90] using Z-score normalization. [1+4]",
+        "solution": {
+          "steps": [
+            "**Part 1 — What is Data Normalization? (1 Mark)**\n\n- **Definition:** <mark>Data normalization scales numeric attributes into a common, standardized range</mark> (such as $[0, 1]$ or zero mean with unit variance).\n- **Why It Matters:** Without normalization, a large-scale feature (like income `80,000`) overpowers a small-scale feature (like age `22`) in distance-based models like KNN or K-Means.",
+            "**Part 2 — Z-Score Normalization (4 Marks)**\n\nWe transform each score $x_i$ using:\n\n$$z_i = \\frac{x_i - \\mu}{\\sigma}$$\n\n**Step 1 — Find the Mean ($\\mu$) for $n = 8$:**\n\n$$\\mu = \\frac{45 + 52 + 60 + 68 + 70 + 75 + 82 + 90}{8} = \\frac{542}{8} = \\mathbf{67.75}$$",
+            "**Step 2 — Intermediate Deviations & Standard Deviation ($\\sigma$):**\n\n| $x_i$ | $x_i - \\mu$ | $(x_i - \\mu)^2$ | $z_i = \\frac{x_i - 67.75}{14.06}$ |\n| :---: | :---: | :---: | :---: |\n| 45 | $-22.75$ | $517.5625$ | **$-1.62$** |\n| 52 | $-15.75$ | $248.0625$ | **$-1.12$** |\n| 60 | $-7.75$ | $60.0625$ | **$-0.55$** |\n| 68 | $+0.25$ | $0.0625$ | **$+0.02$** |\n| 70 | $+2.25$ | $5.0625$ | **$+0.16$** |\n| 75 | $+7.25$ | $52.5625$ | **$+0.52$** |\n| 82 | $+14.25$ | $203.0625$ | **$+1.01$** |\n| 90 | $+22.25$ | $495.0625$ | **$+1.58$** |\n\n- Sum of squared deviations: $\\sum (x_i - \\mu)^2 = 1581.5$\n- Population SD: $\\sigma = \\sqrt{\\frac{1581.5}{8}} = \\sqrt{197.6875} \\approx \\mathbf{14.06}$\n\n*Quick Exam Tip:* <mark>Values below the mean become negative $z$-scores, and values above the mean become positive.</mark> (If your teacher uses sample SD $s = \\sqrt{1581.5 / 7} \\approx 15.03$, the normalized values are $[-1.51, -1.05, -0.52, 0.02, 0.15, 0.48, 0.95, 1.48]$.)"
+          ],
+          "answer": "Mean = 67.75, SD = 14.06; Z-normalized dataset = [-1.62, -1.12, -0.55, 0.02, 0.16, 0.52, 1.01, 1.58]."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt1-q6",
@@ -1180,7 +1221,16 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "From the box plot: (a) Minimum & Maximum, (b) Median, (c) Interquartile Range (IQR). [1+1.5+2.5]"
+        "question": "From the box plot: (a) Minimum & Maximum, (b) Median, (c) Interquartile Range (IQR). [1+1.5+2.5]",
+        "solution": {
+          "steps": [
+            "**How to Read the Box Plot:** Look at the number line from `0` to `30` (each tick mark increases by **2**). Follow the five-number summary from left to right:",
+            "**(a) Minimum and Maximum Values (1 Mark):**\n\n- **Minimum:** The left whisker ends halfway between `4` and `6` $\\implies \\mathbf{5}$.\n- **Maximum:** The right whisker ends halfway between `24` and `26` $\\implies \\mathbf{25}$.",
+            "**(b) Median Value (1.5 Marks):**\n\n- The bold vertical line inside the box sits directly on **`16`** $\\implies \\text{Median } (Q_2) = \\mathbf{16}$.",
+            "**(c) Interquartile Range — IQR (2.5 Marks):**\n\n- Left edge of the box ($Q_1$, 25th percentile) $= \\mathbf{10}$.\n- Right edge of the box ($Q_3$, 75th percentile) sits halfway between `22` and `24` $= \\mathbf{23}$.\n\n$$\\text{IQR} = Q_3 - Q_1 = 23 - 10 = \\mathbf{13}$$\n\n*Quick Exam Tip:* <mark>IQR measures the spread of the middle 50% of the data</mark> (the width of the box itself), so always read the two box edges—not the whiskers!"
+          ],
+          "answer": "(a) Minimum = 5, Maximum = 25; (b) Median = 16; (c) IQR = Q3 - Q1 = 23 - 10 = 13."
+        }
       }
     ],
     "similar_to": [],
@@ -1213,7 +1263,14 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Why is Exploratory Data Analysis (EDA) important? Explain any three common activities performed during EDA. [5]"
+        "question": "Why is Exploratory Data Analysis (EDA) important? Explain any three common activities performed during EDA. [5]",
+        "solution": {
+          "steps": [
+            "**Why EDA Is Important:** Before jumping into Machine Learning, <mark>Exploratory Data Analysis (EDA) lets us \"listen\" to the data</mark> so we do not feed flawed, biased, or misunderstood data into a model:\n\n1. **Reveals Data Structure:** Shows distributions, skewness, and natural groupings.\n2. **Catches Data Quality Issues Early:** Exposes missing values (`NaN`), duplicates, and extreme outliers.\n3. **Guides Feature & Model Selection:** Helps verify assumptions (like linearity) and spot correlated features.",
+            "**Three Common Activities Performed During EDA:**\n\n1. **Computing Summary Statistics:** Finding central tendency (**mean, median, mode**) and spread (**variance, standard deviation, IQR**) to summarize each column numerically.\n\n2. **Data Visualization (`08. Lecture_data_visualization`):** Plotting **histograms, box plots, and scatter plots** to visually spot outliers, trends, and relationships that raw tables hide.\n\n3. **Missing Value & Correlation Analysis:** Checking which columns have null values and building a correlation matrix to detect redundant or strongly predictive variables."
+          ],
+          "answer": "EDA is essential for understanding distributions, spotting anomalies, and guiding model choice; three key activities are summary statistics, data visualization (histograms/box/scatter plots), and missing-value/correlation checks."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt2-q2",
@@ -1223,7 +1280,14 @@
         "topics": [
           "Regression & Classification"
         ],
-        "question": "Differentiate between Linear Regression and Logistic Regression. [5]"
+        "question": "Differentiate between Linear Regression and Logistic Regression. [5]",
+        "solution": {
+          "steps": [
+            "**In Simple Words (`05-02. Lecture_regression.pdf`):** Both algorithms draw a mathematical relationship from features $X$ — **Linear Regression** predicts *\"how much?\"* (a number), whereas **Logistic Regression** predicts *\"which class?\"* (a probability between 0 and 1).",
+            "**Key Differences:**\n\n| Basis | Linear Regression | Logistic Regression |\n| :--- | :--- | :--- |\n| **Problem Type** | **Regression** (continuous numeric target) | **Classification** (categorical / binary target) |\n| **Output Range** | Unbounded $(-\\infty, +\\infty)$ | Probability bounded in $(0, 1)$ |\n| **Model Equation** | $y = \\beta_0 + \\beta_1 x$ (straight line) | $\\hat{p} = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x)}}$ (**Sigmoid** S-curve) |\n| **Loss Function** | Mean Squared Error (MSE) | Binary Cross-Entropy (Log Loss) |\n| **Real Example** | Predicting house price or student GPA | Predicting spam vs. not-spam, pass vs. fail |\n\n*Quick Exam Tip:* <mark>Never confuse the name \"Logistic Regression\"—despite having \"Regression\" in its name, it is a classification algorithm.</mark>"
+          ],
+          "answer": "Linear Regression predicts unbounded continuous values with a straight line and MSE; Logistic Regression predicts bounded probabilities (0 to 1) for classification using the Sigmoid function and Log Loss."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt2-q3",
@@ -1233,7 +1297,15 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Explain two common data collection methods with examples, and mention one challenge. [5]"
+        "question": "Explain two common data collection methods with examples, and mention one challenge. [5]",
+        "solution": {
+          "steps": [
+            "**Why It Matters (`02. Data Collection#up.pptx`):** Even the smartest ML algorithm fails on poor data—<mark>a model is only as good as the data collected for it.</mark>",
+            "**Two Common Data Collection Methods:**\n\n1. **Surveys & Questionnaires:** Gathering structured answers directly from respondents using online forms or paper questionnaires.\n   - *Example:* Collecting student feedback on course load and preferred learning mode using a Google Form.\n\n2. **Web Scraping / Automated API Collection:** Programmatically extracting live data from websites or public APIs.\n   - *Example:* Scraping daily product prices and customer reviews from an e-commerce site using Python `BeautifulSoup`, or pulling live weather metrics via an API.",
+            "**One Major Challenge in Data Collection:**\n\n- **Missing, Noisy, or Biased Data:** Respondents may skip questions or give inaccurate answers, and scraped web pages often change layout or contain incomplete records—requiring heavy data cleaning before analysis."
+          ],
+          "answer": "Two common methods are Surveys/Questionnaires (e.g., student feedback forms) and Web Scraping/APIs (e.g., e-commerce price extraction); a key challenge is dealing with missing, noisy, or biased data."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt2-q4",
@@ -1243,7 +1315,14 @@
         "topics": [
           "Dimensionality Reduction & PCA"
         ],
-        "question": "Why is Data Reduction important? Explain how PCA reduces attributes while preserving important information. [5]"
+        "question": "Why is Data Reduction important? Explain how PCA reduces attributes while preserving important information. [5]",
+        "solution": {
+          "steps": [
+            "**Why Data Reduction Is Important (`04` & `05-00` Lectures):** Real-world datasets often contain hundreds of columns and terabytes of rows. <mark>Data reduction shrinks dataset volume while preserving analytical integrity</mark>:\n\n1. **Faster Computation:** Cuts training time and storage/memory requirements.\n2. **Prevents Overfitting:** Removes noisy and redundant features (mitigating the Curse of Dimensionality).\n3. **Easier Visualization:** Compresses high-dimensional data into 2D or 3D for human inspection.",
+            "**How PCA Reduces Attributes Step by Step:**\n\n```mermaid\nflowchart LR\n  S1[\"1. Standardize Data\"] --> S2[\"2. Covariance Matrix\"] --> S3[\"3. Eigenvalues & Vectors\"] --> S4[\"4. Project onto Top k PCs\"]\n```\n\n1. **Standardize Features:** Scale attributes to zero mean and unit variance so large-scale columns do not dominate.\n2. **Compute Covariance Matrix:** Calculate $\\Sigma = \\frac{1}{n-1} Z^\\top Z$ to measure how features vary together.\n3. **Find Principal Components:** Compute eigenvalues ($\\lambda_i$) and orthogonal eigenvectors ($v_i$) of $\\Sigma$.\n4. **Keep Top $k$ Components:** <mark>Select the $k$ eigenvectors with the largest eigenvalues</mark> (highest variance) and project data via $Y = ZW_k$—discarding low-variance noise while keeping most of the information."
+          ],
+          "answer": "Data reduction saves time/storage and prevents overfitting; PCA standardizes features, decomposes the covariance matrix, and projects data onto the top k orthogonal components capturing maximum variance."
+        }
       },
       {
         "id": "cse-4126-term-shec-tt2-q5",
@@ -1253,7 +1332,16 @@
         "topics": [
           "Data Preprocessing & Normalization"
         ],
-        "question": "Apply KNN imputation (K = 2) to replace the two NaN values in matrix A and show the resulting matrix. [5]"
+        "question": "Apply KNN imputation (K = 2) to replace the two NaN values in matrix A and show the resulting matrix. [5]",
+        "solution": {
+          "steps": [
+            "**In Simple Words:** Instead of filling a missing cell with the whole column's average, <mark>KNN Imputation finds the $K = 2$ most similar rows</mark> based on the known columns and averages their values.",
+            "**Step 1 — Impute $A_{2,2}$ (Row 2: $[21,\\; \\text{NaN},\\; 41]$):**\n\nCompare Row 2 against complete rows that have Column 2 observed (**Row 1** and **Row 4**) using Euclidean distance on Columns 1 and 3:\n\n- $d(R_2, R_1) = \\sqrt{(21 - 23)^2 + (41 - 36)^2} = \\sqrt{4 + 25} = \\sqrt{29} \\approx 5.39$\n- $d(R_2, R_4) = \\sqrt{(21 - 25)^2 + (41 - 45)^2} = \\sqrt{16 + 16} = \\sqrt{32} \\approx 5.66$\n\nTaking the $K = 2$ nearest neighbors (**Row 1** with $10$ and **Row 4** with $15$):\n\n$$A_{2,2} = \\frac{10 + 15}{2} = \\mathbf{12.5}$$",
+            "**Step 2 — Impute $A_{3,1}$ (Row 3: $[\\text{NaN},\\; 19,\\; 49]$):**\n\nCompare Row 3 against complete rows that have Column 1 observed (**Row 1** and **Row 4**) using Columns 2 and 3:\n\n- $d(R_3, R_4) = \\sqrt{(19 - 15)^2 + (49 - 45)^2} = \\sqrt{16 + 16} = \\sqrt{32} \\approx 5.66$\n- $d(R_3, R_1) = \\sqrt{(19 - 10)^2 + (49 - 36)^2} = \\sqrt{81 + 169} = \\sqrt{250} \\approx 15.81$\n\nTaking the $K = 2$ nearest complete neighbors (**Row 4** with $25$ and **Row 1** with $23$):\n\n$$A_{3,1} = \\frac{25 + 23}{2} = \\mathbf{24}$$\n\n*(Quick Exam Note: If partial Row 2 is also included using scaled single-column distance $\\sqrt{2 \\cdot (49 - 41)^2} \\approx 11.31 < 15.81$, the 2 neighbors become Row 4 ($25$) and Row 2 ($21$), giving $\\frac{25 + 21}{2} = 23$.)*",
+            "**Step 3 — Final Imputed Matrix:**\n\n$$A_{\\text{imputed}} = \\begin{bmatrix} 23 & 10 & 36 \\\\ 21 & 12.5 & 41 \\\\ 24 & 19 & 49 \\\\ 25 & 15 & 45 \\end{bmatrix}$$"
+          ],
+          "answer": "Using K = 2 nearest complete neighbors: A[2,2] = 12.5 and A[3,1] = 24 (or 23 if partial Row 2 is included with scaled distance)."
+        }
       }
     ],
     "similar_to": [],
