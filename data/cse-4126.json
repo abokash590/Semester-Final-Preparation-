@@ -1104,5 +1104,237 @@
         "question": "Chi-Square Test of Independence on Gender vs Learning Method at alpha = 0.05. Critical value = 5.991 (df=2). Reject or Fail to Reject H0?"
       }
     ]
+  },
+  {
+    "id": "cse-4126-term-shec-tt1",
+    "course": "CSE-4126",
+    "exam": "term",
+    "college": "ShEC",
+    "term_no": 1,
+    "set_no": 1,
+    "year": 2025,
+    "qno": "Term Test 1",
+    "marks": 25,
+    "topics": [
+      "Data Science Lifecycle & Pipelines",
+      "Data Preprocessing & Normalization",
+      "Exploratory Data Analysis (EDA)"
+    ],
+    "question": "**There are six questions. Answer any five.** *(Time: 1.0 hour, Marks: 25)*\n\n1. Define Data, Information, Knowledge, and Data Science. Illustrate the relationship among them. **[5]**  \n2. A data analyst wants to reduce the number of attributes without losing much information. Explain how correlation between attributes can help in making this decision, and demonstrate the process with a simple example. **[5]**  \n3. Given the daily study time (in minutes) of 12 students, $X = [12, 18, 23, 27, 31, 35, 39, 42, 47, 51, 56, 61]$, apply smoothing by bin means using 3 equal-width bins and obtain the final smoothed dataset. **[5]**  \n4. Explain Concept Hierarchy generation. **[5]**  \n5. What is data normalization? Consider the following dataset representing test scores of 8 students: $[45, 52, 60, 68, 70, 75, 82, 90]$. Normalize the dataset using Z-score normalization. Show all intermediate calculations. **[1+4]**  \n6. Based on the box plot provided below, answer the following questions:  \n(a) Identify the minimum and maximum values of the dataset. **[1]**  \n(b) Determine the median value. **[1.5]**  \n(c) Calculate the Interquartile Range (IQR). **[2.5]**\n<svg viewBox=\"0 0 460 118\" width=\"100%\" style=\"max-width:440px;display:block;margin:10px auto 4px auto;background:#ffffff;border:1px solid #d4d4d8;border-radius:8px;\" role=\"img\" aria-label=\"Box plot on number line 0 to 30 with min 5, Q1 10, median 16, Q3 23, max 25\"><rect x=\"18\" y=\"10\" width=\"424\" height=\"62\" fill=\"#fafafa\" stroke=\"#e4e4e7\" stroke-width=\"1\"/><line x1=\"88.7\" y1=\"41\" x2=\"155.3\" y2=\"41\" stroke=\"#18181b\" stroke-width=\"2\"/><line x1=\"88.7\" y1=\"24\" x2=\"88.7\" y2=\"58\" stroke=\"#18181b\" stroke-width=\"2\"/><rect x=\"155.3\" y=\"21\" width=\"173.4\" height=\"40\" fill=\"#e5e7eb\" stroke=\"#18181b\" stroke-width=\"2\"/><line x1=\"235.3\" y1=\"21\" x2=\"235.3\" y2=\"61\" stroke=\"#18181b\" stroke-width=\"2.5\"/><line x1=\"328.7\" y1=\"41\" x2=\"355.3\" y2=\"41\" stroke=\"#18181b\" stroke-width=\"2\"/><line x1=\"355.3\" y1=\"24\" x2=\"355.3\" y2=\"58\" stroke=\"#18181b\" stroke-width=\"2\"/><line x1=\"22\" y1=\"86\" x2=\"438\" y2=\"86\" stroke=\"#3f3f46\" stroke-width=\"1.5\"/><line x1=\"22.0\" y1=\"82\" x2=\"22.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"22.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">0</text><line x1=\"48.7\" y1=\"82\" x2=\"48.7\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"48.7\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">2</text><line x1=\"75.3\" y1=\"82\" x2=\"75.3\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"75.3\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">4</text><line x1=\"102.0\" y1=\"82\" x2=\"102.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"102.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">6</text><line x1=\"128.7\" y1=\"82\" x2=\"128.7\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"128.7\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">8</text><line x1=\"155.3\" y1=\"82\" x2=\"155.3\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"155.3\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">10</text><line x1=\"182.0\" y1=\"82\" x2=\"182.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"182.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">12</text><line x1=\"208.7\" y1=\"82\" x2=\"208.7\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"208.7\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">14</text><line x1=\"235.3\" y1=\"82\" x2=\"235.3\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"235.3\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">16</text><line x1=\"262.0\" y1=\"82\" x2=\"262.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"262.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">18</text><line x1=\"288.7\" y1=\"82\" x2=\"288.7\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"288.7\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">20</text><line x1=\"315.3\" y1=\"82\" x2=\"315.3\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"315.3\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">22</text><line x1=\"342.0\" y1=\"82\" x2=\"342.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"342.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">24</text><line x1=\"368.7\" y1=\"82\" x2=\"368.7\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"368.7\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">26</text><line x1=\"395.3\" y1=\"82\" x2=\"395.3\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"395.3\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">28</text><line x1=\"422.0\" y1=\"82\" x2=\"422.0\" y2=\"90\" stroke=\"#3f3f46\" stroke-width=\"1.2\"/><text x=\"422.0\" y=\"104\" font-size=\"10\" font-family=\"monospace\" text-anchor=\"middle\" fill=\"#27272a\">30</text></svg>",
+    "subparts": [
+      {
+        "id": "cse-4126-term-shec-tt1-q1",
+        "qno": "Q1",
+        "label": "Question 1",
+        "marks": 5,
+        "topics": [
+          "Data Science Lifecycle & Pipelines"
+        ],
+        "question": "Define Data, Information, Knowledge, and Data Science. Illustrate the relationship among them. [5]",
+        "solution": {
+          "steps": [
+            "**Definitions:**\n1. **Data:** Raw, unorganized facts, numbers, text, or observations without context (e.g., `38.5`, `Dhaka`, `102`).\n2. **Information:** Data that has been processed, organized, and given context so it becomes meaningful (e.g., *\"Patient temperature is 38.5 C\"*).\n3. **Knowledge:** Actionable insights, patterns, or rules derived by analyzing information and applying experience (e.g., *\"A fever above 38 C with cough indicates possible infection\"*).\n4. **Data Science:** An interdisciplinary field combining statistics, mathematics, programming, and domain expertise to extract knowledge and actionable insights from structured and unstructured data.",
+            "**DIKW Relationship (Data -> Information -> Knowledge -> Decision):**\n- **Data** is the raw input; **processing/structuring** turns it into **Information**; **analysis/modeling (Data Science)** turns Information into **Knowledge**, which guides intelligent decisions."
+          ],
+          "answer": "Data (raw facts) -> processed into Information (meaningful context) -> analyzed via Data Science to produce Knowledge (actionable insights for decision-making)."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt1-q2",
+        "qno": "Q2",
+        "label": "Question 2",
+        "marks": 5,
+        "topics": [
+          "Data Preprocessing & Normalization"
+        ],
+        "question": "Explain how correlation between attributes helps reduce attributes without losing much information, with a simple example. [5]",
+        "solution": {
+          "steps": [
+            "**How Correlation Helps Attribute Reduction (Redundancy Removal):**\n- If two numeric attributes $A$ and $B$ have a very high positive or negative correlation ($|r_{A,B}| \\approx 1$), one attribute is **statistically redundant** because it can be linearly predicted from the other.\n- Using **Pearson's correlation coefficient** $r = \\frac{\\sum (a_i - \\bar{a})(b_i - \\bar{b})}{n \\sigma_a \\sigma_b}$, we can drop one of the strongly correlated attributes, shrinking dimensionality without significant information loss.",
+            "**Simple Example:**\nSuppose a student dataset records **Study Hours ($A$)** = $[2, 4, 6, 8]$ and **Practice Problems Solved ($B$)** = $[10, 20, 30, 40]$:\n- Here $B = 5A$, so $r_{A,B} = +1.0$ (perfect positive correlation).\n- Removing $B$ (or $A$) reduces the feature count from 2 to 1 while retaining 100% of the predictive information."
+          ],
+          "answer": "Strongly correlated attributes (|r| near 1) carry redundant information; computing correlation lets analysts drop one attribute (e.g., dropping B when B = 5A with r = 1.0) without losing predictive signal."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt1-q3",
+        "qno": "Q3",
+        "label": "Question 3",
+        "marks": 5,
+        "topics": [
+          "Data Preprocessing & Normalization"
+        ],
+        "question": "Given X = [12, 18, 23, 27, 31, 35, 39, 42, 47, 51, 56, 61], apply smoothing by bin means using 3 equal-width bins. [5]",
+        "solution": {
+          "steps": [
+            "**Step 1 — Compute Bin Width:**\n- $\\min = 12$, $\\max = 61$, number of bins $k = 3$.\n- $\\text{Width} = \\frac{61 - 12}{3} = \\frac{49}{3} \\approx 16.33$.\n- **Bin intervals:** Bin 1: $[12, 28.33]$, Bin 2: $(28.33, 44.67]$, Bin 3: $(44.67, 61]$.",
+            "**Step 2 — Partition & Compute Bin Means:**\n- **Bin 1:** $[12, 18, 23, 27] \\implies \\text{Mean} = \\frac{12 + 18 + 23 + 27}{4} = \\frac{80}{4} = 20$\n- **Bin 2:** $[31, 35, 39, 42] \\implies \\text{Mean} = \\frac{31 + 35 + 39 + 42}{4} = \\frac{147}{4} = 36.75$\n- **Bin 3:** $[47, 51, 56, 61] \\implies \\text{Mean} = \\frac{47 + 51 + 56 + 61}{4} = \\frac{215}{4} = 53.75$",
+            "**Step 3 — Final Smoothed Dataset:**\nReplace each element by its bin mean:\n$$X_{\\text{smoothed}} = [20,\\; 20,\\; 20,\\; 20,\\; 36.75,\\; 36.75,\\; 36.75,\\; 36.75,\\; 53.75,\\; 53.75,\\; 53.75,\\; 53.75]$$"
+          ],
+          "answer": "Final smoothed dataset: [20, 20, 20, 20, 36.75, 36.75, 36.75, 36.75, 53.75, 53.75, 53.75, 53.75]."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt1-q4",
+        "qno": "Q4",
+        "label": "Question 4",
+        "marks": 5,
+        "topics": [
+          "Data Preprocessing & Normalization"
+        ],
+        "question": "Explain Concept Hierarchy generation. [5]",
+        "solution": {
+          "steps": [
+            "**Definition:** A **Concept Hierarchy** defines a sequence of mappings from a set of low-level (specific) concepts to higher-level (more general) concepts, enabling data reduction and multi-level analysis (roll-up / drill-down).",
+            "**Common Generation Methods:**\n1. **Schema-Level (Attribute Ordering):** Defined by domain experts at the schema level (e.g., `street < city < province < country`).\n2. **Set-Grouping (Explicit Value Grouping):** Grouping discrete values into higher-level categories (e.g., `{0..17} -> Youth`, `{18..59} -> Adult`, `{60+} -> Senior`).\n3. **Automatic Generation by Distinct Values:** Ordering attributes with fewer distinct values higher in the hierarchy (`country` has fewer distinct values than `city`, which has fewer than `street`).\n4. **Discretization / Binning:** Splitting continuous numeric attributes into intervals (`0–20k`, `20k–50k`, `50k+`)."
+          ],
+          "answer": "Concept hierarchy generation maps low-level values to general concepts (e.g., street -> city -> country) using schema ordering, set-grouping, distinct-value counts, or numeric discretization."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt1-q5",
+        "qno": "Q5",
+        "label": "Question 5",
+        "marks": 5,
+        "topics": [
+          "Data Preprocessing & Normalization"
+        ],
+        "question": "What is data normalization? Normalize [45, 52, 60, 68, 70, 75, 82, 90] using Z-score normalization. [1+4]",
+        "solution": {
+          "steps": [
+            "**Definition:** **Data Normalization** scales attribute values to fall within a smaller, standardized range (e.g., $[0, 1]$ or zero-mean unit-variance) so features with larger numeric scales do not dominate distance-based or gradient-based algorithms.",
+            "**Step 1 — Mean ($\\mu$) and Standard Deviation ($\\sigma$) for $n = 8$:**\n- $\\mu = \\frac{45 + 52 + 60 + 68 + 70 + 75 + 82 + 90}{8} = \\frac{542}{8} = 67.75$\n- Squared deviations $\\sum (x_i - \\mu)^2 = (-22.75)^2 + (-15.75)^2 + (-7.75)^2 + (0.25)^2 + (2.25)^2 + (7.25)^2 + (14.25)^2 + (22.25)^2 = 1581.5$\n- Population SD: $\\sigma = \\sqrt{\\frac{1581.5}{8}} = \\sqrt{197.6875} \\approx 14.06$",
+            "**Step 2 — Z-Score Calculation ($z_i = \\frac{x_i - 67.75}{14.06}$):**\n- $z(45) = \\frac{-22.75}{14.06} \\approx -1.62$ | $z(52) = \\frac{-15.75}{14.06} \\approx -1.12$\n- $z(60) = \\frac{-7.75}{14.06} \\approx -0.55$ | $z(68) = \\frac{0.25}{14.06} \\approx 0.02$\n- $z(70) = \\frac{2.25}{14.06} \\approx 0.16$ | $z(75) = \\frac{7.25}{14.06} \\approx 0.52$\n- $z(82) = \\frac{14.25}{14.06} \\approx 1.01$ | $z(90) = \\frac{22.25}{14.06} \\approx 1.58$\n*(Note: Using sample SD $s \\approx 15.03$ gives $[-1.51, -1.05, -0.52, 0.02, 0.15, 0.48, 0.95, 1.48]$.)*"
+          ],
+          "answer": "Mean = 67.75, SD = 14.06; Z-normalized values = [-1.62, -1.12, -0.55, 0.02, 0.16, 0.52, 1.01, 1.58]."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt1-q6",
+        "qno": "Q6",
+        "label": "Question 6",
+        "marks": 5,
+        "topics": [
+          "Exploratory Data Analysis (EDA)"
+        ],
+        "question": "From the box plot: (a) Minimum & Maximum, (b) Median, (c) Interquartile Range (IQR). [1+1.5+2.5]",
+        "solution": {
+          "steps": [
+            "**Reading the Box Plot (Number line 0 to 30, tick step = 2):**\n- **(a) Minimum & Maximum:** Left whisker is at $\\mathbf{5}$ (halfway between 4 and 6); right whisker is at $\\mathbf{25}$ (halfway between 24 and 26).\n- **(b) Median ($Q_2$):** The vertical line inside the box sits at $\\mathbf{16}$.\n- **(c) Interquartile Range ($\\text{IQR}$):** Left box edge $Q_1 = 10$, right box edge $Q_3 = 23$, so:\n$$\\text{IQR} = Q_3 - Q_1 = 23 - 10 = 13$$"
+          ],
+          "answer": "(a) Minimum = 5, Maximum = 25; (b) Median = 16; (c) IQR = Q3 - Q1 = 23 - 10 = 13."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
+  },
+  {
+    "id": "cse-4126-term-shec-tt2",
+    "course": "CSE-4126",
+    "exam": "term",
+    "college": "ShEC",
+    "term_no": 2,
+    "set_no": 2,
+    "year": 2025,
+    "qno": "Term Test 2",
+    "marks": 25,
+    "topics": [
+      "Exploratory Data Analysis (EDA)",
+      "Regression & Classification",
+      "Data Collection & Web Scraping",
+      "Dimensionality Reduction & PCA",
+      "Data Preprocessing & Normalization"
+    ],
+    "question": "**Answer all the following questions.** *(Time: 1.0 hour, Marks: 25)*\n\n1. Why is Exploratory Data Analysis (EDA) important? Explain any three common activities performed during EDA. **[5]**  \n2. Differentiate between Linear Regression and Logistic Regression. **[5]**  \n3. Explain two common data collection methods, giving suitable examples, and mention one challenge associated with data collection. **[5]**  \n4. Why is Data Reduction important? Explain how PCA reduces the number of attributes while preserving important information. **[5]**  \n5. Consider the following matrix containing two missing values (NaN):  \n$$A = \\begin{bmatrix} 23 & 10 & 36 \\\\ 21 & \\text{NaN} & 41 \\\\ \\text{NaN} & 19 & 49 \\\\ 25 & 15 & 45 \\end{bmatrix}$$  \nApply KNN imputation ($K = 2$) to replace the missing values and show the resulting matrix. **[5]**",
+    "subparts": [
+      {
+        "id": "cse-4126-term-shec-tt2-q1",
+        "qno": "Q1",
+        "label": "Question 1",
+        "marks": 5,
+        "topics": [
+          "Exploratory Data Analysis (EDA)"
+        ],
+        "question": "Why is Exploratory Data Analysis (EDA) important? Explain any three common activities performed during EDA. [5]",
+        "solution": {
+          "steps": [
+            "**Importance of EDA:**\n- EDA helps analysts understand data distributions, spot anomalies/outliers, detect missing values, verify assumptions, and choose appropriate features and models before formal modeling.",
+            "**Three Common EDA Activities:**\n1. **Summary Statistics:** Computing central tendency (mean, median, mode) and dispersion (variance, SD, IQR) to profile each feature.\n2. **Data Visualization:** Plotting histograms, box plots, and scatter plots to reveal skewness, outliers, and feature relationships.\n3. **Missing Value & Correlation Checking:** Identifying `NaN`/null patterns and computing correlation heatmaps to detect redundant or predictive features."
+          ],
+          "answer": "EDA uncovers data structure, anomalies, and assumptions before modeling; key activities are computing summary statistics, visualizing distributions/relationships, and checking missing values & correlations."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt2-q2",
+        "qno": "Q2",
+        "label": "Question 2",
+        "marks": 5,
+        "topics": [
+          "Regression & Classification"
+        ],
+        "question": "Differentiate between Linear Regression and Logistic Regression. [5]",
+        "solution": {
+          "steps": [
+            "**Linear Regression vs. Logistic Regression:**\n\n| Basis | Linear Regression | Logistic Regression |\n| :--- | :--- | :--- |\n| **Task Type** | **Regression** (predicts continuous numeric values) | **Classification** (predicts discrete class probabilities) |\n| **Output Range** | Unbounded $(-\\infty, +\\infty)$ | Bounded probability $(0, 1)$ |\n| **Hypothesis Function** | $y = \\beta_0 + \\beta_1 x$ (straight line) | $\\hat{p} = \\frac{1}{1 + e^{-(\\beta_0 + \\beta_1 x)}}$ (Sigmoid curve) |\n| **Loss Function** | Mean Squared Error (MSE) | Binary Cross-Entropy (Log Loss) |\n| **Example** | Predicting house price or salary | Predicting spam vs. non-spam, pass vs. fail |"
+          ],
+          "answer": "Linear Regression predicts unbounded continuous values using a linear equation and MSE; Logistic Regression predicts bounded class probabilities (0 to 1) using the Sigmoid function and Log Loss."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt2-q3",
+        "qno": "Q3",
+        "label": "Question 3",
+        "marks": 5,
+        "topics": [
+          "Data Collection & Web Scraping"
+        ],
+        "question": "Explain two common data collection methods with examples, and mention one challenge. [5]",
+        "solution": {
+          "steps": [
+            "**Two Common Data Collection Methods:**\n1. **Surveys & Questionnaires:** Gathering structured responses directly from people via online or paper forms. *Example:* Collecting student feedback on course difficulty using a Google Form.\n2. **Web Scraping / Automated API Collection:** Extracting structured data programmatically from websites or public APIs. *Example:* Scraping product prices and ratings from an e-commerce site using Python `BeautifulSoup` or fetching weather data via an API.",
+            "**One Major Challenge:**\n- **Data Quality & Missing/Biased Data:** Incomplete responses, noisy sensor/web HTML changes, or sampling bias can distort analysis and require heavy cleaning."
+          ],
+          "answer": "Common methods include Surveys/Questionnaires (e.g., student feedback forms) and Web Scraping/APIs (e.g., e-commerce price extraction); a key challenge is handling missing, noisy, or biased data."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt2-q4",
+        "qno": "Q4",
+        "label": "Question 4",
+        "marks": 5,
+        "topics": [
+          "Dimensionality Reduction & PCA"
+        ],
+        "question": "Why is Data Reduction important? Explain how PCA reduces attributes while preserving important information. [5]",
+        "solution": {
+          "steps": [
+            "**Importance of Data Reduction:**\n- Reduces storage and computation time, eliminates redundant/irrelevant features, prevents overfitting (Curse of Dimensionality), and makes high-dimensional data easier to visualize.",
+            "**How PCA Reduces Attributes While Preserving Information:**\n1. **Standardize** features to zero mean and unit variance.\n2. Compute the **covariance matrix** $\\Sigma = \\frac{1}{n-1} Z^\\top Z$.\n3. Find **eigenvalues ($\\lambda_i$) and eigenvectors ($v_i$)** of $\\Sigma$.\n4. Sort components by largest eigenvalues (highest variance) and project data onto the **top $k$ orthogonal principal components** ($Y = ZW_k$), discarding low-variance noise while retaining maximum variance."
+          ],
+          "answer": "Data reduction cuts computation cost and overfitting; PCA standardizes data, decomposes the covariance matrix into eigenvectors, and projects onto the top k orthogonal components capturing maximum variance."
+        }
+      },
+      {
+        "id": "cse-4126-term-shec-tt2-q5",
+        "qno": "Q5",
+        "label": "Question 5",
+        "marks": 5,
+        "topics": [
+          "Data Preprocessing & Normalization"
+        ],
+        "question": "Apply KNN imputation (K = 2) to replace the two NaN values in matrix A and show the resulting matrix. [5]",
+        "solution": {
+          "steps": [
+            "**1. Imputing $A_{2,2}$ (Row 2: $[21, \\text{NaN}, 41]$):**\nCompute Euclidean distance to complete rows with Column 2 observed (Row 1 and Row 4):\n- $d(R_2, R_1) = \\sqrt{(21 - 23)^2 + (41 - 36)^2} = \\sqrt{4 + 25} = \\sqrt{29} \\approx 5.39$\n- $d(R_2, R_4) = \\sqrt{(21 - 25)^2 + (41 - 45)^2} = \\sqrt{16 + 16} = \\sqrt{32} \\approx 5.66$\n- $K = 2$ nearest neighbors are **Row 1** ($10$) and **Row 4** ($15$):\n$$A_{2,2} = \\frac{10 + 15}{2} = 12.5$$",
+            "**2. Imputing $A_{3,1}$ (Row 3: $[\\text{NaN}, 19, 49]$):**\nCompute Euclidean distance to complete rows with Column 1 observed (Row 1 and Row 4):\n- $d(R_3, R_4) = \\sqrt{(19 - 15)^2 + (49 - 45)^2} = \\sqrt{16 + 16} = \\sqrt{32} \\approx 5.66$\n- $d(R_3, R_1) = \\sqrt{(19 - 10)^2 + (49 - 36)^2} = \\sqrt{81 + 169} = \\sqrt{250} \\approx 15.81$\n- $K = 2$ nearest neighbors (complete rows) are **Row 4** ($25$) and **Row 1** ($23$):\n$$A_{3,1} = \\frac{25 + 23}{2} = 24$$\n*(Note: If Row 2 is also compared via scaled 1-feature distance $\\sqrt{2}(49-41) \\approx 11.31 < 15.81$, neighbors are Row 4 and Row 2, giving $\\frac{25+21}{2} = 23$.)*",
+            "**3. Resulting Imputed Matrix:**\n$$A_{\\text{imputed}} = \\begin{bmatrix} 23 & 10 & 36 \\\\ 21 & 12.5 & 41 \\\\ 24 & 19 & 49 \\\\ 25 & 15 & 45 \\end{bmatrix}$$"
+          ],
+          "answer": "Replaced values: A[2,2] = 12.5 and A[3,1] = 24 (or 23 if partial Row 2 is included with scaled distance)."
+        }
+      }
+    ],
+    "similar_to": [],
+    "verified": true
   }
 ]
