@@ -21,7 +21,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Define Data Science? Mention the key difference between Qualitative data and Quantitative data."
+        "question": "Define Data Science? Mention the key difference between Qualitative data and Quantitative data.",
+        "solution": {
+          "steps": [
+            "**1. Definition of Data Science:**\n\n<mark>Data Science is an interdisciplinary field that uses scientific methods, statistics, algorithms, and computing systems to extract meaningful insights and knowledge from structured and unstructured data.</mark>\n\n**In Simple Words:** It turns raw, messy data into actionable decisions by combining **Mathematics/Statistics**, **Programming**, and **Domain Knowledge**.",
+            "**2. Key Differences: Qualitative vs. Quantitative Data:**\n\n| Dimension | Qualitative Data | Quantitative Data |\n| :--- | :--- | :--- |\n| **Nature** | Descriptive, non-numerical (labels, attributes, text) | Numerical, measurable quantities (counts, measurements) |\n| **Questions Answered** | *Why? How? What type?* | *How many? How much? How often?* |\n| **Subtypes** | **Nominal** (unordered, e.g., Color) & **Ordinal** (ordered, e.g., Rating) | **Discrete** (countable, e.g., Students) & **Continuous** (measurable, e.g., Height) |\n| **Analysis Method** | Grouping, thematic coding, mode | Mean, median, regression, hypothesis testing |\n| **Examples** | Customer feedback, gender, blood group | Age (`22`), salary (`45,000`), temperature (`36.5°C`) |"
+          ],
+          "answer": "Data Science extracts actionable insights from raw data using statistics and computing. Qualitative data describes non-numerical categories/attributes, whereas Quantitative data represents measurable numerical values."
+        }
       },
       {
         "id": "cse-4126-final-2023-q1b",
@@ -31,7 +38,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Suppose, you own a software company. You need to collect data whether your customers are satisfied with your product or not. Which method will you apply to collect data? Explain the reasons behind choosing this method?"
+        "question": "Suppose, you own a software company. You need to collect data whether your customers are satisfied with your product or not. Which method will you apply to collect data? Explain the reasons behind choosing this method?",
+        "solution": {
+          "steps": [
+            "**1. Recommended Data Collection Method:**\n\nTo measure customer satisfaction in a software company, the most effective primary method is the <mark>Questionnaire / Online Survey Method</mark> (optionally combined with **In-App Feedback / Ratings** and **Follow-up Interviews** for deep issues).",
+            "**2. Step-by-Step Justification:**\n\n- **Scalability & Speed:** A software company serves hundreds or thousands of users across regions; an online questionnaire (Google Forms, in-app pop-up, or email survey) reaches them simultaneously at very low cost.\n- **Structured & Quantitative Metrics:** Using a **Likert Scale** (e.g., 1 to 5 stars for UI, speed, support) gives clean numerical scores like CSAT (Customer Satisfaction Score) and NPS (Net Promoter Score).\n- **Qualitative Context:** Adding 1–2 open-ended questions (*\"What feature should we improve?\"*) captures exact pain points.\n- **Honest Responses:** Self-administered anonymous surveys reduce interviewer bias so users report bugs and dissatisfaction honestly.",
+            "**3. Practical Workflow:**\n\n1. Trigger a short 3-question **in-app survey** right after a user completes a core task or support ticket.\n2. Combine **closed-ended ratings** (quantitative) with **one optional comment box** (qualitative).\n3. Store responses in a database and analyze satisfaction trends by user segment."
+          ],
+          "answer": "Apply the Online Questionnaire / In-App Survey Method combining closed-ended Likert-scale ratings (for measurable CSAT/NPS scores) with short open-ended feedback (for qualitative improvement insights)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q1c",
@@ -41,7 +56,16 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Breifly describe some common challenges in data collection. **[6]**\n\n---"
+        "question": "Breifly describe some common challenges in data collection. **[6]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Overview:** Collecting high-quality, reliable data in real-world projects faces technical, human, and operational hurdles. Here are the **6 major challenges** in data collection:",
+            "**1. Missing & Incomplete Data:**\nRespondents often skip sensitive questions (e.g., income), or sensors/APIs fail temporarily, leaving `NaN` gaps that weaken analysis.\n\n**2. Data Quality & Noise (Inaccuracy):**\nHuman typing errors, duplicate records, inconsistent formats (e.g., `22-05-2024` vs `05/22/24`), and faulty instruments introduce noise.",
+            "**3. Sampling & Response Bias:**\n<mark>If the collected sample does not represent the true population (e.g., only surveying active app users and ignoring churned users), the conclusions become biased.</mark>\n\n**4. Low Response Rate:**\nIn surveys and questionnaires, users frequently ignore emails or abandon long forms halfway, shrinking the sample size.",
+            "**5. High Cost & Time Consumption:**\nMethods like face-to-face interviews, field observations, and longitudinal studies require heavy manpower, travel, and time.\n\n**6. Privacy, Ethics & Security Concerns:**\nCollecting personal data (health, finance, location) requires user consent and strict compliance with privacy laws; otherwise, users refuse to share truthful data."
+          ],
+          "answer": "Major challenges in data collection include: (1) Missing/incomplete data, (2) Noise and human/sensor inaccuracies, (3) Sampling and response bias, (4) Low response rates, (5) High cost and time requirements, and (6) Privacy and ethical constraints."
+        }
       }
     ],
     "similar_to": [],
@@ -69,7 +93,13 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Mention the reasons why data missing occured in a data set?"
+        "question": "Mention the reasons why data missing occured in a data set?",
+        "solution": {
+          "steps": [
+            "**Definition:** Missing data occurs when no value is stored for a variable in an observation (`NaN`, `NULL`, or blank).\n\n**Main Reasons for Missing Data:**\n\n1. **Human Error & Non-Response:** Respondents intentionally skip sensitive fields (e.g., salary, age) in surveys, or data-entry operators forget to fill a column.\n2. **Equipment / System Failure:** Sensors disconnect, network packets drop, or logging scripts crash during data capture.\n3. **Data Integration Mismatch:** <mark>When merging multiple tables or databases, schemas may not align (e.g., Table A has an attribute `Phone` that Table B lacks), creating `NULL` values.</mark>\n4. **Not Applicable (Structural):** Certain fields simply do not apply to a record (e.g., `Spouse_Name` for an unmarried person)."
+          ],
+          "answer": "Missing data arises from human non-response/entry errors, sensor or system failures, schema mismatches during data integration, and structurally non-applicable fields."
+        }
       },
       {
         "id": "cse-4126-final-2023-q2b",
@@ -79,7 +109,15 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Explain KNN Imputation technique with an example to estimate the missing value from a data set."
+        "question": "Explain KNN Imputation technique with an example to estimate the missing value from a data set.",
+        "solution": {
+          "steps": [
+            "**1. What is KNN Imputation?**\n\n<mark>K-Nearest Neighbors (KNN) Imputation fills missing values by finding the $K$ most similar (nearest) complete records using distance metrics (like Euclidean distance) and averaging their values.</mark>\n\n**In Simple Words:** Instead of replacing a blank cell with the global column average, KNN looks for the $K$ \"most similar peers\" and uses their average to make a smarter estimate.",
+            "**2. Step-by-Step Procedure:**\n\n1. **Select $K$:** Choose the number of nearest neighbors (e.g., $K = 2$).\n2. **Compute Distance:** Measure Euclidean distance between the target row (with missing value) and all other rows using the **available (non-missing) features**:\n   $$d(x, y) = \\sqrt{\\sum_{i \\in \\text{observed}} (x_i - y_i)^2}$$\n3. **Pick Top-$K$ Neighbors:** Select the $K$ rows with the smallest distances.\n4. **Impute Value:** Replace the missing numerical value with the **mean** (or weighted mean) of those $K$ neighbors' values (for categorical data, use the **mode**).",
+            "**3. Worked Example ($K = 2$):**\n\nSuppose we want to impute `Score` for Student **S4**:\n\n| Student | Study Hours | Attendance (%) | Score |\n| :---: | :---: | :---: | :---: |\n| S1 | 2 | 70 | 60 |\n| S2 | 5 | 85 | 82 |\n| S3 | 6 | 90 | 88 |\n| **S4** | **5** | **88** | **`NaN`** |\n\n- **Distances from S4 $(5, 88)$:**\n  - $d(\\text{S4}, \\text{S1}) = \\sqrt{(5-2)^2 + (88-70)^2} = \\sqrt{9 + 324} = \\sqrt{333} \\approx 18.25$\n  - $d(\\text{S4}, \\text{S2}) = \\sqrt{(5-5)^2 + (88-85)^2} = \\sqrt{0 + 9} = 3.00$\n  - $d(\\text{S4}, \\text{S3}) = \\sqrt{(5-6)^2 + (88-90)^2} = \\sqrt{1 + 4} = \\sqrt{5} \\approx 2.24$\n- **Nearest $K=2$ Neighbors:** **S3** ($2.24$) and **S2** ($3.00$).\n- **Imputed Score for S4:** $\\frac{88 + 82}{2} = \\mathbf{85}$."
+          ],
+          "answer": "KNN Imputation replaces a missing value by computing distances on observed features, selecting the K nearest records, and taking their mean (numerical) or mode (categorical)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q2c",
@@ -89,7 +127,17 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What is data binning? Explain the suitable binning method to reduce noise, considering the following data: 10, 15, 22, 27, 30, 30, 36, 42, 50."
+        "question": "What is data binning? Explain the suitable binning method to reduce noise, considering the following data: 10, 15, 22, 27, 30, 30, 36, 42, 50.",
+        "solution": {
+          "steps": [
+            "**1. What is Data Binning?**\n\n<mark>Data binning (bucketing) is a smoothing technique that sorts continuous numerical values into a small number of intervals (bins) and replaces each value with a representative summary (bin mean, median, or boundary) to reduce noise.</mark>",
+            "**2. Step 1 — Partition into 3 Equal-Frequency Bins:**\n\nGiven sorted dataset ($N = 9$):\n$$X = [10, 15, 22, 27, 30, 30, 36, 42, 50]$$\nEach bin gets $\\frac{9}{3} = 3$ elements:\n- **Bin 1:** $[10, 15, 22]$\n- **Bin 2:** $[27, 30, 30]$\n- **Bin 3:** $[36, 42, 50]$",
+            "**3. Step 2 — Smoothing by Bin Means:**\n\n- **Bin 1 Mean:** $\\frac{10 + 15 + 22}{3} = \\frac{47}{3} \\approx \\mathbf{15.67}$ $\\rightarrow [15.67, 15.67, 15.67]$\n- **Bin 2 Mean:** $\\frac{27 + 30 + 30}{3} = \\frac{87}{3} = \\mathbf{29}$ $\\rightarrow [29, 29, 29]$\n- **Bin 3 Mean:** $\\frac{36 + 42 + 50}{3} = \\frac{128}{3} \\approx \\mathbf{42.67}$ $\\rightarrow [42.67, 42.67, 42.67]$",
+            "**4. Step 3 — Smoothing by Bin Medians:**\n\n- **Bin 1 Median:** middle value of $[10, 15, 22]$ is $\\mathbf{15}$ $\\rightarrow [15, 15, 15]$\n- **Bin 2 Median:** middle value of $[27, 30, 30]$ is $\\mathbf{30}$ $\\rightarrow [30, 30, 30]$\n- **Bin 3 Median:** middle value of $[36, 42, 50]$ is $\\mathbf{42}$ $\\rightarrow [42, 42, 42]$",
+            "**5. Step 4 — Smoothing by Bin Boundaries:**\n\nEach value is replaced by the closest boundary (minimum or maximum of its bin):\n- **Bin 1** (bounds $10, 22$): $10\\to 10$, $15\\to 10$ (dist $5$ vs $7$), $22\\to 22$ $\\rightarrow [10, 10, 22]$\n- **Bin 2** (bounds $27, 30$): $27\\to 27$, $30\\to 30$, $30\\to 30$ $\\rightarrow [27, 30, 30]$\n- **Bin 3** (bounds $36, 50$): $36\\to 36$, $42\\to 36$ (dist $6$ vs $8$), $50\\to 50$ $\\rightarrow [36, 36, 50]$"
+          ],
+          "answer": "Bins: [10,15,22], [27,30,30], [36,42,50]. Bin Means: [15.67, 15.67, 15.67], [29, 29, 29], [42.67, 42.67, 42.67]. Bin Medians: [15, 15, 15], [30, 30, 30], [42, 42, 42]. Bin Boundaries: [10, 10, 22], [27, 30, 30], [36, 36, 50]."
+        }
       },
       {
         "id": "cse-4126-final-2023-q2d",
@@ -99,7 +147,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Write short note on the parameters of population. **[2]**\n\n---"
+        "question": "Write short note on the parameters of population. **[2]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Definition:** A **population parameter** is a fixed numerical quantity that summarizes a characteristic of an entire population (unlike a *statistic*, which is computed from a sample).\n\n**Common Population Parameters:**\n\n1. **Population Mean ($\\mu$):** The average of all $N$ values in the population: $\\mu = \\frac{1}{N}\\sum_{i=1}^N X_i$.\n2. **Population Variance ($\\sigma^2$) & Standard Deviation ($\\sigma$):** Measure how spread out the population values are around $\\mu$.\n3. **Population Proportion ($p$):** The fraction of population members sharing a specific attribute (e.g., proportion of voters).\n4. **Population Size ($N$):** Total number of individuals/items in the population.\n\n<mark>Key Distinction: Population parameters use Greek letters ($\\mu, \\sigma, \\sigma^2$), whereas sample statistics use Latin letters ($\\bar{x}, s, s^2$).</mark>"
+          ],
+          "answer": "Population parameters are fixed numerical summaries of an entire population, primarily Population Mean (mu), Population Variance (sigma^2), Population Standard Deviation (sigma), Population Proportion (p), and Population Size (N)."
+        }
       }
     ],
     "similar_to": [],
@@ -127,7 +181,15 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "What is an outlier data in a data set? Suppose, we have a data set on a subject marks out of 100 for 10 students as follows: 50, 55, 40, 62, 10, 33, 85, 77, 28, 82. Identify the marks are significantly different from others, which may indicate anomaly or outlier data. (Use Z-score based outlier detection technique to solve this)."
+        "question": "What is an outlier data in a data set? Suppose, we have a data set on a subject marks out of 100 for 10 students as follows: 50, 55, 40, 62, 10, 33, 85, 77, 28, 82. Identify the marks are significantly different from others, which may indicate anomaly or outlier data. (Use Z-score based outlier detection technique to solve this).",
+        "solution": {
+          "steps": [
+            "**1. What is an Outlier?**\n\n<mark>An outlier is a data point that differs significantly from the majority of observations in a dataset—appearing unusually high or unusually low compared to the overall pattern.</mark>\n\n**2. Z-Score Method for Outlier Detection:**\n\nThe Z-score measures how many standard deviations ($\\sigma$) a value $x_i$ lies from the mean ($\\mu$):\n$$Z_i = \\frac{x_i - \\mu}{\\sigma}$$\n- **Decision Rule:** Typically, if $|Z_i| > 3$ (or $|Z_i| > 2$ for small datasets / lenient threshold), the point is flagged as an outlier.",
+            "**3. Step-by-Step Calculation:**\n\nGiven $X = [50, 55, 40, 62, 10, 33, 85, 77, 28, 82]$ ($N = 10$):\n\n- **Step A — Mean ($\\mu$):**\n  $$\\mu = \\frac{50 + 55 + 40 + 62 + 10 + 33 + 85 + 77 + 28 + 82}{10} = \\frac{522}{10} = \\mathbf{52.2}$$\n\n- **Step B — Population Standard Deviation ($\\sigma$):**\n  $$\\sigma = \\sqrt{\\frac{\\sum (x_i - 52.2)^2}{10}} = \\sqrt{\\frac{5571.6}{10}} = \\sqrt{557.16} \\approx \\mathbf{23.604}$$\n  *(Note: Using sample std dev $s = \\sqrt{5571.6/9} \\approx 24.881$ gives slightly smaller $|Z|$ values, leading to the exact same conclusion.)*",
+            "**4. Z-Score Table:**\n\n| $x_i$ | $x_i - \\mu$ | $(x_i - \\mu)^2$ | $Z_i = \\frac{x_i - 52.2}{23.604}$ |\n| :---: | :---: | :---: | :---: |\n| 50 | $-2.2$ | $4.84$ | $-0.093$ |\n| 55 | $+2.8$ | $7.84$ | $+0.119$ |\n| 40 | $-12.2$ | $148.84$ | $-0.517$ |\n| 62 | $+9.8$ | $96.04$ | $+0.415$ |\n| **10** | **$-42.2$** | **$1780.84$** | **$-1.788$** |\n| 33 | $-19.2$ | $368.64$ | $-0.813$ |\n| 85 | $+32.8$ | $1075.84$ | $+1.390$ |\n| 77 | $+24.8$ | $615.04$ | $+1.051$ |\n| 28 | $-24.2$ | $585.64$ | $-1.025$ |\n| 82 | $+29.8$ | $888.04$ | $+1.262$ |\n\n- **Conclusion:** All Z-scores fall within $[-1.788, +1.390]$, so **no point exceeds $|Z| > 3$ (or even $|Z| > 2$)**.\n- <mark>Therefore, strictly by the Z-score rule ($|Z| > 3$ or $|Z| > 2$), there are NO statistical outliers in this dataset (though $10$ has the largest magnitude $|Z| = 1.788$).</mark>"
+          ],
+          "answer": "Mean = 52.2, Population Std Dev = 23.604. All Z-scores lie between -1.788 (for x=10) and +1.390 (for x=85). Since no |Z| > 3 (or > 2), there are no outliers under the Z-score threshold."
+        }
       },
       {
         "id": "cse-4126-final-2023-q3b",
@@ -137,7 +199,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Define data integration. What are the key aspects of data integration in data mining?"
+        "question": "Define data integration. What are the key aspects of data integration in data mining?",
+        "solution": {
+          "steps": [
+            "**1. Definition of Data Integration:**\n\n<mark>Data integration is the process of combining data from multiple heterogeneous sources (databases, data cubes, flat files) into a single, coherent data store such as a data warehouse.</mark>",
+            "**2. Key Aspects (Tasks) of Data Integration:**\n\n1. **Entity Identification Problem:** Matching real-world entities across different sources (e.g., `customer_id` in DB1 vs `cust_no` in DB2 referring to the same person).\n2. **Schema Integration & Conflict Resolution:** Resolving naming conflicts (synonyms/homonyms) and structural differences.\n3. **Redundancy Detection & Removal:** Identifying duplicate or derivable attributes (e.g., storing both `Age` and `Date_of_Birth`) using **Correlation Analysis** or **Chi-Square tests**.\n4. **Data Value Conflict Detection & Resolution:** Reconciling different units, scales, or representations for the same entity (e.g., price in `USD` vs `BDT`, or date `MM/DD/YY` vs `DD-MM-YYYY`)."
+          ],
+          "answer": "Data integration merges data from multiple sources into a unified store. Its key aspects are: Entity Identification, Schema Integration, Redundancy Detection/Removal, and Data Value Conflict Resolution."
+        }
       },
       {
         "id": "cse-4126-final-2023-q3c",
@@ -147,7 +216,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "How to calculate corelation analysis to detect redundant attributes? Explain with example. **[4]**\n\n---"
+        "question": "How to calculate corelation analysis to detect redundant attributes? Explain with example. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. Why Correlation Analysis Detects Redundancy:**\n\nDuring data integration, an attribute is **redundant** if it can be derived from another attribute or set of attributes. <mark>Correlation analysis measures how strongly two attributes move together; a very high correlation ($|r| \\approx 1$) or statistically significant Chi-Square ($\\chi^2$) signals that one attribute may be redundant.</mark>",
+            "**2. Two Methods Based on Data Type:**\n\n- **For Numerical Attributes (Pearson's Correlation $r$):**\n  $$r_{A,B} = \\frac{\\sum (a_i - \\bar{A})(b_i - \\bar{B})}{n \\sigma_A \\sigma_B}$$\n  - If $r > 0$ (near $+1$) or $r < 0$ (near $-1$), $A$ and $B$ are strongly linearly dependent, so one can be dropped.\n- **For Categorical/Nominal Attributes (Chi-Square Test $\\chi^2$):**\n  $$\\chi^2 = \\sum \\frac{(O - E)^2}{E}$$\n  - If $\\chi^2$ exceeds the critical value, the attributes are strongly associated (one may be redundant).",
+            "**3. Concrete Example:**\n\nSuppose Table 1 stores **Monthly_Salary** and Table 2 stores **Annual_Income** (or **Temperature_C** and **Temperature_F**). Computing Pearson's correlation gives $r = +1.0$. Because `Annual_Income = 12 * Monthly_Salary`, keeping both adds storage overhead without new information—so **one attribute is safely removed**."
+          ],
+          "answer": "Correlation analysis computes Pearson's r (for numerical) or Chi-Square (for categorical) between attributes; values near |r| = 1 or high chi-square indicate strong dependence/derivability, allowing one redundant attribute to be removed."
+        }
       }
     ],
     "similar_to": [],
@@ -175,7 +252,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What is Regression Line? Explain Positive and Negative Linear Relationship."
+        "question": "What is Regression Line? Explain Positive and Negative Linear Relationship.",
+        "solution": {
+          "steps": [
+            "**1. What is a Regression Line?**\n\n<mark>A regression line is the straight line of best fit through a scatter plot of data points that models the relationship between an independent variable ($X$) and a dependent variable ($Y$).</mark>\n\nIts equation is:\n$$\\hat{Y} = b_0 + b_1 X$$\nwhere $b_0$ is the **y-intercept** and $b_1$ is the **slope**.",
+            "**2. Positive vs. Negative Linear Relationship:**\n\n- **Positive Linear Relationship ($b_1 > 0$):**\n  - As $X$ increases, $Y$ **also increases**.\n  - The regression line slopes **upward from left to right**.\n  - *Example:* Study hours ($X$) vs. Exam score ($Y$).\n\n- **Negative Linear Relationship ($b_1 < 0$):**\n  - As $X$ increases, $Y$ **decreases**.\n  - The regression line slopes **downward from left to right**.\n  - *Example:* Car age ($X$) vs. Resale value ($Y$)."
+          ],
+          "answer": "A regression line (Y = b0 + b1*X) is the line of best fit modeling Y from X. A positive linear relationship (b1 > 0) means Y increases as X increases (upward slope); a negative linear relationship (b1 < 0) means Y decreases as X increases (downward slope)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q4b",
@@ -185,7 +269,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Distinguish between Linear Regression and Logistic Regression."
+        "question": "Distinguish between Linear Regression and Logistic Regression.",
+        "solution": {
+          "steps": [
+            "**Comparison Table: Linear Regression vs. Logistic Regression**\n\n| Feature | Linear Regression | Logistic Regression |\n| :--- | :--- | :--- |\n| **Task Type** | **Regression** (predicts continuous values) | **Classification** (predicts discrete classes/probabilities) |\n| **Output ($Y$)** | Continuous numeric value $(-\\infty, +\\infty)$ | Probability between $0$ and $1$ (e.g., Yes/No, Spam/Not Spam) |\n| **Core Equation** | $Y = b_0 + b_1 X$ (straight line) | $P(Y=1) = \\frac{1}{1 + e^{-(b_0 + b_1 X)}}$ (**Sigmoid / S-curve**) |\n| **Estimation Method** | Ordinary Least Squares (OLS) | Maximum Likelihood Estimation (MLE) |\n| **Evaluation Metrics** | MSE, RMSE, MAE, $R^2$ | Accuracy, Precision, Recall, F1-Score, ROC-AUC |\n| **Example** | Predicting house price (`$250,000`) | Predicting whether a student passes (`1`) or fails (`0`) |\n\n<mark>Key Takeaway: Linear Regression answers \"How much?\" with a straight line, whereas Logistic Regression answers \"Which class?\" using a Sigmoid curve.</mark>"
+          ],
+          "answer": "Linear Regression predicts continuous numerical values using a straight line (OLS), while Logistic Regression predicts class probabilities in [0, 1] for classification using a Sigmoid function (MLE)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q4c",
@@ -195,7 +285,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Write short note on log-linear models."
+        "question": "Write short note on log-linear models.",
+        "solution": {
+          "steps": [
+            "**1. Definition:**\n\n<mark>Log-linear models are a parametric data reduction (numerosity reduction) technique used to approximate discrete multidimensional probability distributions.</mark>\n\n**2. How It Works:**\n\n1. Given a set of tuples in an $n$-dimensional space, each tuple is viewed as a point in a multi-dimensional grid (contingency table).\n2. Instead of storing every individual cell count, a log-linear model estimates the probability of each cell as a **product of lower-dimensional marginal subspaces** (taking logs turns products into linear sums):\n   $$\\ln(E_{ij}) = \\mu + \\lambda_i^A + \\lambda_j^B + \\lambda_{ij}^{AB}$$\n3. **Data Reduction Benefit:** We store only the compact model parameters instead of the entire massive dataset, while still reconstructing approximate cell frequencies and detecting multi-way attribute interactions."
+          ],
+          "answer": "Log-linear models are a parametric numerosity reduction method that approximates multidimensional discrete probability distributions by expressing cell probabilities as products (log-linear sums) of lower-dimensional marginal subspaces."
+        }
       },
       {
         "id": "cse-4126-final-2023-q4d",
@@ -205,7 +301,14 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "What is histogram? Why histogram analysis is important? **[3]**\n\n---"
+        "question": "What is histogram? Why histogram analysis is important? **[3]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. What is a Histogram?**\n\n<mark>A histogram is a graphical representation of the frequency distribution of continuous numerical data, where values are grouped into contiguous intervals (bins) and plotted as adjacent vertical bars whose heights show frequency.</mark>",
+            "**2. Importance of Histograms in Data Science:**\n\n1. **Reveals Distribution Shape:** Instantly shows whether data is **normal (bell-shaped)**, **skewed** (left/right), or **bimodal**.\n2. **Detects Outliers & Gaps:** Isolated bars far from the main cluster immediately highlight potential anomalies.\n3. **Data Reduction (Numerosity Reduction):** Summarizes millions of raw data points into a small set of bin counts.\n4. **Guides Preprocessing:** Helps analysts decide whether to apply log-transforms, normalization, or binning before training ML models."
+          ],
+          "answer": "A histogram plots continuous data grouped into contiguous bins as adjacent bars showing frequency. It is important for visualizing distribution shape/skewness, spotting outliers, and summarizing large datasets."
+        }
       }
     ],
     "similar_to": [],
@@ -232,7 +335,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What Is Correlation? Explain different types of correlation with figure."
+        "question": "What Is Correlation? Explain different types of correlation with figure.",
+        "solution": {
+          "steps": [
+            "**1. Definition of Correlation:**\n\n<mark>Correlation is a statistical measure that expresses the strength and direction of a linear relationship between two quantitative variables ($X$ and $Y$), typically measured by Pearson's coefficient $r \\in [-1, +1]$.</mark>",
+            "**2. Three Types of Correlation (with Visual Diagram):**\n\n<svg viewBox=\"0 0 600 190\" style=\"width:100%;max-width:600px;display:block;margin:12px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <!-- Positive -->\n  <g transform=\"translate(15,15)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"122\" x2=\"148\" y2=\"28\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n    <circle cx=\"35\" cy=\"115\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"52\" cy=\"102\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"72\" cy=\"88\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"95\" cy=\"70\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"118\" cy=\"52\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"140\" cy=\"35\" r=\"3.5\" fill=\"#0f766e\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Positive (r &gt; 0)</text>\n  </g>\n  <!-- Negative -->\n  <g transform=\"translate(215,15)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"28\" x2=\"148\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n    <circle cx=\"35\" cy=\"35\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"55\" cy=\"50\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"76\" cy=\"68\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"98\" cy=\"84\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"120\" cy=\"100\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"142\" cy=\"118\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Negative (r &lt; 0)</text>\n  </g>\n  <!-- Zero -->\n  <g transform=\"translate(415,15)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <circle cx=\"40\" cy=\"40\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"60\" cy=\"105\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"80\" cy=\"55\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"95\" cy=\"112\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"115\" cy=\"38\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"135\" cy=\"82\" r=\"3.5\" fill=\"#64748b\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Zero (r ≈ 0)</text>\n  </g>\n</svg>\n\n1. **Positive Correlation ($0 < r \\le +1$):** Both variables move in the **same direction** (as $X$ increases, $Y$ increases). *Example:* Height and Weight.\n2. **Negative Correlation ($-1 \\le r < 0$):** Variables move in **opposite directions** (as $X$ increases, $Y$ decreases). *Example:* Price and Demand.\n3. **Zero / No Correlation ($r \\approx 0$):** No linear relationship exists between $X$ and $Y$; points scatter randomly. *Example:* Shoe size and Exam score."
+          ],
+          "answer": "Correlation measures the strength and direction of the linear relationship between two variables (r in [-1, +1]). Its three types are Positive (both increase together), Negative (one increases as the other decreases), and Zero/No correlation (no linear pattern)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q5b",
@@ -242,7 +352,16 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Find and calculate the correlation coefficient of the following table: **[6]**\n\n| Subject | Age(X) | Weight(Y) |\n|:---:|:---:|:---:|\n| 1 | 40 | 99 |\n| 2 | 25 | 79 |\n| 3 | 22 | 69 |\n| 4 | 54 | 89 |"
+        "question": "Find and calculate the correlation coefficient of the following table: **[6]**\n\n| Subject | Age(X) | Weight(Y) |\n|:---:|:---:|:---:|\n| 1 | 40 | 99 |\n| 2 | 25 | 79 |\n| 3 | 22 | 69 |\n| 4 | 54 | 89 |",
+        "solution": {
+          "steps": [
+            "**1. Pearson Correlation Formula:**\n\n$$r = \\frac{\\sum (X_i - \\bar{X})(Y_i - \\bar{Y})}{\\sqrt{\\sum (X_i - \\bar{X})^2 \\cdot \\sum (Y_i - \\bar{Y})^2}}$$",
+            "**2. Step 1 — Compute Means ($\bar{X}, \bar{Y}$):**\n\n- $\\bar{X} = \\frac{40 + 25 + 22 + 54}{4} = \\frac{141}{4} = \\mathbf{35.25}$\n- $\\bar{Y} = \\frac{99 + 79 + 69 + 89}{4} = \\frac{336}{4} = \\mathbf{84.0}$",
+            "**3. Step 2 — Deviation Table:**\n\n| Subject | $X$ | $Y$ | $x = X - 35.25$ | $y = Y - 84$ | $x \\cdot y$ | $x^2$ | $y^2$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 1 | 40 | 99 | $+4.75$ | $+15$ | $+71.25$ | $22.5625$ | $225$ |\n| 2 | 25 | 79 | $-10.25$ | $-5$ | $+51.25$ | $105.0625$ | $25$ |\n| 3 | 22 | 69 | $-13.25$ | $-15$ | $+198.75$ | $175.5625$ | $225$ |\n| 4 | 54 | 89 | $+18.75$ | $+5$ | $+93.75$ | $351.5625$ | $25$ |\n| **Sum** | **141** | **336** | **$0$** | **$0$** | **$415.00$** | **$654.75$** | **$500$** |",
+            "**4. Step 3 — Calculate $r$:**\n\n$$r = \\frac{415}{\\sqrt{654.75 \\times 500}} = \\frac{415}{\\sqrt{327375}} = \\frac{415}{572.167} \\approx \\mathbf{0.7253}$$\n\n<mark>Interpretation: $r = +0.7253$ indicates a strong positive linear correlation between Age ($X$) and Weight ($Y$).</mark>"
+          ],
+          "answer": "r = 415 / sqrt(654.75 * 500) = 0.7253 (strong positive linear correlation)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q5c",
@@ -252,7 +371,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Distinguish between SQL and NoSQL."
+        "question": "Distinguish between SQL and NoSQL.",
+        "solution": {
+          "steps": [
+            "**Key Differences: SQL vs. NoSQL Databases**\n\n| Feature | SQL (Relational) | NoSQL (Non-Relational) |\n| :--- | :--- | :--- |\n| **Data Model** | Structured **tables** (rows & columns) | **Documents**, key-value, wide-column, or graph |\n| **Schema** | Fixed, predefined schema | Dynamic, flexible schema |\n| **Scaling** | Vertically scalable (bigger server) | Horizontally scalable (add more servers) |\n| **ACID Compliance** | Strong ACID guarantees | Often BASE (eventual consistency) |\n| **Examples** | MySQL, PostgreSQL, Oracle | MongoDB, Redis, Cassandra, Neo4j |"
+          ],
+          "answer": "SQL databases store structured tabular data with a fixed schema and vertical scaling (e.g., MySQL), while NoSQL databases store flexible document/key-value/graph data with dynamic schemas and horizontal scaling (e.g., MongoDB)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q5d",
@@ -262,7 +387,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Identify the key differences between quantitative and qualitative data. **[2]**\n\n---"
+        "question": "Identify the key differences between quantitative and qualitative data. **[2]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Quantitative vs. Qualitative Data (Concise Comparison):**\n\n| Aspect | Quantitative Data | Qualitative Data |\n| :--- | :--- | :--- |\n| **Meaning** | Numerical, countable, or measurable values | Descriptive, categorical, non-numerical attributes |\n| **Subtypes** | Discrete (counts) & Continuous (measurements) | Nominal (labels) & Ordinal (ranked categories) |\n| **Math Operations** | Mean, std dev, arithmetic possible | Only frequency counts, mode, grouping |\n| **Example** | `Age = 24`, `Height = 172.5 cm` | `Color = 'Blue'`, `Feedback = 'Good'` |"
+          ],
+          "answer": "Quantitative data consists of measurable numerical values (discrete/continuous) suitable for arithmetic, whereas Qualitative data consists of descriptive categories/labels (nominal/ordinal)."
+        }
       }
     ],
     "similar_to": [],
@@ -290,7 +421,14 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "What is Exploratory Data Analysis? Why is it important?"
+        "question": "What is Exploratory Data Analysis? Why is it important?",
+        "solution": {
+          "steps": [
+            "**1. What is Exploratory Data Analysis (EDA)?**\n\n<mark>Exploratory Data Analysis (EDA) is the initial step of inspecting, summarizing, and visualizing a dataset to understand its main characteristics, patterns, anomalies, and assumptions before formal modeling.</mark>",
+            "**2. Importance of EDA:**\n\n1. **Understands Data Structure:** Reveals distributions, central tendencies, and spread.\n2. **Catches Errors Early:** Exposes missing values, duplicates, and outliers before training models.\n3. **Guides Feature Engineering:** Identifies correlations and relationships between variables.\n4. **Validates Assumptions:** Checks if data meets statistical assumptions (e.g., normality, linearity) needed for algorithms."
+          ],
+          "answer": "EDA is the process of summarizing and visualizing datasets to discover patterns, spot anomalies/missing values, check assumptions, and guide feature selection before modeling."
+        }
       },
       {
         "id": "cse-4126-final-2023-q6b",
@@ -300,7 +438,13 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Describe various types of EDA techniques."
+        "question": "Describe various types of EDA techniques.",
+        "solution": {
+          "steps": [
+            "**Classification of EDA Techniques:**\n\nEDA techniques are categorized along two axes: **Dimensionality** (Univariate, Bivariate, Multivariate) and **Presentation** (Non-graphical vs. Graphical).\n\n1. **Univariate Non-Graphical:** Summarizes a single variable using Mean, Median, Mode, Variance, IQR, and Frequency tables.\n2. **Univariate Graphical:** Visualizes one variable's distribution using **Histograms**, **Box Plots**, and **Bar Charts**.\n3. **Bivariate Non-Graphical:** Measures relationships between two variables using **Cross-tabulation**, **Covariance**, and **Pearson Correlation ($r$)**.\n4. **Bivariate Graphical:** Plots two variables together using **Scatter Plots** and **Grouped Box Plots**.\n5. **Multivariate Techniques:** Analyzes 3+ variables simultaneously via **Correlation Heatmaps**, **Pair Plots**, **3D Scatter Plots**, and **PCA**."
+          ],
+          "answer": "EDA techniques include Univariate (single variable: stats, histograms, box plots), Bivariate (two variables: correlation, cross-tabs, scatter plots), and Multivariate (3+ variables: heatmaps, pair plots, PCA), each in graphical and non-graphical forms."
+        }
       },
       {
         "id": "cse-4126-final-2023-q6c",
@@ -310,7 +454,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain Concept Hierarchy generation."
+        "question": "Explain Concept Hierarchy generation.",
+        "solution": {
+          "steps": [
+            "**1. Definition:**\n\n<mark>Concept Hierarchy Generation is a data discretization/generalization technique that maps low-level (raw) data concepts to higher-level, more general concepts so data can be analyzed at multiple levels of abstraction.</mark>",
+            "**2. Example — Location Hierarchy:**\n\n```mermaid\ngraph TD\n    A[\"Country: Bangladesh\"] --> B[\"Division: Dhaka\"]\n    A --> C[\"Division: Chattogram\"]\n    B --> D[\"City: Dhaka\"]\n    B --> E[\"City: Faridpur\"]\n    D --> F[\"Street: Nilkhet Rd\"]\n```\n\n- **How it helps:** Instead of analyzing 10,000 individual street addresses, an analyst can **roll up** to `City` or `Division` for cleaner dashboards and faster aggregation.\n- **Numerical Example (Age):** Raw ages (`21, 24, 65`) $\\rightarrow$ `Youth (0-25)`, `Adult (26-60)`, `Senior (60+)`."
+          ],
+          "answer": "Concept Hierarchy Generation maps low-level concepts to higher-level abstractions (e.g., Street -> City -> Division -> Country, or exact Age -> Youth/Adult/Senior) for multi-level analysis."
+        }
       },
       {
         "id": "cse-4126-final-2023-q6d",
@@ -320,7 +471,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What is data modeling? Write a comparative study among Conceptual, Logical, and Physical data model. **[4]**\n\n---"
+        "question": "What is data modeling? Write a comparative study among Conceptual, Logical, and Physical data model. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. What is Data Modeling?**\n\n<mark>Data modeling is the process of creating a visual and structural blueprint of how data elements are organized, stored, and related to each other in an information system or database.</mark>",
+            "**2. Conceptual vs. Logical vs. Physical Data Model:**\n\n| Feature | Conceptual Model | Logical Model | Physical Model |\n| :--- | :--- | :--- | :--- |\n| **Audience** | Business stakeholders | Data architects & analysts | Database administrators & devs |\n| **Focus** | High-level **entities & relationships** | Attributes, **primary/foreign keys**, normalization | **DBMS-specific tables**, data types, indexes, partitions |\n| **DBMS Dependent?** | No | No | **Yes** (e.g., PostgreSQL, MySQL) |\n| **Example Detail** | `Student` enrolls in `Course` | `Student(id PK, name)`, `Course(cid PK)` | `CREATE TABLE student (id INT PRIMARY KEY, ...)` |"
+          ],
+          "answer": "Data modeling creates a blueprint of data entities and relationships. Conceptual defines high-level business entities; Logical adds attributes, keys, and normalization; Physical implements DBMS-specific tables, types, and indexes."
+        }
       }
     ],
     "similar_to": [],
@@ -348,7 +506,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Briefly describe data sampling techniques."
+        "question": "Briefly describe data sampling techniques.",
+        "solution": {
+          "steps": [
+            "**1. Definition:** Sampling selects a representative subset of data from a large population to reduce computation time while preserving analytical validity.",
+            "**2. Probability Sampling Techniques (Known, non-zero selection chance):**\n\n1. **Simple Random Sampling (SRS):** Every item has an equal chance of selection.\n   - *SRSWOR (Without Replacement):* Selected item is not returned.\n   - *SRSWR (With Replacement):* Selected item is returned and can be picked again.\n2. **Systematic Sampling:** Select every $k$-th item from an ordered list after a random start.\n3. **Stratified Sampling:** Divide population into homogeneous subgroups (*strata*, e.g., by age group) and sample proportionally from each—<mark>ensures minority groups are represented.</mark>\n4. **Cluster Sampling:** Divide population into natural clusters (e.g., schools/cities), randomly pick whole clusters, and include all items inside them.",
+            "**3. Non-Probability Sampling Techniques (Quick/Judgment-based):**\n\n- **Convenience Sampling:** Pick easily accessible data.\n- **Purposive / Judgment Sampling:** Expert selects specific informative cases."
+          ],
+          "answer": "Main data sampling techniques are Probability Sampling—Simple Random (with/without replacement), Systematic, Stratified, and Cluster sampling—and Non-Probability Sampling (Convenience, Purposive)."
+        }
       },
       {
         "id": "cse-4126-final-2023-q7b",
@@ -358,7 +524,14 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "Explain regression analysis and show the axis value on a graph/chart."
+        "question": "Explain regression analysis and show the axis value on a graph/chart.",
+        "solution": {
+          "steps": [
+            "**1. What is Regression Analysis?**\n\n<mark>Regression analysis is a statistical modeling technique used to estimate the relationship between one dependent (target) variable $Y$ and one or more independent (predictor) variables $X$.</mark>\n- **Purpose:** Used both for **prediction/forecasting** (e.g., predicting sales from ad spend) and **numerosity reduction** (storing model parameters instead of raw points).",
+            "**2. Values Plotted on Graph / Chart Axes:**\n\n- **Horizontal Axis (X-axis / Abscissa):** Plots the **Independent Variable** (predictor/input, e.g., Time, Study Hours, Age) or **Categories** in bar charts.\n- **Vertical Axis (Y-axis / Ordinate):** Plots the **Dependent Variable** (response/output, e.g., Exam Score, Weight, Frequency) whose value changes based on $X$."
+          ],
+          "answer": "Regression analysis models the relationship between a dependent variable Y and independent variable(s) X. On a chart, the X-axis (horizontal) plots the independent/predictor variable, and the Y-axis (vertical) plots the dependent/response variable."
+        }
       },
       {
         "id": "cse-4126-final-2023-q7c",
@@ -368,7 +541,16 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain how to handle redundancy in data integration. **[4]**\n\n---\n---"
+        "question": "Explain how to handle redundancy in data integration. **[4]**\n\n---\n---",
+        "solution": {
+          "steps": [
+            "**Overview:** Redundancy occurs in data integration when an attribute can be derived from another, or when identical records appear across sources. It is handled in **3 main ways**:",
+            "**1. Correlation Analysis (Statistical Detection):**\n\n- **Numerical Attributes:** Compute **Pearson's Correlation ($r$)**. If $|r|$ is very close to $1$, one attribute is linearly redundant and can be dropped.\n- **Nominal/Categorical Attributes:** Use the **Chi-Square ($\\chi^2$) Test** to detect strong dependency between attributes.",
+            "**2. Schema & Derived-Attribute Cleanup:**\n\n- Remove attributes mathematically derivable from others (e.g., drop `Age` if `Date_of_Birth` is stored, or drop `Total_Price` if `Unit_Price` and `Quantity` exist).\n- Resolve synonym attribute names (e.g., `cust_id` and `customer_no`) during schema integration.",
+            "**3. Tuple / Record Deduplication:**\n\n<mark>Detect and merge duplicate rows (`df.drop_duplicates()`) created when two databases store the same entity, keeping a single clean record.</mark>"
+          ],
+          "answer": "Redundancy in data integration is handled by: (1) Detecting correlated/dependent attributes using Pearson's r (numerical) and Chi-Square (categorical), (2) Dropping derivable/synonymous columns during schema integration, and (3) Removing duplicate records."
+        }
       }
     ],
     "similar_to": [],
@@ -396,7 +578,14 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Write short note on data collection methods with examples."
+        "question": "Write short note on data collection methods with examples.",
+        "solution": {
+          "steps": [
+            "**Definition:** Data collection is the systematic process of gathering and measuring information from targeted sources to answer research questions, test hypotheses, and evaluate outcomes.",
+            "**Common Data Collection Methods (with Examples):**\n\n1. **Surveys & Questionnaires:** Collecting structured answers from a large group via online forms or paper sheets. *Example:* Sending a Google Form to 500 app users to rate UI satisfaction.\n2. **Interviews:** Direct one-on-one or group conversations (structured, semi-structured, or unstructured) for deep qualitative insight. *Example:* Interviewing 10 doctors about hospital software usability.\n3. **Observation:** Recording natural behavior or events without interfering. *Example:* Tracking how shoppers navigate aisles in a supermarket.\n4. **Experiments:** Manipulating an independent variable under controlled conditions to measure its effect. *Example:* A/B testing two website checkout buttons.\n5. **Secondary / Existing Data (APIs, Logs, Databases):** Extracting pre-existing records. *Example:* Pulling weather data from an open API or server access logs."
+          ],
+          "answer": "Data collection methods include Surveys/Questionnaires (e.g., user feedback forms), Interviews (e.g., user interviews), Observation (e.g., store traffic tracking), Experiments (e.g., A/B testing), and Secondary Data/APIs (e.g., server logs)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q1b",
@@ -406,7 +595,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Differentiate between Qualitative and Quantitative data."
+        "question": "Differentiate between Qualitative and Quantitative data.",
+        "solution": {
+          "steps": [
+            "**Qualitative vs. Quantitative Data:**\n\n| Feature | Qualitative Data | Quantitative Data |\n| :--- | :--- | :--- |\n| **Definition** | Non-numerical, descriptive data expressing qualities or categories | Numerical data representing counts or measurable quantities |\n| **Data Subtypes** | **Nominal** (labels: Red, Blue) & **Ordinal** (ranks: Low, High) | **Discrete** (integers: 5 books) & **Continuous** (decimals: 62.4 kg) |\n| **Collection Tools** | Interviews, open-ended questions, observations | Sensors, closed-ended surveys, experiments, logs |\n| **Statistical Analysis** | Mode, frequency distribution, thematic grouping | Mean, median, variance, correlation, regression |\n| **Examples** | Blood group (`O+`), review text, city name | Age (`23`), monthly income (`35,000`), exam marks (`88.5`) |\n\n<mark>In Simple Words: Qualitative data describes *what kind* (words/categories), while Quantitative data measures *how much or how many* (numbers).</mark>"
+          ],
+          "answer": "Qualitative data is non-numerical and descriptive (nominal/ordinal categories), whereas Quantitative data is numerical and measurable (discrete/continuous values)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q1c",
@@ -416,7 +611,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain basic types of Questionnaire method."
+        "question": "Explain basic types of Questionnaire method.",
+        "solution": {
+          "steps": [
+            "**Definition:** A questionnaire is a structured set of written questions used to gather standardized data from respondents.",
+            "**Basic Types of Questionnaire Method:**\n\n1. **Structured (Closed-Ended) Questionnaire:**\n   - Uses fixed answer choices (MCQs, Yes/No, Likert scale 1–5).\n   - <mark>Easy to code, quantify, and analyze statistically.</mark>\n2. **Unstructured (Open-Ended) Questionnaire:**\n   - Allows respondents to write free-form answers in their own words.\n   - Captures rich opinions and unexpected insights.\n3. **Semi-Structured (Mixed) Questionnaire:**\n   - Combines closed-ended questions (for quick metrics) with a few open-ended questions (for detailed explanation).\n4. **By Delivery Mode:** *Self-administered* (online Google Forms, email, postal) vs. *Interviewer-administered* (telephone or face-to-face)."
+          ],
+          "answer": "The basic types of questionnaires are Structured (closed-ended MCQs/scales), Unstructured (open-ended free text), and Semi-Structured (a mix of both), delivered either self-administered or interviewer-administered."
+        }
       },
       {
         "id": "cse-4126-final-2024-q1d",
@@ -426,7 +628,13 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Briefly describe some common challenges in data collection. **[4]**\n\n---"
+        "question": "Briefly describe some common challenges in data collection. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**Common Challenges in Data Collection:**\n\n1. **Missing & Incomplete Values:** Respondents skip questions or sensors/APIs drop packets, leaving `NaN` entries.\n2. **Data Noise & Inaccuracy:** Typing mistakes, faulty measuring devices, and inconsistent formats distort true values.\n3. **Sampling & Selection Bias:** <mark>If the sample does not reflect the target population, insights become misleading.</mark>\n4. **Low Response Rate:** Target participants ignore surveys or drop out midway, reducing statistical power.\n5. **High Cost & Time:** Field surveys, interviews, and manual labeling demand substantial budget and time.\n6. **Privacy & Ethical Constraints:** Sensitive personal data requires informed consent and strict security compliance."
+          ],
+          "answer": "Common challenges include missing/incomplete data, noise and entry errors, sampling bias, low response rates, high cost/time, and privacy/ethical constraints."
+        }
       }
     ],
     "similar_to": [],
@@ -453,7 +661,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What is Noisy Data? What are the causes of occurring noise in a dataset?"
+        "question": "What is Noisy Data? What are the causes of occurring noise in a dataset?",
+        "solution": {
+          "steps": [
+            "**1. What is Noisy Data?**\n\n<mark>Noisy data refers to data containing random errors, meaningless variance, or corrupted/impossible values (such as negative age or garbled text) that obscure the true underlying pattern.</mark>",
+            "**2. Causes of Noise in a Dataset:**\n\n1. **Faulty Data Collection Instruments:** Uncalibrated sensors, GPS drift, or hardware glitches.\n2. **Human Data Entry Errors:** Typos, wrong units, or misreading handwritten forms (e.g., entering `250` instead of `25`).\n3. **Data Transmission Errors:** Network packet corruption or truncation during file transfer.\n4. **Technology / System Limitations:** Software bugs, encoding mismatches, or inconsistent naming conventions when merging sources."
+          ],
+          "answer": "Noisy data contains random errors or corrupted variance. It is caused by faulty collection instruments/sensors, human entry typos, data transmission errors, and software/integration bugs."
+        }
       },
       {
         "id": "cse-4126-final-2024-q2b",
@@ -463,7 +678,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Differentiate between equal-width and equal-frequency binning."
+        "question": "Differentiate between equal-width and equal-frequency binning.",
+        "solution": {
+          "steps": [
+            "**Equal-Width vs. Equal-Frequency Binning:**\n\n| Feature | Equal-Width (Distance) Binning | Equal-Frequency (Depth) Binning |\n| :--- | :--- | :--- |\n| **Partition Rule** | Divides the value range $[\\min, \\max]$ into $k$ intervals of **equal width** $w = \\frac{\\max - \\min}{k}$ | Divides sorted data into $k$ bins each holding the **same number of data points** ($N/k$) |\n| **Bin Sizes (Counts)** | Counts per bin can vary widely | Every bin has (almost) equal count |\n| **Sensitivity to Outliers** | <mark>Highly sensitive — one extreme outlier stretches the width and leaves empty bins</mark> | **Robust** — outliers stay in the edge bin without distorting other bins |\n| **Use Case** | Uniformly distributed data | Skewed data or datasets with outliers |"
+          ],
+          "answer": "Equal-width binning creates intervals of equal numeric span w = (max - min)/k (sensitive to outliers), whereas equal-frequency binning puts the same number of sorted observations (N/k) into each bin (robust to outliers)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q2c",
@@ -473,7 +694,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "A sorted list of 20 sales price records is given bellow: **[5]**  \n`[5, 7, 7, 9, 10, 11, 13, 15, 20, 29, 35, 47, 50, 55, 60, 65, 72, 80, 87, 92]`  \nPartition the given data into four bins using the equal-frequency (equal-depth) method. Then, smooth the data within each bin using the bin means method."
+        "question": "A sorted list of 20 sales price records is given bellow: **[5]**  \n`[5, 7, 7, 9, 10, 11, 13, 15, 20, 29, 35, 47, 50, 55, 60, 65, 72, 80, 87, 92]`  \nPartition the given data into four bins using the equal-frequency (equal-depth) method. Then, smooth the data within each bin using the bin means method.",
+        "solution": {
+          "steps": [
+            "**1. Step 1 — Partition into 4 Equal-Frequency Bins:**\n\nGiven $N = 20$ sorted records, each of the 4 bins contains $\\frac{20}{4} = \\mathbf{5}$ records:\n- **Bin 1:** $[5, 7, 7, 9, 10]$\n- **Bin 2:** $[11, 13, 15, 20, 29]$\n- **Bin 3:** $[35, 47, 50, 55, 60]$\n- **Bin 4:** $[65, 72, 80, 87, 92]$",
+            "**2. Step 2 — Compute Each Bin Mean & Smooth:**\n\n- **Bin 1 Mean:** $\\frac{5 + 7 + 7 + 9 + 10}{5} = \\frac{38}{5} = \\mathbf{7.6}$\n  $\rightarrow$ Smoothed Bin 1: $[7.6, 7.6, 7.6, 7.6, 7.6]$\n- **Bin 2 Mean:** $\\frac{11 + 13 + 15 + 20 + 29}{5} = \\frac{88}{5} = \\mathbf{17.6}$\n  $\rightarrow$ Smoothed Bin 2: $[17.6, 17.6, 17.6, 17.6, 17.6]$\n- **Bin 3 Mean:** $\\frac{35 + 47 + 50 + 55 + 60}{5} = \\frac{247}{5} = \\mathbf{49.4}$\n  $\rightarrow$ Smoothed Bin 3: $[49.4, 49.4, 49.4, 49.4, 49.4]$\n- **Bin 4 Mean:** $\\frac{65 + 72 + 80 + 87 + 92}{5} = \\frac{396}{5} = \\mathbf{79.2}$\n  $\rightarrow$ Smoothed Bin 4: $[79.2, 79.2, 79.2, 79.2, 79.2]$"
+          ],
+          "answer": "Bins (5 items each): [5,7,7,9,10], [11,13,15,20,29], [35,47,50,55,60], [65,72,80,87,92]. Bin means: 7.6, 17.6, 49.4, and 79.2 respectively."
+        }
       },
       {
         "id": "cse-4126-final-2024-q2d",
@@ -483,7 +711,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain the following functions: **[3]**  \n    • `data.isnull().values.any()`  \n    • `data.isnull().sum()`  \n    • `data.isnull()`\n\n---"
+        "question": "Explain the following functions: **[3]**  \n    • `data.isnull().values.any()`  \n    • `data.isnull().sum()`  \n    • `data.isnull()`\n\n---",
+        "solution": {
+          "steps": [
+            "**Explanation of Pandas Missing-Value Functions:**\n\n1. **`data.isnull()`:**\n   - Returns a **boolean DataFrame** of the exact same shape as `data`, where every missing entry (`NaN` / `None`) is `True` and every non-missing entry is `False`.\n2. **`data.isnull().sum()`:**\n   - Counts the **total number of missing (`True`) values in each column**, returning a Series indexed by column names.\n3. **`data.isnull().values.any()`:**\n   - Checks the entire DataFrame and returns a **single boolean (`True` or `False`)** indicating whether *at least one* missing value exists anywhere in `data`."
+          ],
+          "answer": "data.isnull() returns a cell-by-cell boolean DataFrame; data.isnull().sum() returns the missing value count per column; data.isnull().values.any() returns True if any missing value exists anywhere in the DataFrame."
+        }
       }
     ],
     "similar_to": [],
@@ -512,7 +746,15 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Use a dataset representing the scores of 11 students on a quiz. Find out the outliers of the dataset:  \nScores(X): `[65, 70, 72, 75, 78, 80, 81, 85, 88, 90, 95]`."
+        "question": "Use a dataset representing the scores of 11 students on a quiz. Find out the outliers of the dataset:  \nScores(X): `[65, 70, 72, 75, 78, 80, 81, 85, 88, 90, 95]`.",
+        "solution": {
+          "steps": [
+            "**1. Given Sorted Dataset ($N = 11$):**\n\n$$X = [65, 70, 72, 75, 78, 80, 81, 85, 88, 90, 95]$$",
+            "**2. Step 1 — Find Quartiles ($Q_1, Q_2, Q_3$) and IQR:**\n\n- **Median ($Q_2$):** 6th value = $\\mathbf{80}$\n- **Lower Half** $[65, 70, 72, 75, 78]$ $\\rightarrow$ **$Q_1 = 72$** (or `73.5` using linear interpolation; both give the same outlier result)\n- **Upper Half** $[81, 85, 88, 90, 95]$ $\\rightarrow$ **$Q_3 = 88$** (or `86.5` via linear interpolation)\n- **IQR (using Tukey hinges):**\n  $$\\text{IQR} = Q_3 - Q_1 = 88 - 72 = \\mathbf{16}$$",
+            "**3. Step 2 — Compute Outlier Fences:**\n\n- **Lower Bound:** $Q_1 - 1.5 \\times \\text{IQR} = 72 - 1.5(16) = 72 - 24 = \\mathbf{48}$\n- **Upper Bound:** $Q_3 + 1.5 \\times \\text{IQR} = 88 + 1.5(16) = 88 + 24 = \\mathbf{112}$\n\n<mark>Conclusion: Every score lies inside $[48, 112]$ (minimum is $65$, maximum is $95$). Therefore, there are NO outliers in this dataset.</mark>"
+          ],
+          "answer": "Q1 = 72, Median = 80, Q3 = 88, IQR = 16. Fences are [48, 112]. Since all scores lie between 65 and 95, there are NO outliers."
+        }
       },
       {
         "id": "cse-4126-final-2024-q3b",
@@ -522,7 +764,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Given matrix: **[5]**  \n$$\\begin{bmatrix} 85 & 90 & 88 \\\\ 75 & \\text{NaN} & 82 \\\\ \\text{NaN} & 88 & 91 \\\\ 92 & 85 & \\text{NaN} \\end{bmatrix}$$  \nFind the KNN value from above matrix and write a Python code to print the data and output."
+        "question": "Given matrix: **[5]**  \n$$\\begin{bmatrix} 85 & 90 & 88 \\\\ 75 & \\text{NaN} & 82 \\\\ \\text{NaN} & 88 & 91 \\\\ 92 & 85 & \\text{NaN} \\end{bmatrix}$$  \nFind the KNN value from above matrix and write a Python code to print the data and output.",
+        "solution": {
+          "steps": [
+            "**1. Manual KNN Imputation ($K = 2$) on the Given Matrix:**\n\nLet rows be $R_0=[85,90,88]$, $R_1=[75,\\text{NaN},82]$, $R_2=[\\text{NaN},88,91]$, $R_3=[92,85,\\text{NaN}]$.\nUsing `KNNImputer(n_neighbors=2)` (distance weighted by $\\sqrt{\\frac{\\text{total cols}}{\\text{shared cols}}}$):\n- **For $R_1[1]$** (observed cols 0, 2 = `75, 82`): Nearest 2 rows with col 1 observed are $R_0$ (`90`) and $R_3$ (`85`, only col 0 shared) / $R_2$ (`88`, only col 2 shared). Let's verify exact output in Python:",
+            "**2. Complete Python Code & Output:**\n\n```python\nimport numpy as np\nfrom sklearn.impute import KNNImputer\n\ndata = np.array([\n    [85, 90, 88],\n    [75, np.nan, 82],\n    [np.nan, 88, 91],\n    [92, 85, np.nan]\n])\n\nprint(\"Original Data:\\n\", data)\n\nimputer = KNNImputer(n_neighbors=2)\nimputed_data = imputer.fit_transform(data)\nprint(\"\\nImputed Data (K=2):\\n\", np.round(imputed_data, 2))\n```",
+            "**3. Resulting Imputed Matrix:**\n\n```text\n[[85.  90.  88. ]\n [75.  89.  82. ]\n [88.5 88.  91. ]\n [92.  85.  89.5]]\n```\n\n- $R_1[1] = \\frac{90 + 88}{2} = \\mathbf{89.0}$, $\\quad R_2[0] = \\frac{85 + 92}{2} = \\mathbf{88.5}$, $\\quad R_3[2] = \\frac{88 + 91}{2} = \\mathbf{89.5}$\n\n<mark>Using `KNNImputer(n_neighbors=2)` cleanly replaces each `NaN` with the mean of the $K=2$ closest rows on observed columns.</mark>"
+          ],
+          "answer": "Imputed Matrix (K=2): [[85, 90, 88], [75, 89, 82], [88.5, 88, 91], [92, 85, 89.5]]."
+        }
       },
       {
         "id": "cse-4126-final-2024-q3c",
@@ -532,7 +782,14 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "Considering the following box plot calculate the percentage of the data that is above the median. What is the interquartile range? **[5]**\n\n**Box Plot Specifications:**\n* **Scale / Number Line:** 1 through 10\n* **Minimum (Left Whisker):** 2\n* **First Quartile ($Q_1$):** 4\n* **Median ($Q_2$):** 5\n* **Third Quartile ($Q_3$):** 7\n* **Maximum (Right Whisker):** 8.5 (or 9)\n\n---"
+        "question": "Considering the following box plot calculate the percentage of the data that is above the median. What is the interquartile range? **[5]**\n\n**Box Plot Specifications:**\n* **Scale / Number Line:** 1 through 10\n* **Minimum (Left Whisker):** 2\n* **First Quartile ($Q_1$):** 4\n* **Median ($Q_2$):** 5\n* **Third Quartile ($Q_3$):** 7\n* **Maximum (Right Whisker):** 8.5 (or 9)\n\n---",
+        "solution": {
+          "steps": [
+            "**1. Percentage of Data Above the Median:**\n\n<mark>By definition, the Median ($Q_2 = 5$) divides a sorted dataset into two equal halves: 50% of the data lies below the median, and **50%** of the data lies above the median.</mark>",
+            "**2. Interquartile Range (IQR):**\n\nFrom the box plot specifications: $Q_1 = 4$ and $Q_3 = 7$.\n$$\\text{IQR} = Q_3 - Q_1 = 7 - 4 = \\mathbf{3}$$"
+          ],
+          "answer": "Percentage of data above the median = 50%. Interquartile Range (IQR) = Q3 - Q1 = 7 - 4 = 3."
+        }
       }
     ],
     "similar_to": [],
@@ -560,7 +817,15 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "What is histogram? Study the comparison of a test result between class A and class B: **[4]**\n\n**Class A:**\n| Score | Students |\n|:---:|:---:|\n| 60 - 70 | 10 |\n| 70 - 80 | 6 |\n| 80 - 90 | 15 |\n| 90 - 100 | 2 |\n\n**Class B:**\n| Score | Students |\n|:---:|:---:|\n| 60 - 70 | 5 |\n| 70 - 80 | 8 |\n| 80 - 90 | 12 |\n| 90 - 100 | 8 |\n\nWhich class performed better in the test? Answer with explanation."
+        "question": "What is histogram? Study the comparison of a test result between class A and class B: **[4]**\n\n**Class A:**\n| Score | Students |\n|:---:|:---:|\n| 60 - 70 | 10 |\n| 70 - 80 | 6 |\n| 80 - 90 | 15 |\n| 90 - 100 | 2 |\n\n**Class B:**\n| Score | Students |\n|:---:|:---:|\n| 60 - 70 | 5 |\n| 70 - 80 | 8 |\n| 80 - 90 | 12 |\n| 90 - 100 | 8 |\n\nWhich class performed better in the test? Answer with explanation.",
+        "solution": {
+          "steps": [
+            "**1. What is a Histogram?**\n\n<mark>A histogram is a frequency-distribution bar graph for continuous numerical data where adjacent vertical bars represent contiguous score intervals (bins) and bar heights show the number of observations in each interval.</mark>",
+            "**2. Comparison of Class A vs. Class B (Total = 33 students each):**\n\n| Score Interval | Midpoint ($m$) | Class A ($f_A$) | Class B ($f_B$) |\n| :---: | :---: | :---: | :---: |\n| 60 – 70 | 65 | 10 | 5 |\n| 70 – 80 | 75 | 6 | 8 |\n| 80 – 90 | 85 | 15 | 12 |\n| 90 – 100 | 95 | 2 | 8 |\n| **Total** | | **33** | **33** |\n\n- **Estimated Mean of Class A:** $\\frac{10(65)+6(75)+15(85)+2(95)}{33} = \\frac{2565}{33} \\approx \\mathbf{77.73}$\n- **Estimated Mean of Class B:** $\\frac{5(65)+8(75)+12(85)+8(95)}{33} = \\frac{2705}{33} \\approx \\mathbf{81.97}$\n- **High-Score Comparison (80–100):** Class B has $12 + 8 = \\mathbf{20}$ students (60.6%) scoring 80+, compared to Class A's $15 + 2 = 17$ students (51.5%). Also, Class A has **twice as many low-scorers** in 60–70 (10 vs. 5).",
+            "**Conclusion:**\n<mark>**Class B performed better** because it achieved a higher mean score (81.97 vs. 77.73), four times as many top scorers in 90–100 (8 vs. 2), and fewer students in the lowest 60–70 bracket (5 vs. 10).</mark>"
+          ],
+          "answer": "A histogram plots grouped frequency intervals as adjacent bars. Class B performed better: higher estimated mean (81.97 vs 77.73), more 90-100 scorers (8 vs 2), and fewer 60-70 scorers (5 vs 10)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q4b",
@@ -570,7 +835,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Find and calculate the correlation coefficient of the following table: **[6]**\n\n| Subject | Age(X) | Weight(Y) |\n|:---:|:---:|:---:|\n| 1 | 40 | 99 |\n| 2 | 25 | 79 |\n| 3 | 22 | 69 |\n| 4 | 54 | 89 |"
+        "question": "Find and calculate the correlation coefficient of the following table: **[6]**\n\n| Subject | Age(X) | Weight(Y) |\n|:---:|:---:|:---:|\n| 1 | 40 | 99 |\n| 2 | 25 | 79 |\n| 3 | 22 | 69 |\n| 4 | 54 | 89 |",
+        "solution": {
+          "steps": [
+            "**1. Pearson Correlation Formula:**\n\n$$r = \\frac{\\sum (X_i - \\bar{X})(Y_i - \\bar{Y})}{\\sqrt{\\sum (X_i - \\bar{X})^2 \\cdot \\sum (Y_i - \\bar{Y})^2}}$$",
+            "**2. Means & Deviation Table:**\n\n- $\\bar{X} = \\frac{40 + 25 + 22 + 54}{4} = \\mathbf{35.25}$, $\\quad \\bar{Y} = \\frac{99 + 79 + 69 + 89}{4} = \\mathbf{84.0}$\n\n| Subject | $X$ | $Y$ | $x = X - 35.25$ | $y = Y - 84$ | $x \\cdot y$ | $x^2$ | $y^2$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 1 | 40 | 99 | $+4.75$ | $+15$ | $+71.25$ | $22.5625$ | $225$ |\n| 2 | 25 | 79 | $-10.25$ | $-5$ | $+51.25$ | $105.0625$ | $25$ |\n| 3 | 22 | 69 | $-13.25$ | $-15$ | $+198.75$ | $175.5625$ | $225$ |\n| 4 | 54 | 89 | $+18.75$ | $+5$ | $+93.75$ | $351.5625$ | $25$ |\n| **Sum** | **141** | **336** | **$0$** | **$0$** | **$415.00$** | **$654.75$** | **$500$** |",
+            "**3. Calculate $r$:**\n\n$$r = \\frac{415}{\\sqrt{654.75 \\times 500}} = \\frac{415}{\\sqrt{327375}} = \\frac{415}{572.167} \\approx \\mathbf{0.7253}$$\n\n<mark>There is a strong positive linear correlation ($r = +0.7253$) between Age and Weight.</mark>"
+          ],
+          "answer": "r = 415 / sqrt(654.75 * 500) = 0.7253 (strong positive correlation)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q4c",
@@ -580,7 +853,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain Wavelet transformation with example. **[4]**\n\n---"
+        "question": "Explain Wavelet transformation with example. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. Definition:**\n\n<mark>Discrete Wavelet Transform (DWT) is a linear signal-processing and dimensionality-reduction technique that decomposes a data vector into **approximation coefficients** (low-frequency averages) and **detail coefficients** (high-frequency differences).</mark>\n- Small detail coefficients below a threshold can be discarded (set to 0), achieving **lossy compression** while preserving overall signal shape.",
+            "**2. Step-by-Step Haar Wavelet Example:**\n\nGiven data vector $X = [4, 6, 10, 12]$ (length 4):\n- **Level 1 (Pairs: $(4,6)$ and $(10,12)$):**\n  - **Averages (Approximation):** $\\frac{4+6}{2} = \\mathbf{5}$, $\\frac{10+12}{2} = \\mathbf{11}$\n  - **Details (Half-differences):** $\\frac{4-6}{2} = \\mathbf{-1}$, $\\frac{10-12}{2} = \\mathbf{-1}$\n- **Level 2 (Pair: $(5, 11)$):**\n  - **Final Average:** $\\frac{5+11}{2} = \\mathbf{8}$\n  - **Level-2 Detail:** $\\frac{5-11}{2} = \\mathbf{-3}$\n- **Haar Wavelet Representation:** $[8, -3, -1, -1]$.\n- **Compression:** Dropping small details (e.g., $-1, -1$) stores just $[8, -3]$, reducing data size by 50% while retaining the upward trend."
+          ],
+          "answer": "Wavelet transform (e.g., Haar DWT) decomposes a vector into averages and detail coefficients; small detail coefficients can be truncated for compression while preserving the main trend."
+        }
       }
     ],
     "similar_to": [],
@@ -607,7 +887,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What is clustering? Distinguish between inter cluster and intra cluster."
+        "question": "What is clustering? Distinguish between inter cluster and intra cluster.",
+        "solution": {
+          "steps": [
+            "**1. What is Clustering?**\n\n<mark>Clustering is an unsupervised machine learning and data reduction technique that groups similar data objects into clusters such that objects in the same cluster are highly similar to each other, and dissimilar to objects in other clusters.</mark>",
+            "**2. Inter-Cluster vs. Intra-Cluster Distance:**\n\n| Metric | Intra-Cluster | Inter-Cluster |\n| :--- | :--- | :--- |\n| **Meaning** | Distance/similarity **within the same cluster** | Distance/separation **between different clusters** |\n| **Goal of Good Clustering** | **Minimize** intra-cluster distance (tight, compact groups) | **Maximize** inter-cluster distance (well-separated groups) |\n| **Analogy** | Students in the same study group sit close together | Different study groups sit far apart |"
+          ],
+          "answer": "Clustering groups similar objects together without labels. Good clustering minimizes intra-cluster distance (tightness within a cluster) and maximizes inter-cluster distance (separation between clusters)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q5b",
@@ -617,7 +904,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain the following terms with example: **[6]**  \n    1. Positive Correlation  \n    2. Negative Correlation  \n    3. Zero Correlation"
+        "question": "Explain the following terms with example: **[6]**  \n    1. Positive Correlation  \n    2. Negative Correlation  \n    3. Zero Correlation",
+        "solution": {
+          "steps": [
+            "**1. Positive Correlation ($0 < r \\le +1$):**\n- Both variables move in the **same direction**: as $X$ increases, $Y$ increases (and as $X$ decreases, $Y$ decreases).\n- *Example:* **Study Hours vs. Exam Marks** — more hours studied generally yield higher marks.\n\n**2. Negative Correlation ($-1 \\le r < 0$):**\n- Variables move in **opposite directions**: as $X$ increases, $Y$ decreases.\n- *Example:* **Product Price vs. Quantity Demanded** — higher prices generally reduce customer demand.\n\n**3. Zero Correlation ($r \\approx 0$):**\n- There is **no linear relationship** between $X$ and $Y$; changing $X$ gives no predictable linear change in $Y$.\n- *Example:* **Student Roll Number vs. Height** — roll number has no linear connection to physical height."
+          ],
+          "answer": "Positive correlation: X and Y increase together (e.g., study hours & marks). Negative correlation: X increases while Y decreases (e.g., price & demand). Zero correlation: no linear relationship (e.g., roll number & height)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q5c",
@@ -627,7 +920,13 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "What are lossy and lossless compression?"
+        "question": "What are lossy and lossless compression?",
+        "solution": {
+          "steps": [
+            "**Lossy vs. Lossless Compression:**\n\n| Feature | Lossless Compression | Lossy Compression |\n| :--- | :--- | :--- |\n| **Reconstruction** | **Exact original data** can be reconstructed bit-for-bit | Only an **approximation** of the original data is reconstructed |\n| **Compression Ratio** | Moderate size reduction | Much higher size reduction |\n| **Use Cases** | Text, code, financial/medical records (`ZIP`, `PNG`, `GZIP`) | Images, audio, video, wavelet/PCA reduction (`JPEG`, `MP3`) |"
+          ],
+          "answer": "Lossless compression allows exact bit-for-bit reconstruction of the original data (e.g., ZIP, PNG), while Lossy compression discards minor details for higher size reduction, reconstructing only an approximation (e.g., JPEG, MP3)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q5d",
@@ -637,7 +936,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Explain the concept of Hierarchy Generation with an example. **[3]**\n\n---"
+        "question": "Explain the concept of Hierarchy Generation with an example. **[3]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. Concept Hierarchy Generation:**\n\n<mark>Concept hierarchy generation maps low-level (granular) attribute values to higher-level, more general concepts, enabling multi-level data summarization and discretization.</mark>",
+            "**2. Example (Geographic Location Hierarchy):**\n\n```mermaid\ngraph TD\n    A[\"Country: Bangladesh\"] --> B[\"Division: Dhaka\"]\n    B --> C[\"District: Faridpur\"]\n    C --> D[\"Street: College Rd\"]\n```\n\n- **Numeric Example (Age):** Exact ages (`14, 29, 68`) $\\rightarrow$ `[0-18]: Youth`, `[19-59]: Adult`, `[60+]: Senior`."
+          ],
+          "answer": "Concept hierarchy generation organizes low-level values into higher-level abstractions (e.g., Street -> District -> Division -> Country) for easier aggregation and analysis."
+        }
       }
     ],
     "similar_to": [],
@@ -665,7 +971,15 @@
         "topics": [
           "Feature Engineering & Selection"
         ],
-        "question": "Explain Stepwise forward selection for removing irrelevant or redundant attributes with an example."
+        "question": "Explain Stepwise forward selection for removing irrelevant or redundant attributes with an example.",
+        "solution": {
+          "steps": [
+            "**1. What is Stepwise Forward Selection?**\n\n<mark>Stepwise forward selection is a dimensionality reduction (feature selection) method that starts with an **empty feature set** and iteratively adds the single best attribute that improves model performance the most, until a stopping criterion is met.</mark>",
+            "**2. Step-by-Step Algorithm:**\n\n1. Start with selected set $S = \\emptyset$ and full feature pool $F = \\{A_1, A_2, \\dots, A_d\\}$.\n2. Evaluate each candidate feature $A_i \\in F \\setminus S$ by adding it temporarily to $S$ and measuring accuracy/p-value/information gain.\n3. Permanently add the **best feature** to $S$.\n4. Repeat until adding any remaining feature no longer yields significant improvement.",
+            "**3. Example:**\n\nSuppose we predict **House Price** from `F = {Area, Rooms, Paint_Color, Owner_Age}`:\n- **Round 1:** Evaluate each alone $\\rightarrow$ `Area` gives highest $R^2 = 0.78$ $\\rightarrow$ $S = \\{\\text{Area}\\}$.\n- **Round 2:** Test `{Area, Rooms}` ($R^2 = 0.86$), `{Area, Paint_Color}` ($0.78$), `{Area, Owner_Age}` ($0.78$) $\\rightarrow$ add `Rooms` $\\rightarrow$ $S = \\{\\text{Area, Rooms}\\}$.\n- **Round 3:** Remaining attributes add $< 0.001$ improvement $\\rightarrow$ **Stop**. Irrelevant attributes (`Paint_Color`, `Owner_Age`) are eliminated."
+          ],
+          "answer": "Stepwise forward selection starts with an empty feature set and greedily adds one best-performing attribute per iteration until no further improvement occurs, filtering out irrelevant/redundant attributes."
+        }
       },
       {
         "id": "cse-4126-final-2024-q6b",
@@ -675,7 +989,15 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Evaluate and find the Dendrogram from the following dataset: **[5]**\n\n| Sample no. | X | Y |\n|:---:|:---:|:---:|\n| P1 | 0.65 | 0.73 |\n| P2 | 0.32 | 0.48 |\n| P3 | 0.46 | 0.45 |\n| P4 | 0.38 | 0.30 |\n| P5 | 0.20 | 0.56 |\n| P6 | 0.75 | 0.60 |"
+        "question": "Evaluate and find the Dendrogram from the following dataset: **[5]**\n\n| Sample no. | X | Y |\n|:---:|:---:|:---:|\n| P1 | 0.65 | 0.73 |\n| P2 | 0.32 | 0.48 |\n| P3 | 0.46 | 0.45 |\n| P4 | 0.38 | 0.30 |\n| P5 | 0.20 | 0.56 |\n| P6 | 0.75 | 0.60 |",
+        "solution": {
+          "steps": [
+            "**1. Step 1 — Euclidean Distance Matrix (Single Linkage):**\n\nUsing $d(P_i, P_j) = \\sqrt{(x_i - x_j)^2 + (y_i - y_j)^2}$:\n- $d(P_2, P_3) = \\sqrt{(0.32-0.46)^2 + (0.48-0.45)^2} = \\mathbf{0.1432}$ *(Minimum)*\n- $d(P_2, P_5) = \\sqrt{(0.32-0.20)^2 + (0.48-0.56)^2} = \\mathbf{0.1442}$\n- $d(P_1, P_6) = \\sqrt{(0.65-0.75)^2 + (0.73-0.60)^2} = \\mathbf{0.1640}$\n- $d(P_3, P_4) = \\sqrt{(0.46-0.38)^2 + (0.45-0.30)^2} = \\mathbf{0.1700}$\n- $d(P_3, P_6) = \\sqrt{(0.46-0.75)^2 + (0.45-0.60)^2} = \\mathbf{0.3265}$",
+            "**2. Step 2 — Agglomerative Merge Sequence (Single Linkage):**\n\n1. Merge **P2 and P3** at distance **$0.143$** $\\rightarrow$ `{P2, P3}`\n2. Merge **`{P2, P3}` and P5** at distance **$0.144$** $\\rightarrow$ `{P2, P3, P5}`\n3. Merge **P1 and P6** at distance **$0.164$** $\\rightarrow$ `{P1, P6}`\n4. Merge **`{P2, P3, P5}` and P4** at distance **$0.170$** $\\rightarrow$ `{P2, P3, P4, P5}`\n5. Merge **`{P2, P3, P4, P5}` and `{P1, P6}`** at $d(P_3, P_6) = \\mathbf{0.327}$ $\\rightarrow$ All 6 points.",
+            "**3. Dendrogram:**\n\n<svg viewBox=\"0 0 520 230\" style=\"width:100%;max-width:520px;display:block;margin:12px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <!-- Y-axis -->\n  <line x1=\"55\" y1=\"20\" x2=\"55\" y2=\"185\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"55\" y1=\"185\" x2=\"495\" y2=\"185\" stroke=\"#cbd5e1\" stroke-width=\"1\"/>\n  <text x=\"48\" y=\"188\" text-anchor=\"end\" fill=\"#475569\">0.00</text>\n  <text x=\"48\" y=\"140\" text-anchor=\"end\" fill=\"#475569\">0.10</text>\n  <text x=\"48\" y=\"92\" text-anchor=\"end\" fill=\"#475569\">0.20</text>\n  <text x=\"48\" y=\"44\" text-anchor=\"end\" fill=\"#475569\">0.30</text>\n  <text x=\"18\" y=\"105\" text-anchor=\"middle\" transform=\"rotate(-90 18 105)\" font-weight=\"bold\" fill=\"#0f172a\">Distance</text>\n  <!-- Leaves: P2=100, P3=165, P5=230, P4=295, P1=385, P6=450 -->\n  <!-- y = 185 - d * 480 -->\n  <!-- Merge (P2, P3) at d=0.1432 -> y=116.3 -->\n  <path d=\"M100,185 L100,116 L165,116 L165,185\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <text x=\"132\" y=\"111\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">0.143</text>\n  <!-- Merge ({P2,P3}, P5) at d=0.1442 -> y=115.8 (draw at 105 for clarity) -->\n  <path d=\"M132,116 L132,102 L230,102 L230,185\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2\"/>\n  <text x=\"181\" y=\"97\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0d9488\">0.144</text>\n  <!-- Merge ({P2,P3,P5}, P4) at d=0.1700 -> y=85 -->\n  <path d=\"M181,102 L181,84 L295,84 L295,185\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n  <text x=\"238\" y=\"79\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0369a1\">0.170</text>\n  <!-- Merge (P1, P6) at d=0.1640 -> y=92 -->\n  <path d=\"M385,185 L385,92 L450,92 L450,185\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\"/>\n  <text x=\"417\" y=\"87\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7c3aed\">0.164</text>\n  <!-- Final Merge at d=0.3265 -> y=28 -->\n  <path d=\"M238,84 L238,28 L417,28 L417,92\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"327\" y=\"23\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">0.327</text>\n  <!-- Labels -->\n  <text x=\"100\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P2</text>\n  <text x=\"165\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P3</text>\n  <text x=\"230\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P5</text>\n  <text x=\"295\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P4</text>\n  <text x=\"385\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P1</text>\n  <text x=\"450\" y=\"205\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">P6</text>\n</svg>"
+          ],
+          "answer": "Single-linkage merge order: (P2, P3) at 0.143 -> ({P2,P3}, P5) at 0.144 -> (P1, P6) at 0.164 -> ({P2,P3,P5}, P4) at 0.170 -> final merge at 0.327."
+        }
       },
       {
         "id": "cse-4126-final-2024-q6c",
@@ -685,7 +1007,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Define Sampling. Discuss different types of sampling. **[4]**\n\n---"
+        "question": "Define Sampling. Discuss different types of sampling. **[4]**\n\n---",
+        "solution": {
+          "steps": [
+            "**1. Definition of Sampling:**\n\n<mark>Sampling is a numerosity reduction technique that selects a smaller, representative subset from a large population/dataset so analysis can be performed faster at lower cost while preserving population properties.</mark>",
+            "**2. Main Types of Sampling:**\n\n1. **Simple Random Sampling Without Replacement (SRSWOR):** Each item has equal probability and cannot be picked twice.\n2. **Simple Random Sampling With Replacement (SRSWR):** Picked items are returned and may be selected again.\n3. **Stratified Sampling:** Population is split into homogeneous strata (e.g., age brackets), and random samples are drawn proportionally from each.\n4. **Cluster Sampling:** Population is divided into clusters (e.g., cities/batches), whole clusters are randomly selected.\n5. **Systematic Sampling:** Selecting every $k$-th record from a sorted list."
+          ],
+          "answer": "Sampling selects a representative subset from a large dataset. Main types are Simple Random Sampling (with/without replacement), Stratified Sampling, Cluster Sampling, and Systematic Sampling."
+        }
       }
     ],
     "similar_to": [],
@@ -714,7 +1043,13 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "Describe various types of Data Visualization techniques with examples."
+        "question": "Describe various types of Data Visualization techniques with examples.",
+        "solution": {
+          "steps": [
+            "**Overview:** Data visualization converts raw datasets into visual charts so patterns, trends, and outliers become immediately clear.\n\n**Common Data Visualization Techniques (with Examples):**\n\n1. **Bar Chart:** Compares discrete categories using rectangular bars. *Example:* Monthly sales by product category.\n2. **Histogram:** Shows frequency distribution of continuous data across contiguous bins. *Example:* Distribution of student exam marks.\n3. **Line Chart:** Displays trends over continuous time intervals. *Example:* Daily website traffic over 30 days.\n4. **Scatter Plot:** Shows the relationship/correlation between two numerical variables. *Example:* Study hours vs. GPA.\n5. **Box Plot:** Summarizes the Five-Number Summary (Min, $Q_1$, Median, $Q_3$, Max) and highlights outliers. *Example:* Comparing salary spread across departments.\n6. **Heatmap / Pie Chart:** Heatmaps use color intensity for correlation matrices; pie charts show part-to-whole proportions."
+          ],
+          "answer": "Key data visualization techniques include Bar Charts (categories), Histograms (continuous distributions), Line Charts (time trends), Scatter Plots (two-variable correlation), Box Plots (quartiles & outliers), and Heatmaps (correlation matrices)."
+        }
       },
       {
         "id": "cse-4126-final-2024-q7b",
@@ -724,7 +1059,14 @@
         "topics": [
           "Predictive Modeling & Applications"
         ],
-        "question": "Why is Discretization important? How Data discretization differs from Binarization?"
+        "question": "Why is Discretization important? How Data discretization differs from Binarization?",
+        "solution": {
+          "steps": [
+            "**1. Why is Discretization Important?**\n\n- Converts continuous numeric attributes into a finite set of intervals, **reducing data size and complexity**.\n- Enables algorithms that require categorical/discrete inputs (e.g., Decision Trees, Naive Bayes, Association Rules).\n- Smooths out minor noise and makes patterns easier to interpret (e.g., `Age` $\\rightarrow$ `Youth / Adult / Senior`).",
+            "**2. Discretization vs. Binarization:**\n\n| Feature | Data Discretization | Binarization |\n| :--- | :--- | :--- |\n| **Output Values** | Maps continuous values into **$k$ discrete intervals/categories** ($k \\ge 2$) | Converts values strictly into **binary (`0` or `1`)** attributes |\n| **Typical Use** | Reducing continuous ranges into meaningful bins | Thresholding (`Pass=1 / Fail=0`) or One-Hot Encoding categorical columns |\n| **Example** | `Marks` $\\rightarrow$ `Fail`, `Average`, `Good`, `Excellent` | `Marks >= 40` $\\rightarrow$ `1`, otherwise `0` |"
+          ],
+          "answer": "Discretization simplifies continuous features into finite intervals for categorical algorithms and noise reduction. Unlike discretization (k >= 2 intervals), binarization strictly converts attributes into binary 0/1 values."
+        }
       },
       {
         "id": "cse-4126-final-2024-q7c",
@@ -734,7 +1076,14 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Why is Exploratory Data Analysis Important? Write short note on various types of EDA Techniques. **[4]**\n\n---\n---"
+        "question": "Why is Exploratory Data Analysis Important? Write short note on various types of EDA Techniques. **[4]**\n\n---\n---",
+        "solution": {
+          "steps": [
+            "**1. Why is EDA Important?**\n\n- **Reveals Data Quality Issues:** Quickly spots missing values, duplicates, and outliers.\n- **Uncovers Patterns & Relationships:** Shows correlations, skewness, and clusters before modeling.\n- **Guides Model Selection:** Helps choose the right features, scaling, and algorithm.",
+            "**2. Short Note on Types of EDA Techniques:**\n\n1. **Univariate Non-Graphical:** Summary stats of one variable (Mean, Median, Mode, Std Dev, IQR).\n2. **Univariate Graphical:** Histograms, Box Plots, Bar Charts for a single variable.\n3. **Bivariate Non-Graphical:** Cross-tabulation, Covariance, and Pearson Correlation ($r$).\n4. **Bivariate & Multivariate Graphical:** Scatter Plots, Grouped Box Plots, Pair Plots, and Correlation Heatmaps."
+          ],
+          "answer": "EDA is essential for detecting data quality issues, understanding distributions/correlations, and guiding model selection. Its techniques are Univariate, Bivariate, and Multivariate—each having Non-Graphical (summary stats) and Graphical (plots/charts) forms."
+        }
       }
     ],
     "similar_to": [],
@@ -765,7 +1114,14 @@
         "topics": [
           "Data Science Lifecycle & Pipelines"
         ],
-        "question": "Define Data Science. Write down the key differences between Qualitative & Quantitative data. [4]"
+        "question": "Define Data Science. Write down the key differences between Qualitative & Quantitative data. [4]",
+        "solution": {
+          "steps": [
+            "**1. Definition of Data Science:**\n\n<mark>Data Science is an interdisciplinary field combining statistics, computer science, and domain expertise to extract meaningful insights and predictive knowledge from structured and unstructured data.</mark>",
+            "**2. Key Differences: Qualitative vs. Quantitative Data:**\n\n| Feature | Qualitative Data | Quantitative Data |\n| :--- | :--- | :--- |\n| **Nature** | Descriptive, non-numerical categories/labels | Numerical counts or measurements |\n| **Subtypes** | Nominal (e.g., Gender) & Ordinal (e.g., Grade) | Discrete (e.g., Students) & Continuous (e.g., Weight) |\n| **Analysis** | Mode, frequency counts, grouping | Mean, median, variance, regression |\n| **Examples** | `City = 'Dhaka'`, `Review = 'Good'` | `Age = 22`, `Salary = 45000` |"
+          ],
+          "answer": "Data Science extracts insights from data using statistics and computing. Qualitative data represents non-numerical categories (nominal/ordinal), while Quantitative data represents measurable numbers (discrete/continuous)."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt1-q2",
@@ -775,7 +1131,13 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Discuss the types of Questionnaire Method. [3]"
+        "question": "Discuss the types of Questionnaire Method. [3]",
+        "solution": {
+          "steps": [
+            "**Types of Questionnaire Method:**\n\n1. **Structured (Closed-Ended) Questionnaire:** Fixed options (MCQs, Yes/No, Likert scale). Fast to analyze quantitatively.\n2. **Unstructured (Open-Ended) Questionnaire:** Free-text responses allowing respondents to explain opinions in detail.\n3. **Semi-Structured (Mixed) Questionnaire:** Combines closed-ended items for metrics with open-ended questions for context.\n4. **By Administration Mode:** *Self-administered* (online/email/paper) vs. *Interviewer-administered* (phone/in-person)."
+          ],
+          "answer": "Questionnaires are categorized as Structured (closed-ended), Unstructured (open-ended), and Semi-Structured (mixed), administered either self-reported or via an interviewer."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt1-q3",
@@ -785,7 +1147,13 @@
         "topics": [
           "Data Collection & Web Scraping"
         ],
-        "question": "Mention some challenges in data collection method. [3]"
+        "question": "Mention some challenges in data collection method. [3]",
+        "solution": {
+          "steps": [
+            "**Common Challenges in Data Collection:**\n\n1. **Missing & Incomplete Data:** Skipped survey fields or sensor/API failures.\n2. **Noise & Entry Errors:** Typos, unit mismatches, and faulty instruments.\n3. **Sampling & Response Bias:** Non-representative samples skewing results.\n4. **Low Response Rates:** Users ignoring or abandoning long surveys.\n5. **Cost, Time & Privacy:** High labor/time costs and strict data-privacy requirements."
+          ],
+          "answer": "Key challenges include missing values, noisy/erroneous data, sampling bias, low response rates, high cost/time, and privacy/ethical constraints."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt1-q4",
@@ -795,7 +1163,15 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Explain KNN algorithm with an example. [5]"
+        "question": "Explain KNN algorithm with an example. [5]",
+        "solution": {
+          "steps": [
+            "**1. What is the KNN Algorithm?**\n\n<mark>K-Nearest Neighbors (KNN) is a supervised, non-parametric, lazy-learning algorithm used for classification, regression, and missing-value imputation based on distance similarity.</mark>",
+            "**2. Step-by-Step Working:**\n\n1. Choose the number of neighbors $K$.\n2. Compute Euclidean distance between the query point and every training point: $d(x, y) = \\sqrt{\\sum (x_i - y_i)^2}$.\n3. Select the $K$ closest neighbors.\n4. **Classification:** Assign the majority class. **Regression/Imputation:** Take the average value.",
+            "**3. Simple Example ($K = 3$):**\n\nSuppose we classify a new student with `(Study Hours = 5, Attendance = 85%)`:\n- Distances to known students give the 3 nearest neighbors: `S2 (Pass)`, `S3 (Pass)`, `S5 (Fail)`.\n- Majority vote is **Pass (2 vs. 1)** $\\rightarrow$ Predicted class = **Pass**."
+          ],
+          "answer": "KNN finds the K closest training records using a distance metric (e.g., Euclidean) and predicts by majority vote (classification) or average (regression/imputation)."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt1-q5",
@@ -805,7 +1181,15 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Identify if there are any outliers in dataset X = {40, 45, 50, 52, 55, 58, 60, 62, 68, 90} with IQR. [5]"
+        "question": "Identify if there are any outliers in dataset X = {40, 45, 50, 52, 55, 58, 60, 62, 68, 90} with IQR. [5]",
+        "solution": {
+          "steps": [
+            "**1. Sorted Dataset ($N = 10$):**\n$$X = \\{40, 45, 50, 52, 55, 58, 60, 62, 68, 90\\}$$",
+            "**2. Quartiles & IQR:**\n\n- **Lower Half:** $[40, 45, 50, 52, 55]$ $\\rightarrow Q_1 = \\mathbf{50}$ *(linear interp: $50.5$)*\n- **Upper Half:** $[58, 60, 62, 68, 90]$ $\\rightarrow Q_3 = \\mathbf{62}$ *(linear interp: $61.5$)*\n- **IQR:** $\\text{IQR} = Q_3 - Q_1 = 62 - 50 = \\mathbf{12}$ *(or $61.5 - 50.5 = 11$)*",
+            "**3. Outlier Fences:**\n\n- **Lower Fence:** $Q_1 - 1.5 \\times \\text{IQR} = 50 - 1.5(12) = \\mathbf{32}$\n- **Upper Fence:** $Q_3 + 1.5 \\times \\text{IQR} = 62 + 1.5(12) = \\mathbf{80}$ *(with $11$, upper fence is $78$)*\n\n<mark>Check: Every value lies within $[32, 80]$ EXCEPT **$90 > 80$**. Therefore, **$90$ is an outlier**.</mark>"
+          ],
+          "answer": "Q1 = 50, Q3 = 62, IQR = 12. Outlier fences are [32, 80]. Since 90 > 80, 90 is an outlier."
+        }
       }
     ],
     "similar_to": [],
@@ -836,7 +1220,13 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "How Redundant attributes are detected in Data Integration? [2]"
+        "question": "How Redundant attributes are detected in Data Integration? [2]",
+        "solution": {
+          "steps": [
+            "**Detecting Redundant Attributes in Data Integration:**\n\n1. **Correlation Analysis (Pearson's $r$):** Used for **numerical** attributes. If $|r|$ is close to $1$, one attribute strongly predicts the other and may be redundant.\n2. **Chi-Square Test ($\\chi^2$):** Used for **nominal/categorical** attributes. A high $\\chi^2$ value above the critical threshold indicates strong dependency.\n3. **Covariance & Derivation Check:** Checking if one attribute is mathematically derivable from another (e.g., `Age` from `Date_of_Birth`)."
+          ],
+          "answer": "Redundant attributes are detected using Pearson's correlation coefficient (r) for numerical attributes, the Chi-Square test for categorical attributes, and checking for derivable/duplicate columns."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt2-q2",
@@ -846,7 +1236,15 @@
         "topics": [
           "Statistical Inference & Distributions"
         ],
-        "question": "Calculate the Correlation coefficient of X = {41, 42, 43, 44, 45} & Y = {3.2, 3.3, 3.4, 3.5, 3.6}. [3]"
+        "question": "Calculate the Correlation coefficient of X = {41, 42, 43, 44, 45} & Y = {3.2, 3.3, 3.4, 3.5, 3.6}. [3]",
+        "solution": {
+          "steps": [
+            "**1. Means:**\n- $\\bar{X} = \\frac{41+42+43+44+45}{5} = \\mathbf{43}$, $\\quad \\bar{Y} = \\frac{3.2+3.3+3.4+3.5+3.6}{5} = \\mathbf{3.4}$",
+            "**2. Deviation Table:**\n\n| $X$ | $Y$ | $x = X - 43$ | $y = Y - 3.4$ | $xy$ | $x^2$ | $y^2$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 41 | 3.2 | $-2$ | $-0.2$ | $0.4$ | $4$ | $0.04$ |\n| 42 | 3.3 | $-1$ | $-0.1$ | $0.1$ | $1$ | $0.01$ |\n| 43 | 3.4 | $0$ | $0$ | $0$ | $0$ | $0$ |\n| 44 | 3.5 | $+1$ | $+0.1$ | $0.1$ | $1$ | $0.01$ |\n| 45 | 3.6 | $+2$ | $+0.2$ | $0.4$ | $4$ | $0.04$ |\n| **Sum** | | **$0$** | **$0$** | **$1.0$** | **$10$** | **$0.10$** |",
+            "**3. Correlation Coefficient ($r$):**\n$$r = \\frac{1.0}{\\sqrt{10 \\times 0.10}} = \\frac{1.0}{\\sqrt{1}} = \\mathbf{+1.0}$$\n<mark>Perfect positive linear correlation ($r = +1.0$).</mark>"
+          ],
+          "answer": "r = 1.0 / sqrt(10 * 0.10) = +1.0 (perfect positive correlation)."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt2-q3",
@@ -856,7 +1254,14 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Define Data reduction. Mention Data reduction strategies. [2]"
+        "question": "Define Data reduction. Mention Data reduction strategies. [2]",
+        "solution": {
+          "steps": [
+            "**1. Definition:** <mark>Data reduction obtains a much smaller representation of a dataset that still produces virtually the same analytical results.</mark>",
+            "**2. Main Data Reduction Strategies:**\n1. **Dimensionality Reduction:** Reducing the number of attributes (PCA, Wavelet Transforms, Feature Subset Selection).\n2. **Numerosity Reduction:** Replacing data with smaller models or subsets (Regression, Log-linear models, Histograms, Clustering, Sampling).\n3. **Data Compression:** Encoding data compactly (Lossless or Lossy compression)."
+          ],
+          "answer": "Data reduction shrinks dataset volume while preserving analytical integrity. Its three strategies are Dimensionality Reduction, Numerosity Reduction, and Data Compression."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt2-q4",
@@ -866,7 +1271,14 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Explain Wavelet transforms with example. [3]"
+        "question": "Explain Wavelet transforms with example. [3]",
+        "solution": {
+          "steps": [
+            "**1. Wavelet Transform:** Decomposes a signal/vector into **approximation (averages)** and **detail (differences)** coefficients across scales; tiny detail coefficients are discarded for compression.",
+            "**2. Haar Example ($X = [4, 6, 10, 12]$):**\n- **Level 1:** Averages $[5, 11]$, Details $[-1, -1]$.\n- **Level 2:** Average $[8]$, Detail $[-3]$.\n- **Transform Output:** $[8, -3, -1, -1]$. Dropping small details ($-1, -1$) compresses the vector to $[8, -3]$."
+          ],
+          "answer": "Wavelet transform (e.g., Haar) converts data into multi-scale averages and differences; discarding small detail coefficients achieves compact lossy compression."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt2-q5",
@@ -876,7 +1288,13 @@
         "topics": [
           "Data Visualization & Plotting"
         ],
-        "question": "Mention data visualization techniques. [2]"
+        "question": "Mention data visualization techniques. [2]",
+        "solution": {
+          "steps": [
+            "**Data Visualization Techniques:**\n\n1. **Bar Chart** (categorical comparisons) and **Pie Chart** (proportions).\n2. **Histogram** (frequency distribution of continuous intervals).\n3. **Line Chart** (trends over time).\n4. **Scatter Plot** (relationship between two numerical variables).\n5. **Box Plot** (quartiles, median, and outliers).\n6. **Heatmap** (matrix/correlation intensity using color)."
+          ],
+          "answer": "Common data visualization techniques include Bar Charts, Histograms, Line Charts, Scatter Plots, Box Plots, Pie Charts, and Heatmaps."
+        }
       },
       {
         "id": "cse-4126-term-mec-tt2-q6",
@@ -886,7 +1304,14 @@
         "topics": [
           "Data Cleaning & Preprocessing"
         ],
-        "question": "Explain Data discretization mapping with an example. [3]"
+        "question": "Explain Data discretization mapping with an example. [3]",
+        "solution": {
+          "steps": [
+            "**1. Data Discretization Mapping:**\n<mark>Maps continuous numerical attribute values into a finite set of discrete intervals or labeled categories with minimal information loss.</mark>",
+            "**2. Example (Age Mapping):**\n\n| Raw Continuous Age | Mapped Discrete Category |\n| :---: | :--- |\n| `12, 16, 18` | `Youth [0–19]` |\n| `25, 34, 48` | `Adult [20–59]` |\n| `63, 72` | `Senior [60+]` |\n\nThis reduces distinct values and enables categorical algorithms (e.g., Decision Trees, Association Rules)."
+          ],
+          "answer": "Data discretization mapping converts continuous values into finite labeled intervals (e.g., Age 12->Youth, 34->Adult, 65->Senior) to simplify analysis."
+        }
       }
     ],
     "similar_to": [],
@@ -920,7 +1345,14 @@
         "topics": [
           "Data Science Challenges"
         ],
-        "question": "Define Data Science. What are the common challenges in Data collection, briefly describe."
+        "question": "Define Data Science. What are the common challenges in Data collection, briefly describe.",
+        "solution": {
+          "steps": [
+            "**1. Definition of Data Science:**\n<mark>Data Science combines statistical methods, algorithms, programming, and domain knowledge to extract actionable insights from structured and unstructured data.</mark>",
+            "**2. Common Challenges in Data Collection:**\n1. **Missing Data:** Skipped fields or sensor outages.\n2. **Noise & Inaccuracy:** Human typos and faulty instruments.\n3. **Sampling Bias:** Unrepresentative samples distorting conclusions.\n4. **Low Response Rate:** Participants ignoring surveys.\n5. **Cost, Time & Privacy:** Resource demands and consent/security rules."
+          ],
+          "answer": "Data Science extracts insights from data using statistics and computing. Common collection challenges include missing data, noise, sampling bias, low response rates, high cost/time, and privacy concerns."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt1-q2",
@@ -930,7 +1362,14 @@
         "topics": [
           "Data Collection Methodology"
         ],
-        "question": "Which method will you apply to collect customer satisfaction data? Explain with proper justification."
+        "question": "Which method will you apply to collect customer satisfaction data? Explain with proper justification.",
+        "solution": {
+          "steps": [
+            "**1. Recommended Method:** <mark>Online Questionnaire / Survey Method (with Likert-scale ratings + optional open-ended feedback).</mark>",
+            "**2. Justification:**\n1. **Wide Reach & Low Cost:** Collects feedback from hundreds/thousands of customers rapidly.\n2. **Quantifiable Satisfaction:** Likert scales (1–5) directly produce CSAT/NPS scores.\n3. **Actionable Context:** An open-ended comment box reveals *why* customers are dissatisfied.\n4. **Reduced Bias:** Anonymous self-administered forms encourage honest feedback."
+          ],
+          "answer": "Use the Questionnaire/Survey Method combining closed-ended Likert ratings (for quantifiable CSAT scores) and an open-ended question (for qualitative reasons), as it is scalable, fast, and unbiased."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt1-q3",
@@ -940,7 +1379,15 @@
         "topics": [
           "Salaries & Skewness Analysis"
         ],
-        "question": "Salaries of 11 employees: 25, 28, 30, 32, 35, 36, 38, 40, 42, 45, 180 (thousand taka). Calculate mean, mode, and skewness."
+        "question": "Salaries of 11 employees: 25, 28, 30, 32, 35, 36, 38, 40, 42, 45, 180 (thousand taka). Calculate mean, mode, and skewness.",
+        "solution": {
+          "steps": [
+            "**1. Given Salaries (in thousand taka, $N = 11$):**\n$$X = [25, 28, 30, 32, 35, 36, 38, 40, 42, 45, 180]$$",
+            "**2. Mean, Median & Mode:**\n- **Mean:** $\\bar{x} = \\frac{25+28+30+32+35+36+38+40+42+45+180}{11} = \\frac{531}{11} \\approx \\mathbf{48.27}$ thousand taka.\n- **Median:** Middle (6th) value = $\\mathbf{36}$ thousand taka.\n- **Mode:** Every value appears exactly once $\\rightarrow$ **No mode** (all values have frequency 1).",
+            "**3. Skewness Determination:**\n<mark>Since **Mean ($48.27$) $>$ Median ($36$)** and there is a huge high-end outlier (**$180$**), the distribution has a long right tail and is **Positively Skewed (Right-Skewed)**.</mark>"
+          ],
+          "answer": "Mean = 48.27 (thousand taka), Median = 36, Mode = No mode. Since Mean > Median due to the extreme value 180, the dataset is Positively Skewed."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt1-q4",
@@ -950,7 +1397,16 @@
         "topics": [
           "Five Number Summary & Quantile Plot"
         ],
-        "question": "Age dataset with frequencies: 1(2), 2(2), 3(1), 4(3), 5(2), 6(3). a) Quartiles & Five-number summary. b) IQR and outliers. c) Quantile plot description."
+        "question": "Age dataset with frequencies: 1(2), 2(2), 3(1), 4(3), 5(2), 6(3). a) Quartiles & Five-number summary. b) IQR and outliers. c) Quantile plot description.",
+        "solution": {
+          "steps": [
+            "**Expanded Sorted Dataset ($N = 13$):**\n$$[1, 1, 2, 2, 3, 4, 4, 4, 5, 5, 6, 6, 6]$$",
+            "**a) Quartiles & Five-Number Summary:**\n- **Min:** $1$, **Max:** $6$\n- **Median ($Q_2$):** 7th element = $\\mathbf{4}$\n- **Lower Half** $[1, 1, 2, 2, 3, 4]$ $\\rightarrow Q_1 = \\frac{2 + 2}{2} = \\mathbf{2}$\n- **Upper Half** $[4, 5, 5, 6, 6, 6]$ $\\rightarrow Q_3 = \\frac{5 + 6}{2} = \\mathbf{5.5}$ *(or $5$ using inclusive `np.percentile`)*\n- **Five-Number Summary:** **$(1,\\ 2,\\ 4,\\ 5.5,\\ 6)$**",
+            "**b) IQR & Outliers:**\n- $\\text{IQR} = Q_3 - Q_1 = 5.5 - 2 = \\mathbf{3.5}$ *(or $5 - 2 = 3$)*\n- **Fences:** $[2 - 1.5(3.5),\\ 5.5 + 1.5(3.5)] = [-3.25,\\ 10.75]$.\n- Since all ages lie in $[1, 6]$, there are **NO outliers**.",
+            "**c) Quantile Plot:**\nPlotting each sorted value $x_i$ against $f_i = \\frac{i - 0.5}{13}$:\n<svg viewBox=\"0 0 420 200\" style=\"width:100%;max-width:420px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"165\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"50\" y1=\"165\" x2=\"390\" y2=\"165\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"220\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">f-value (Quantile)</text>\n  <text x=\"16\" y=\"95\" text-anchor=\"middle\" transform=\"rotate(-90 16 95)\" font-weight=\"bold\" fill=\"#0f172a\">Age</text>\n  <!-- Y ticks: 1..6 -> y = 155 - (val-1)*24 -->\n  <text x=\"42\" y=\"158\" text-anchor=\"end\" fill=\"#475569\">1</text>\n  <text x=\"42\" y=\"134\" text-anchor=\"end\" fill=\"#475569\">2</text>\n  <text x=\"42\" y=\"110\" text-anchor=\"end\" fill=\"#475569\">3</text>\n  <text x=\"42\" y=\"86\" text-anchor=\"end\" fill=\"#475569\">4</text>\n  <text x=\"42\" y=\"62\" text-anchor=\"end\" fill=\"#475569\">5</text>\n  <text x=\"42\" y=\"38\" text-anchor=\"end\" fill=\"#475569\">6</text>\n  <!-- X ticks: 0, 0.25, 0.50, 0.75, 1.00 -> x = 60 + f*310 -->\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" fill=\"#475569\">0.00</text>\n  <text x=\"137\" y=\"178\" text-anchor=\"middle\" fill=\"#475569\">0.25</text>\n  <text x=\"215\" y=\"178\" text-anchor=\"middle\" fill=\"#475569\">0.50</text>\n  <text x=\"292\" y=\"178\" text-anchor=\"middle\" fill=\"#475569\">0.75</text>\n  <text x=\"370\" y=\"178\" text-anchor=\"middle\" fill=\"#475569\">1.00</text>\n  <!-- f_i = (i - 0.5)/13 for i=1..13; values = [1,1,2,2,3,4,4,4,5,5,6,6,6] -->\n  <polyline fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" points=\"72,155 96,155 120,131 143,131 167,107 191,83 215,83 239,83 263,59 286,59 310,35 334,35 358,35\"/>\n  <circle cx=\"72\" cy=\"155\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"96\" cy=\"155\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"120\" cy=\"131\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"143\" cy=\"131\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"167\" cy=\"107\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"191\" cy=\"83\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"215\" cy=\"83\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"239\" cy=\"83\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"263\" cy=\"59\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"286\" cy=\"59\" r=\"3\" fill=\"#0f766e\"/>\n  <circle cx=\"310\" cy=\"35\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"334\" cy=\"35\" r=\"3\" fill=\"#0f766e\"/><circle cx=\"358\" cy=\"35\" r=\"3\" fill=\"#0f766e\"/>\n</svg>"
+          ],
+          "answer": "Five-Number Summary: (1, 2, 4, 5.5, 6). IQR = 3.5; fences [-3.25, 10.75] -> No outliers. Quantile plot steps upward from f=0.04 (Age 1) to f=0.96 (Age 6)."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt1-q5",
@@ -960,7 +1416,15 @@
         "topics": [
           "Frequency Table & Histogram"
         ],
-        "question": "20 exam scores. Intervals: [40-49], [50-59], [60-69], [70-79], [80-89], [90-99]. a) Frequency table. b) Histogram. c) Highest frequency interval. d) Distribution description."
+        "question": "20 exam scores. Intervals: [40-49], [50-59], [60-69], [70-79], [80-89], [90-99]. a) Frequency table. b) Histogram. c) Highest frequency interval. d) Distribution description.",
+        "solution": {
+          "steps": [
+            "**a) Frequency Table ($N = 20$):**\n\n| Interval | Scores | Frequency |\n| :---: | :--- | :---: |\n| 40–49 | 42, 45, 47, 48 | **4** |\n| 50–59 | 51, 53, 55, 56, 57 | **5** |\n| 60–69 | 61, 63, 65, 66, 68 | **5** |\n| 70–79 | 72, 75, 78 | **3** |\n| 80–89 | 81, 85 | **2** |\n| 90–99 | 90 | **1** |",
+            "**b) Histogram:**\n<svg viewBox=\"0 0 460 200\" style=\"width:100%;max-width:460px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <line x1=\"48\" y1=\"20\" x2=\"48\" y2=\"160\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"48\" y1=\"160\" x2=\"430\" y2=\"160\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"16\" y=\"92\" text-anchor=\"middle\" transform=\"rotate(-90 16 92)\" font-weight=\"bold\" fill=\"#0f172a\">Frequency</text>\n  <!-- Bars: counts [4, 5, 5, 3, 2, 1], max 5 -> scale 24px per unit -->\n  <rect x=\"60\" y=\"64\" width=\"58\" height=\"96\" fill=\"#0d9488\" fill-opacity=\"0.85\" stroke=\"#0f766e\"/>\n  <text x=\"89\" y=\"58\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">4</text>\n  <rect x=\"118\" y=\"40\" width=\"58\" height=\"120\" fill=\"#0f766e\" fill-opacity=\"0.9\" stroke=\"#115e59\"/>\n  <text x=\"147\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">5</text>\n  <rect x=\"176\" y=\"40\" width=\"58\" height=\"120\" fill=\"#0f766e\" fill-opacity=\"0.9\" stroke=\"#115e59\"/>\n  <text x=\"205\" y=\"34\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">5</text>\n  <rect x=\"234\" y=\"88\" width=\"58\" height=\"72\" fill=\"#0d9488\" fill-opacity=\"0.85\" stroke=\"#0f766e\"/>\n  <text x=\"263\" y=\"82\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">3</text>\n  <rect x=\"292\" y=\"112\" width=\"58\" height=\"48\" fill=\"#14b8a6\" fill-opacity=\"0.85\" stroke=\"#0f766e\"/>\n  <text x=\"321\" y=\"106\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">2</text>\n  <rect x=\"350\" y=\"136\" width=\"58\" height=\"24\" fill=\"#2dd4bf\" fill-opacity=\"0.85\" stroke=\"#0f766e\"/>\n  <text x=\"379\" y=\"130\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">1</text>\n  <!-- X labels -->\n  <text x=\"89\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">40-49</text>\n  <text x=\"147\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">50-59</text>\n  <text x=\"205\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">60-69</text>\n  <text x=\"263\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">70-79</text>\n  <text x=\"321\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">80-89</text>\n  <text x=\"379\" y=\"176\" text-anchor=\"middle\" fill=\"#334155\">90-99</text>\n</svg>",
+            "**c) Highest Frequency Intervals:**\n<mark>Both **[50–59]** and **[60–69]** tie for the highest frequency (**5 students each**).</mark>\n\n**d) Overall Distribution:**\nThe distribution peaks in the middle (`50–69`, containing 50% of students) and tapers off toward higher scores (`70–99`), showing a **slightly right-skewed (positively skewed)** shape."
+          ],
+          "answer": "Frequencies: [40-49]:4, [50-59]:5, [60-69]:5, [70-79]:3, [80-89]:2, [90-99]:1. Highest frequency intervals: [50-59] and [60-69] (5 each). Distribution is slightly positively skewed."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt1-q6",
@@ -970,7 +1434,14 @@
         "topics": [
           "Mean, Variance & Correlation"
         ],
-        "question": "Study hours X and marks Y of 7 students. a) Calculate Mean, Variance, Standard Deviation of marks Y. b) Scatter plot and correlation type."
+        "question": "Study hours X and marks Y of 7 students. a) Calculate Mean, Variance, Standard Deviation of marks Y. b) Scatter plot and correlation type.",
+        "solution": {
+          "steps": [
+            "**a) Mean, Variance & Standard Deviation of Marks ($Y$):**\nGiven $Y = [45, 50, 56, 62, 67, 73, 80]$ ($N = 7$):\n- **Mean ($\\bar{Y}$):** $\\frac{45+50+56+62+67+73+80}{7} = \\frac{433}{7} \\approx \\mathbf{61.857}$\n- **Sum of Squared Deviations:** $\\sum (Y_i - 61.857)^2 = \\mathbf{938.857}$\n- **Population Variance ($\\sigma^2$):** $\\frac{938.857}{7} \\approx \\mathbf{134.122}$ $\\rightarrow$ **Pop. Std Dev ($\\sigma$):** $\\mathbf{11.581}$\n- **Sample Variance ($s^2$):** $\\frac{938.857}{6} \\approx \\mathbf{156.476}$ $\\rightarrow$ **Sample Std Dev ($s$):** $\\mathbf{12.509}$\n- **Observation:** The average mark is ~61.86 with a spread of ~11.6–12.5 marks, reflecting steady score growth as study hours increase.",
+            "**b) Scatter Plot & Correlation Type:**\n<svg viewBox=\"0 0 420 200\" style=\"width:100%;max-width:420px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"165\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <line x1=\"50\" y1=\"165\" x2=\"390\" y2=\"165\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"220\" y=\"190\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Study Hours (X)</text>\n  <text x=\"16\" y=\"92\" text-anchor=\"middle\" transform=\"rotate(-90 16 92)\" font-weight=\"bold\" fill=\"#0f172a\">Marks (Y)</text>\n  <line x1=\"75\" y1=\"148\" x2=\"365\" y2=\"30\" stroke=\"#10b981\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <!-- X=2..8 -> x = 80 + (X-2)*47; Y=45..80 -> y = 150 - (Y-40)*2.8 -->\n  <circle cx=\"80\" cy=\"136\" r=\"4\" fill=\"#0f766e\"/><text x=\"80\" y=\"128\" text-anchor=\"middle\" font-size=\"9\">(2,45)</text>\n  <circle cx=\"127\" cy=\"122\" r=\"4\" fill=\"#0f766e\"/><text x=\"127\" y=\"114\" text-anchor=\"middle\" font-size=\"9\">(3,50)</text>\n  <circle cx=\"174\" cy=\"105\" r=\"4\" fill=\"#0f766e\"/><text x=\"174\" y=\"97\" text-anchor=\"middle\" font-size=\"9\">(4,56)</text>\n  <circle cx=\"221\" cy=\"88\" r=\"4\" fill=\"#0f766e\"/><text x=\"221\" y=\"80\" text-anchor=\"middle\" font-size=\"9\">(5,62)</text>\n  <circle cx=\"268\" cy=\"74\" r=\"4\" fill=\"#0f766e\"/><text x=\"268\" y=\"66\" text-anchor=\"middle\" font-size=\"9\">(6,67)</text>\n  <circle cx=\"315\" cy=\"58\" r=\"4\" fill=\"#0f766e\"/><text x=\"315\" y=\"50\" text-anchor=\"middle\" font-size=\"9\">(7,73)</text>\n  <circle cx=\"362\" cy=\"38\" r=\"4\" fill=\"#0f766e\"/><text x=\"362\" y=\"30\" text-anchor=\"middle\" font-size=\"9\">(8,80)</text>\n</svg>\n<mark>The points form a tight upward-sloping straight trend, showing a **strong positive linear correlation** between Study Hours and Marks.</mark>"
+          ],
+          "answer": "Mean = 61.857; Population Variance = 134.122, Std Dev = 11.581 (Sample Variance = 156.476, Std Dev = 12.509). Scatter plot shows a strong positive linear correlation."
+        }
       }
     ]
   },
@@ -1000,7 +1471,14 @@
         "topics": [
           "Exploratory Data Analysis (EDA)"
         ],
-        "question": "Define Exploratory Data Analysis (EDA) with its variants. Select the most appropriate visualization technique from Histogram, Box Plot, and Bar Chart for the given dataset with proper justification."
+        "question": "Define Exploratory Data Analysis (EDA) with its variants. Select the most appropriate visualization technique from Histogram, Box Plot, and Bar Chart for the given dataset with proper justification.",
+        "solution": {
+          "steps": [
+            "**1. Definition & Variants of EDA:**\n<mark>Exploratory Data Analysis (EDA) summarizes and visualizes datasets to uncover patterns, anomalies, and relationships before modeling.</mark>\n- **Variants:** **Univariate** (single variable), **Bivariate** (two variables), and **Multivariate** (3+ variables) — each in **Non-Graphical** (summary stats) and **Graphical** (plots) forms.",
+            "**2. Selecting the Best Visualization for the Given Dataset:**\n- **Bar Chart:** Best for the categorical **`Language`** column (`C++`, `PYTHON`, `C`, `JAVA`) to compare student counts.\n- **Box Plot / Histogram:** Best for numerical **`Marks`** and **`Study Hours`** — specifically, **Box Plot** is ideal for a small 5-row dataset (`S1`–`S5`) because it clearly displays median, spread, and outliers without needing wide bins.\n\n<mark>Conclusion: Use a **Box Plot** for `Marks`/`Study Hours` (small $N=5$ numerical spread) and a **Bar Chart** for `Language` (categorical counts); a Histogram is less effective for only 5 data points.</mark>"
+          ],
+          "answer": "EDA summarizes data before modeling via Univariate, Bivariate, and Multivariate (Graphical & Non-Graphical) variants. For this 5-row dataset, Box Plot is best for numerical Marks/Study Hours and Bar Chart is best for categorical Language."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt2-q2",
@@ -1010,7 +1488,15 @@
         "topics": [
           "Pandas Data Preprocessing"
         ],
-        "question": "Perform pandas data preprocessing: A) Delete NULL from Customer. B) Replace NULL with Mean in Order. C) Remove Duplicates. D) Inner Join Customer and Order tables."
+        "question": "Perform pandas data preprocessing: A) Delete NULL from Customer. B) Replace NULL with Mean in Order. C) Remove Duplicates. D) Inner Join Customer and Order tables.",
+        "solution": {
+          "steps": [
+            "**Pandas Code & Step-by-Step Outputs:**\n\n```python\nimport pandas as pd, numpy as np\ncustomer = pd.DataFrame({'Customer_ID':[101,102,102], 'Age':[24,'22',23], 'Name':['John','Alex',None]})\norder = pd.DataFrame({'Order_ID':[1,2,2], 'Cust_ID':[101,102,102], 'Amount':[np.nan,7000,7000]})\n```",
+            "**A) Delete NULL values from Customer table (`customer.dropna()`):**\nRow 2 (`Name=None`) is dropped:\n\n| Customer_ID | Age | Name |\n| :---: | :---: | :--- |\n| 101 | 24 | John |\n| 102 | '22' | Alex |\n\n**B) Replace NULL with Mean in Order table (`order['Amount'].fillna(order['Amount'].mean())`):**\nMean of `[7000, 7000]` is **`7000.0`**, so `np.nan` becomes `7000.0`:\n\n| Order_ID | Cust_ID | Amount |\n| :---: | :---: | :---: |\n| 1 | 101 | 7000.0 |\n| 2 | 102 | 7000.0 |\n| 2 | 102 | 7000.0 |",
+            "**C) Remove Duplicates (`drop_duplicates()`):**\n- `customer_clean` (after dropping `None`) has no duplicate rows: `(101, 24, John)` and `(102, '22', Alex)`.\n- `order_clean` drops the duplicate `(2, 102, 7000.0)` row, leaving `(1, 101, 7000.0)` and `(2, 102, 7000.0)`.\n\n**D) Inner Join (`pd.merge(customer_clean, order_clean, left_on='Customer_ID', right_on='Cust_ID', how='inner')`):**\n\n| Customer_ID | Age | Name | Order_ID | Cust_ID | Amount |\n| :---: | :---: | :--- | :---: | :---: | :---: |\n| 101 | 24 | John | 1 | 101 | 7000.0 |\n| 102 | '22' | Alex | 2 | 102 | 7000.0 |"
+          ],
+          "answer": "A) dropna() removes row (102, 23, None). B) fillna(mean) replaces np.nan with 7000.0. C) drop_duplicates() removes duplicate Order_ID=2 row. D) Inner join merges Customer_ID 101 and 102 with their orders."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt2-q3",
@@ -1020,7 +1506,15 @@
         "topics": [
           "Chi-Square Test of Independence"
         ],
-        "question": "Retail shop customer occupation vs buying premium membership. Perform Chi-square test on critical value chi^2_{0.05, 2} = 5.991."
+        "question": "Retail shop customer occupation vs buying premium membership. Perform Chi-square test on critical value chi^2_{0.05, 2} = 5.991.",
+        "solution": {
+          "steps": [
+            "**1. Hypotheses:**\n- **$H_0$:** Occupation and buying a premium membership are **independent**.\n- **$H_1$:** Occupation and buying a premium membership are **dependent (associated)**.",
+            "**2. Expected Frequencies ($E = \\frac{\\text{Row Total} \\times \\text{Col Total}}{N}$):**\nRow Totals: `Student = 40`, `Employee = 40`, `Business = 40`. Col Totals: `Bought = 66`, `Not Bought = 54`, $N = 120$.\n- Every row has $E_{\\text{Bought}} = \\frac{40 \\times 66}{120} = \\mathbf{22}$, $\\quad E_{\\text{Not Bought}} = \\frac{40 \\times 54}{120} = \\mathbf{18}$.",
+            "**3. Chi-Square Calculation:**\n$$\\chi^2 = \\frac{(18-22)^2}{22} + \\frac{(22-18)^2}{18} + \\frac{(31-22)^2}{22} + \\frac{(9-18)^2}{18} + \\frac{(17-22)^2}{22} + \\frac{(23-18)^2}{18}$$\n$$\\chi^2 = 0.7273 + 0.8889 + 3.6818 + 4.5000 + 1.1364 + 1.3889 = \\mathbf{12.3232}$$\n\n<mark>Decision: Since $\\chi^2 = 12.3232 > \\chi^2_{0.05, 2} = 5.991$, we **Reject $H_0$**. Customer occupation significantly affects premium membership purchase.</mark>"
+          ],
+          "answer": "Calculated chi-square = 12.3232 > 5.991 (critical). Reject H0: occupation significantly affects buying a premium membership."
+        }
       },
       {
         "id": "cse-4126-term-niter-tt2-q4",
@@ -1030,7 +1524,15 @@
         "topics": [
           "Pearson Correlation Coefficient Matrix"
         ],
-        "question": "Find the Pearson Correlation Coefficient matrix for Height(cm), Weight(kg), and Exercise(H) for Persons A, B, C. Answer: A) Strongest positive relationship. B) Negative relationship. C) Weakly correlated pair."
+        "question": "Find the Pearson Correlation Coefficient matrix for Height(cm), Weight(kg), and Exercise(H) for Persons A, B, C. Answer: A) Strongest positive relationship. B) Negative relationship. C) Weakly correlated pair.",
+        "solution": {
+          "steps": [
+            "**1. Means & Standard Deviations ($N = 3$):**\n- **Height ($H$):** $[160, 170, 180] \\rightarrow \\bar{H} = 170$\n- **Weight ($W$):** $[55, 68, 72] \\rightarrow \\bar{W} = 65$\n- **Exercise ($E$):** $[3, 5, 2] \\rightarrow \\bar{E} = 3.333$",
+            "**2. Pearson Correlation Coefficient Matrix:**\n\n| | Height ($H$) | Weight ($W$) | Exercise ($E$) |\n| :--- | :---: | :---: | :---: |\n| **Height ($H$)** | **$1.0000$** | **$+0.9563$** | **$-0.3273$** |\n| **Weight ($W$)** | **$+0.9563$** | **$1.0000$** | **$-0.0368$** |\n| **Exercise ($E$)** | **$-0.3273$** | **$-0.0368$** | **$1.0000$** |",
+            "**3. Answers:**\n- **A) Strongest Positive Relationship:** **Height and Weight** ($r = \\mathbf{+0.9563}$).\n- **B) Negative Relationship:** **Height and Exercise** ($r = \\mathbf{-0.3273}$).\n- **C) Weakly Correlated / Almost Uncorrelated:** **Weight and Exercise** ($r = \\mathbf{-0.0368} \\approx 0$)."
+          ],
+          "answer": "A) Strongest positive: Height & Weight (+0.9563). B) Negative: Height & Exercise (-0.3273). C) Weakly/almost uncorrelated: Weight & Exercise (-0.0368)."
+        }
       }
     ]
   },
@@ -1051,7 +1553,7 @@
       "Pearson Correlation Coefficient",
       "Chi-Square Test of Independence"
     ],
-    "question": "Faridpur Engineering College • CSE-4126 (1st In-Course Examination) **[20]**\n\n**Question 1:** What is IQR. How we can find out Outliers using IQR? **[3.0]**\n\n**Question 2:** Consider the following dataset containing missing values: **[3.0]**\n\n| X1 | X2 | X3 |\n| :---: | :---: | :---: |\n| 20 | 30 | 40 |\n| 25 | ? | 45 |\n| ? | 40 | 50 |\n\nKNN (K = 2), use KNN Imputation techniques to handle the missing values.\n\n**Question 3:** Describe the difference between normalization and standardization in feature scaling. **[3.0]**\n\n**Question 4:** Calculate the correlation coefficient between Hours Studied and Test Score for 5 students: **[5.0]**\n\n| Student | Hours Studied (X) | Test Score (Y) |\n| :---: | :---: | :---: |\n| 1 | 2 | 50 |\n| 2 | 3 | 60 |\n| 3 | 4 | 65 |\n| 4 | 5 | 75 |\n| 5 | 6 | 85 |\n\n**Question 5:** A researcher wants to investigate whether there is a significant association between students' gender and their preferred learning method. The following data were collected from 100 students. Perform a Chi-Square Test of Independence at a 5% significance level ($\u0007lpha = 0.05$) and determine whether to Reject or Fail to Reject the Null Hypothesis ($H_0$). Justify your decision based on the calculated Chi-Square value and the critical value. **[6.0]**  \n*[Critical Chi-Square value = 5.991 ($df = 2, \u0007lpha = 0.05$)]*\n\n| Gender | Online | Offline | Hybrid | Total |\n| :--- | :---: | :---: | :---: | :---: |\n| **Male** | 30 | 10 | 10 | 50 |\n| **Female** | 10 | 20 | 20 | 50 |\n| **Total** | 40 | 30 | 30 | 100 |",
+    "question": "Faridpur Engineering College • CSE-4126 (1st In-Course Examination) **[20]**\n\n**Question 1:** What is IQR. How we can find out Outliers using IQR? **[3.0]**\n\n**Question 2:** Consider the following dataset containing missing values: **[3.0]**\n\n| X1 | X2 | X3 |\n| :---: | :---: | :---: |\n| 20 | 30 | 40 |\n| 25 | ? | 45 |\n| ? | 40 | 50 |\n\nKNN (K = 2), use KNN Imputation techniques to handle the missing values.\n\n**Question 3:** Describe the difference between normalization and standardization in feature scaling. **[3.0]**\n\n**Question 4:** Calculate the correlation coefficient between Hours Studied and Test Score for 5 students: **[5.0]**\n\n| Student | Hours Studied (X) | Test Score (Y) |\n| :---: | :---: | :---: |\n| 1 | 2 | 50 |\n| 2 | 3 | 60 |\n| 3 | 4 | 65 |\n| 4 | 5 | 75 |\n| 5 | 6 | 85 |\n\n**Question 5:** A researcher wants to investigate whether there is a significant association between students' gender and their preferred learning method. The following data were collected from 100 students. Perform a Chi-Square Test of Independence at a 5% significance level ($\\alpha = 0.05$) and determine whether to Reject or Fail to Reject the Null Hypothesis ($H_0$). Justify your decision based on the calculated Chi-Square value and the critical value. **[6.0]**  \n*[Critical Chi-Square value = 5.991 ($df = 2, \\alpha = 0.05$)]*\n\n| Gender | Online | Offline | Hybrid | Total |\n| :--- | :---: | :---: | :---: | :---: |\n| **Male** | 30 | 10 | 10 | 50 |\n| **Female** | 10 | 20 | 20 | 50 |\n| **Total** | 40 | 30 | 30 | 100 |",
     "subparts": [
       {
         "id": "cse-4126-term-fec-tt1-q1",
@@ -1061,7 +1563,14 @@
         "topics": [
           "IQR & Outlier Detection"
         ],
-        "question": "What is IQR. How we can find out Outliers using IQR?"
+        "question": "What is IQR. How we can find out Outliers using IQR?",
+        "solution": {
+          "steps": [
+            "**1. What is IQR?**\n<mark>The Interquartile Range (IQR) measures the statistical spread of the middle 50% of a dataset, defined as $\\text{IQR} = Q_3 - Q_1$.</mark>",
+            "**2. Steps to Find Outliers Using IQR:**\n1. Sort the dataset in ascending order and compute $Q_1$ (25th percentile) and $Q_3$ (75th percentile).\n2. Compute $\\text{IQR} = Q_3 - Q_1$.\n3. Compute fences:\n   - **Lower Fence:** $Q_1 - 1.5 \\times \\text{IQR}$\n   - **Upper Fence:** $Q_3 + 1.5 \\times \\text{IQR}$\n4. Any point **$< \\text{Lower Fence}$** or **$> \\text{Upper Fence}$** is flagged as an **outlier**."
+          ],
+          "answer": "IQR = Q3 - Q1 measures the middle 50% spread. Values below Q1 - 1.5*IQR or above Q3 + 1.5*IQR are flagged as outliers."
+        }
       },
       {
         "id": "cse-4126-term-fec-tt1-q2",
@@ -1071,7 +1580,15 @@
         "topics": [
           "KNN Missing Value Imputation"
         ],
-        "question": "Handle missing values in the 3x3 dataset using KNN Imputation with K = 2."
+        "question": "Handle missing values in the 3x3 dataset using KNN Imputation with K = 2.",
+        "solution": {
+          "steps": [
+            "**1. Given Dataset ($3 \\times 3$, $K = 2$):**\n- $R_1 = [20, 30, 40]$, $\\quad R_2 = [25, ?, 45]$, $\\quad R_3 = [?, 40, 50]$",
+            "**2. Impute Missing Values Using $K = 2$ Nearest Neighbors:**\nSince there are only 2 other complete rows for each missing column, both other rows are the $K=2$ nearest neighbors:\n- **Imputing $R_2[X_2]$:** Average of $R_1[X_2]=30$ and $R_3[X_2]=40$:\n  $$R_2[X_2] = \\frac{30 + 40}{2} = \\mathbf{35}$$\n- **Imputing $R_3[X_1]$:** Average of $R_1[X_1]=20$ and $R_2[X_1]=25$:\n  $$R_3[X_1] = \\frac{20 + 25}{2} = \\mathbf{22.5}$$",
+            "**3. Completed Table:**\n\n| X1 | X2 | X3 |\n| :---: | :---: | :---: |\n| 20 | 30 | 40 |\n| 25 | **35** | 45 |\n| **22.5** | 40 | 50 |"
+          ],
+          "answer": "With K=2, R2[X2] = (30 + 40)/2 = 35 and R3[X1] = (20 + 25)/2 = 22.5."
+        }
       },
       {
         "id": "cse-4126-term-fec-tt1-q3",
@@ -1081,7 +1598,13 @@
         "topics": [
           "Normalization vs Standardization"
         ],
-        "question": "Describe the difference between normalization and standardization in feature scaling."
+        "question": "Describe the difference between normalization and standardization in feature scaling.",
+        "solution": {
+          "steps": [
+            "**Normalization vs. Standardization in Feature Scaling:**\n\n| Feature | Normalization (Min-Max Scaling) | Standardization (Z-Score Scaling) |\n| :--- | :--- | :--- |\n| **Formula** | $X' = \\frac{X - X_{\\min}}{X_{\\max} - X_{\\min}}$ | $Z = \\frac{X - \\mu}{\\sigma}$ |\n| **Output Range** | Fixed bounded range **$[0, 1]$** | Unbounded; centered at **mean $0$**, **std dev $1$** |\n| **Outlier Sensitivity** | **Sensitive** to extreme min/max outliers | **More robust** to outliers |\n| **Best Used When** | Data distribution is non-Gaussian (e.g., Neural Nets, KNN, images) | Data is roughly Gaussian or algorithms assume zero-mean (PCA, SVM, Linear/Logistic Regression) |"
+          ],
+          "answer": "Normalization (Min-Max) rescales features to a fixed [0, 1] range (sensitive to outliers), while Standardization (Z-score) centers features at mean 0 and std dev 1 (more robust to outliers)."
+        }
       },
       {
         "id": "cse-4126-term-fec-tt1-q4",
@@ -1091,7 +1614,15 @@
         "topics": [
           "Pearson Correlation Coefficient"
         ],
-        "question": "Calculate the correlation coefficient between Hours Studied (X) and Test Score (Y) for 5 students."
+        "question": "Calculate the correlation coefficient between Hours Studied (X) and Test Score (Y) for 5 students.",
+        "solution": {
+          "steps": [
+            "**1. Means:**\n- $\\bar{X} = \\frac{2+3+4+5+6}{5} = \\mathbf{4}$, $\\quad \\bar{Y} = \\frac{50+60+65+75+85}{5} = \\mathbf{67}$",
+            "**2. Deviation Table:**\n\n| Student | $X$ | $Y$ | $x = X - 4$ | $y = Y - 67$ | $xy$ | $x^2$ | $y^2$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 1 | 2 | 50 | $-2$ | $-17$ | $34$ | $4$ | $289$ |\n| 2 | 3 | 60 | $-1$ | $-7$ | $7$ | $1$ | $49$ |\n| 3 | 4 | 65 | $0$ | $-2$ | $0$ | $0$ | $4$ |\n| 4 | 5 | 75 | $+1$ | $+8$ | $8$ | $1$ | $64$ |\n| 5 | 6 | 85 | $+2$ | $+18$ | $36$ | $4$ | $324$ |\n| **Sum** | | | **$0$** | **$0$** | **$85$** | **$10$** | **$730$** |",
+            "**3. Correlation Coefficient ($r$):**\n$$r = \\frac{85}{\\sqrt{10 \\times 730}} = \\frac{85}{\\sqrt{7300}} = \\frac{85}{85.44} \\approx \\mathbf{0.9948}$$\n<mark>Extremely strong positive linear correlation ($r = +0.9948$) between Hours Studied and Test Score.</mark>"
+          ],
+          "answer": "r = 85 / sqrt(7300) = 0.9948 (very strong positive linear correlation)."
+        }
       },
       {
         "id": "cse-4126-term-fec-tt1-q5",
@@ -1101,7 +1632,15 @@
         "topics": [
           "Chi-Square Test of Independence"
         ],
-        "question": "Chi-Square Test of Independence on Gender vs Learning Method at alpha = 0.05. Critical value = 5.991 (df=2). Reject or Fail to Reject H0?"
+        "question": "Chi-Square Test of Independence on Gender vs Learning Method at alpha = 0.05. Critical value = 5.991 (df=2). Reject or Fail to Reject H0?",
+        "solution": {
+          "steps": [
+            "**1. Hypotheses ($\\alpha = 0.05$, $df = (2-1)(3-1) = 2$):**\n- **$H_0$:** Gender and preferred learning method are **independent**.\n- **$H_1$:** Gender and preferred learning method are **associated (dependent)**.",
+            "**2. Expected Frequencies ($E = \\frac{\\text{Row Total} \\times \\text{Col Total}}{100}$):**\nSince both Male and Female row totals are $50$:\n- **Online:** $E = \\frac{50 \\times 40}{100} = \\mathbf{20}$\n- **Offline:** $E = \\frac{50 \\times 30}{100} = \\mathbf{15}$\n- **Hybrid:** $E = \\frac{50 \\times 30}{100} = \\mathbf{15}$",
+            "**3. Chi-Square Calculation:**\n$$\\chi^2 = \\frac{(30-20)^2}{20} + \\frac{(10-15)^2}{15} + \\frac{(10-15)^2}{15} + \\frac{(10-20)^2}{20} + \\frac{(20-15)^2}{15} + \\frac{(20-15)^2}{15}$$\n$$\\chi^2 = 5 + 1.6667 + 1.6667 + 5 + 1.6667 + 1.6667 = \\mathbf{16.6667}$$\n\n<mark>Decision: Since $\\chi^2 = 16.6667 > 5.991$ (critical value at $df=2, \\alpha=0.05$), we **Reject $H_0$**. There is a statistically significant association between gender and preferred learning method.</mark>"
+          ],
+          "answer": "Calculated chi-square = 16.6667 > 5.991 (critical value). Reject H0: there is a significant association between students' gender and preferred learning method."
+        }
       }
     ]
   },
