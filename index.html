@@ -745,9 +745,16 @@
       <div id="adminPublishTabPane" class="admin-tab-pane" hidden>
         <div class="admin-publish-header-card">
           <div>
-            <h3 class="admin-publish-heading">Solution Visibility Controls</h3>
+            <h3 class="admin-publish-heading">Solution Visibility & Access Controls</h3>
             <p class="admin-publish-sub">Unpublished sections stay hidden from students (only Admin can preview them).
               Changes go live immediately.</p>
+          </div>
+          <div class="admin-new-login-lock-box" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;">
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:#0f172a;">Block New Logins</div>
+              <div id="adminBlockNewLoginsStatus" style="font-size:0.76rem;color:#64748b;">Open — new accounts can sign in</div>
+            </div>
+            <button type="button" id="adminBlockNewLoginsSwitch" class="admin-switch-btn" role="switch" aria-checked="false" aria-label="Toggle Block New Logins" onclick="app.toggleBlockNewLogins()"></button>
           </div>
         </div>
         <div class="admin-publish-grid" id="adminPublishControlsGrid"></div>
@@ -830,7 +837,7 @@
   <script defer src="data/codex_data.js?v=20261120_2320"></script>
 
   <!-- Main Vanilla Application Script -->
-  <script defer src="app.js?v=20261212_1145"></script>
+  <script defer src="app.js?v=20261212_1205"></script>
 </body>
 
 </html>

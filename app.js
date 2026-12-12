@@ -528,6 +528,36 @@ class CodexApp {
             this.handleBannedUserSession(user, true);
             return;
           }
+
+          // Block brand-new logins when Admin has enabled Block New Logins
+          if (this._db && !this.isProtectedEmail(user.email)) {
+            try {
+              let blockNew = Boolean(this._publishConfig?.blockNewLogins);
+              if (!this._publishConfigRemoteLoaded) {
+                const cfgSnap = await this._db.collection("settings").doc("publishConfig").get();
+                if (cfgSnap.exists) {
+                  blockNew = Boolean(cfgSnap.data()?.blockNewLogins);
+                }
+              }
+              if (blockNew) {
+                const userSnap = await this._db.collection("users").doc(user.uid).get();
+                if (!userSnap.exists) {
+                  this.currentUser = null;
+                  this.currentUserInstitution = null;
+                  this.closeLoginPromptModal(false);
+                  try { await this._auth.signOut(); } catch { }
+                  this.renderAuthUI();
+                  this.syncOpenSolutionDrawers();
+                  this.syncUserChatWidget();
+                  alert("New logins are currently locked by the administrator. Only existing registered accounts can sign in.");
+                  return;
+                }
+              }
+            } catch (err) {
+              console.warn("New login lock check skipped:", err);
+            }
+          }
+
           this.saveUserToFirestore(user);
           this.watchCurrentUserBanStatus(user);
           this.startPresenceTracking();
@@ -1172,6 +1202,7 @@ class CodexApp {
 
   getDefaultPublishConfig() {
     return {
+      blockNewLogins: false,
       "CSE-4101": { final2023: true, final2024: true, termTest: true },
       "CSE-4102": { final2023: true, final2024: true, termTest: true },
       "SS-4103": { final2023: false, final2024: false, termTest: false },
@@ -1190,12 +1221,14 @@ class CodexApp {
       const defaults = this.getDefaultPublishConfig();
       if (snap.exists) {
         const remote = snap.data() || {};
+        defaults.blockNewLogins = Boolean(remote.blockNewLogins);
         Object.keys(defaults).forEach(code => {
-          if (remote[code] && typeof remote[code] === "object") {
+          if (code !== "blockNewLogins" && remote[code] && typeof remote[code] === "object") {
             defaults[code] = { ...defaults[code], ...remote[code] };
           }
         });
       }
+      this._publishConfigRemoteLoaded = true;
       this._publishConfig = defaults;
       if (this.dom.adminPublishTabPane && !this.dom.adminPublishTabPane.hidden) {
         this.renderAdminPublishControls();
@@ -1235,6 +1268,19 @@ class CodexApp {
   }
 
   renderAdminPublishControls() {
+    const lockSwitch = document.getElementById("adminBlockNewLoginsSwitch");
+    const lockStatus = document.getElementById("adminBlockNewLoginsStatus");
+    const isBlocked = Boolean(this._publishConfig?.blockNewLogins);
+    if (lockSwitch) {
+      lockSwitch.classList.toggle("is-on", isBlocked);
+      lockSwitch.setAttribute("aria-checked", isBlocked ? "true" : "false");
+    }
+    if (lockStatus) {
+      lockStatus.textContent = isBlocked
+        ? "Locked — only existing accounts can sign in"
+        : "Open — new accounts can sign in";
+      lockStatus.style.color = isBlocked ? "#b91c1c" : "#64748b";
+    }
     if (!this.dom.adminPublishControlsGrid) return;
     const courses = this.manifest?.courses || [
       { code: "CSE-4101", short_name: "AI", title: "Artificial Intelligence" },
@@ -1290,6 +1336,14 @@ class CodexApp {
       console.error("Publish config save error:", err);
       alert(`Could not save publish settings (${err?.code || "error"}). Make sure Firestore Rules allow admin write on settings/publishConfig.`);
     }
+  }
+
+  toggleBlockNewLogins() {
+    if (!this.isAdminUser()) return;
+    if (!this._publishConfig) this._publishConfig = this.getDefaultPublishConfig();
+    this._publishConfig.blockNewLogins = !Boolean(this._publishConfig.blockNewLogins);
+    this.renderAdminPublishControls();
+    this.savePublishConfigToFirestore();
   }
 
   togglePublishSection(courseCode, sectionKey) {
