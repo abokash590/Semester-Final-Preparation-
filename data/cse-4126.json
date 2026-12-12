@@ -1885,5 +1885,494 @@
     ],
     "similar_to": [],
     "verified": true
+  },
+  {
+    "id": "cse-4126-shec-suggestion-1",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 1,
+    "qno": "Suggestion 1",
+    "marks": 10,
+    "topics": [
+      "Regression Analysis"
+    ],
+    "question": "Linear regression and logistic regression. Explain with figure.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-1",
+        "qno": "1",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Regression Analysis"
+        ],
+        "question": "Linear regression and logistic regression. Explain with figure.",
+        "solution": {
+          "steps": [
+            "**1. Linear Regression:**\n\n<mark>Linear Regression predicts a continuous numerical output $Y$ from one or more independent variables $X$ by fitting a straight line of best fit.</mark>\n- **Equation:** $\\hat{Y} = b_0 + b_1 X$ (where $b_0$ is intercept and $b_1$ is slope).\n- **Estimation:** Uses **Ordinary Least Squares (OLS)** to minimize squared residuals $\\sum (Y_i - \\hat{Y}_i)^2$.\n- *Example:* Predicting house price or exam score.",
+            "**2. Logistic Regression:**\n\n<mark>Logistic Regression is a supervised classification algorithm that predicts the probability $P(Y=1) \\in [0, 1]$ of a categorical outcome using the Sigmoid (S-shaped) function.</mark>\n- **Equation:** $P(Y=1) = \\frac{1}{1 + e^{-(b_0 + b_1 X)}}$\n- **Decision Boundary:** Usually if $P \\ge 0.5 \\rightarrow$ Class `1` (Yes/Pass); if $P < 0.5 \\rightarrow$ Class `0` (No/Fail).\n- **Estimation:** Uses **Maximum Likelihood Estimation (MLE)**.",
+            "**3. Visual Figure & Key Differences:**\n<svg viewBox=\"0 0 540 195\" style=\"width:100%;max-width:540px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <g transform=\"translate(15,15)\">\n    <rect x=\"0\" y=\"0\" width=\"240\" height=\"165\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"30\" y1=\"135\" x2=\"220\" y2=\"135\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"30\" y1=\"135\" x2=\"30\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"38\" y1=\"125\" x2=\"210\" y2=\"30\" stroke=\"#0f766e\" stroke-width=\"2.2\"/>\n    <circle cx=\"52\" cy=\"115\" r=\"3.5\" fill=\"#0d9488\"/>\n    <circle cx=\"80\" cy=\"106\" r=\"3.5\" fill=\"#0d9488\"/>\n    <circle cx=\"110\" cy=\"82\" r=\"3.5\" fill=\"#0d9488\"/>\n    <circle cx=\"145\" cy=\"70\" r=\"3.5\" fill=\"#0d9488\"/>\n    <circle cx=\"178\" cy=\"48\" r=\"3.5\" fill=\"#0d9488\"/>\n    <circle cx=\"200\" cy=\"36\" r=\"3.5\" fill=\"#0d9488\"/>\n    <text x=\"120\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Linear Regression (Straight Line)</text>\n  </g>\n  <g transform=\"translate(285,15)\">\n    <rect x=\"0\" y=\"0\" width=\"240\" height=\"165\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"30\" y1=\"135\" x2=\"220\" y2=\"135\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"30\" y1=\"135\" x2=\"30\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"30\" y1=\"32\" x2=\"220\" y2=\"32\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 3\"/>\n    <text x=\"20\" y=\"36\" text-anchor=\"end\" font-size=\"10\" fill=\"#475569\">1</text>\n    <text x=\"20\" y=\"138\" text-anchor=\"end\" font-size=\"10\" fill=\"#475569\">0</text>\n    <path d=\"M 35 130 C 90 130, 105 32, 210 32\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n    <circle cx=\"48\" cy=\"130\" r=\"3.5\" fill=\"#dc2626\"/>\n    <circle cx=\"72\" cy=\"130\" r=\"3.5\" fill=\"#dc2626\"/>\n    <circle cx=\"92\" cy=\"130\" r=\"3.5\" fill=\"#dc2626\"/>\n    <circle cx=\"150\" cy=\"32\" r=\"3.5\" fill=\"#059669\"/>\n    <circle cx=\"175\" cy=\"32\" r=\"3.5\" fill=\"#059669\"/>\n    <circle cx=\"202\" cy=\"32\" r=\"3.5\" fill=\"#059669\"/>\n    <text x=\"120\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Logistic Regression (Sigmoid S-Curve)</text>\n  </g>\n</svg>\n\n| Feature | Linear Regression | Logistic Regression |\n| :--- | :--- | :--- |\n| **Task** | Regression (continuous $Y$) | Classification (discrete classes) |\n| **Curve** | Straight line $(-\\infty, +\\infty)$ | Sigmoid S-curve $[0, 1]$ |\n| **Metrics** | MSE, RMSE, $R^2$ | Accuracy, Precision, Recall, F1 |"
+          ],
+          "answer": "Linear Regression fits a straight line (Y = b0 + b1*X) to predict continuous values, whereas Logistic Regression fits an S-shaped Sigmoid curve to predict class probabilities in [0, 1]."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-2",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 2,
+    "qno": "Suggestion 2",
+    "marks": 10,
+    "topics": [
+      "Correlation Analysis"
+    ],
+    "question": "Differentiate different types of correlation. Explain with figure.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-2",
+        "qno": "2",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Correlation Analysis"
+        ],
+        "question": "Differentiate different types of correlation. Explain with figure.",
+        "solution": {
+          "steps": [
+            "**1. What is Correlation?**\n\n<mark>Correlation measures the strength and direction of the linear relationship between two quantitative variables $X$ and $Y$, expressed by Pearson's coefficient $r \\in [-1, +1]$.</mark>",
+            "**2. Types of Correlation (with Figure):**\n<svg viewBox=\"0 0 600 185\" style=\"width:100%;max-width:600px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <g transform=\"translate(15,12)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"122\" x2=\"148\" y2=\"28\" stroke=\"#059669\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n    <circle cx=\"38\" cy=\"112\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"62\" cy=\"95\" r=\"3.5\" fill=\"#0f766e\"/>\n    <circle cx=\"92\" cy=\"72\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"120\" cy=\"50\" r=\"3.5\" fill=\"#0f766e\"/><circle cx=\"142\" cy=\"34\" r=\"3.5\" fill=\"#0f766e\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Positive (r &gt; 0)</text>\n  </g>\n  <g transform=\"translate(215,12)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"28\" x2=\"148\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n    <circle cx=\"38\" cy=\"36\" r=\"3.5\" fill=\"#b91c1c\"/><circle cx=\"62\" cy=\"54\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <circle cx=\"92\" cy=\"78\" r=\"3.5\" fill=\"#b91c1c\"/><circle cx=\"120\" cy=\"100\" r=\"3.5\" fill=\"#b91c1c\"/><circle cx=\"142\" cy=\"118\" r=\"3.5\" fill=\"#b91c1c\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Negative (r &lt; 0)</text>\n  </g>\n  <g transform=\"translate(415,12)\">\n    <rect x=\"0\" y=\"0\" width=\"170\" height=\"160\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"155\" y2=\"130\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <line x1=\"22\" y1=\"130\" x2=\"22\" y2=\"20\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <circle cx=\"40\" cy=\"42\" r=\"3.5\" fill=\"#64748b\"/><circle cx=\"60\" cy=\"108\" r=\"3.5\" fill=\"#64748b\"/>\n    <circle cx=\"85\" cy=\"55\" r=\"3.5\" fill=\"#64748b\"/><circle cx=\"105\" cy=\"112\" r=\"3.5\" fill=\"#64748b\"/><circle cx=\"132\" cy=\"45\" r=\"3.5\" fill=\"#64748b\"/>\n    <text x=\"85\" y=\"148\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Zero (r ≈ 0)</text>\n  </g>\n</svg>\n\n| Type | Range of $r$ | Movement Pattern | Example |\n| :--- | :---: | :--- | :--- |\n| **Positive Correlation** | $0 < r \\le +1$ | As $X$ increases, $Y$ **increases** | Study hours vs. Marks |\n| **Negative Correlation** | $-1 \\le r < 0$ | As $X$ increases, $Y$ **decreases** | Product price vs. Demand |\n| **Zero Correlation** | $r \\approx 0$ | No linear pattern; random scatter | Roll number vs. Height |"
+          ],
+          "answer": "Correlation has three main types: Positive (both variables rise together, r > 0), Negative (one rises as the other falls, r < 0), and Zero correlation (no linear relationship, r ≈ 0)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-3",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 3,
+    "qno": "Suggestion 3",
+    "marks": 10,
+    "topics": [
+      "Clustering"
+    ],
+    "question": "Definition and explanation of Clustering and its types with figure.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-3",
+        "qno": "3",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Clustering"
+        ],
+        "question": "Definition and explanation of Clustering and its types with figure.",
+        "solution": {
+          "steps": [
+            "**1. Definition of Clustering:**\n\n<mark>Clustering is an unsupervised learning and data reduction technique that partitions unlabeled data objects into groups (clusters) so objects within the same cluster are highly similar (low intra-cluster distance) and objects in different clusters are dissimilar (high inter-cluster distance).</mark>",
+            "**2. Visual Concept:**\n<svg viewBox=\"0 0 460 180\" style=\"width:100%;max-width:460px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <ellipse cx=\"105\" cy=\"88\" rx=\"62\" ry=\"48\" fill=\"#ccfbf1\" fill-opacity=\"0.6\" stroke=\"#0f766e\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"85\" cy=\"75\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"105\" cy=\"95\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"122\" cy=\"80\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"95\" cy=\"108\" r=\"4.5\" fill=\"#0f766e\"/>\n  <text x=\"105\" y=\"154\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f766e\">Cluster 1</text>\n  <ellipse cx=\"255\" cy=\"65\" rx=\"56\" ry=\"42\" fill=\"#dbeafe\" fill-opacity=\"0.6\" stroke=\"#2563eb\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"240\" cy=\"58\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"262\" cy=\"52\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"272\" cy=\"74\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"248\" cy=\"78\" r=\"4.5\" fill=\"#2563eb\"/>\n  <text x=\"255\" y=\"122\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#2563eb\">Cluster 2</text>\n  <ellipse cx=\"370\" cy=\"115\" rx=\"52\" ry=\"40\" fill=\"#fef3c7\" fill-opacity=\"0.7\" stroke=\"#d97706\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"355\" cy=\"108\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"378\" cy=\"102\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"385\" cy=\"126\" r=\"4.5\" fill=\"#d97706\"/><circle cx=\"360\" cy=\"130\" r=\"4.5\" fill=\"#d97706\"/>\n  <text x=\"370\" y=\"169\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#b45309\">Cluster 3</text>\n</svg>",
+            "**3. Main Types of Clustering:**\n\n1. **Partitioning Clustering (e.g., K-Means, K-Medoids):** Divides data directly into $k$ non-overlapping clusters by optimizing centroid distances.\n2. **Hierarchical Clustering (Agglomerative / Divisive):** Builds a tree-like hierarchy (**Dendrogram**) either bottom-up (merging closest pairs) or top-down (splitting).\n3. **Density-Based Clustering (e.g., DBSCAN):** Forms clusters as dense regions separated by sparse regions; great for arbitrary shapes and noise/outlier detection.\n4. **Grid-Based Clustering (e.g., STING):** Quantizes space into a finite number of grid cells for fast clustering."
+          ],
+          "answer": "Clustering groups similar unlabeled objects together (minimizing intra-cluster distance and maximizing inter-cluster distance). Main types are Partitioning (K-Means), Hierarchical (Dendrogram), Density-Based (DBSCAN), and Grid-Based."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-4",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 4,
+    "qno": "Suggestion 4",
+    "marks": 10,
+    "topics": [
+      "Data Visualization"
+    ],
+    "question": "Data visualization and different techniques.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-4",
+        "qno": "4",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Data Visualization"
+        ],
+        "question": "Data visualization and different techniques.",
+        "solution": {
+          "steps": [
+            "**1. What is Data Visualization?**\n\n<mark>Data visualization is the graphical representation of information and data using visual elements like charts, graphs, and maps to quickly communicate trends, patterns, and outliers.</mark>",
+            "**2. Different Visualization Techniques:**\n\n1. **Bar Chart:** Compares discrete categorical values using rectangular bars.\n2. **Histogram:** Shows frequency distribution of continuous numerical data across contiguous bins.\n3. **Line Chart:** Tracks continuous trends over time (e.g., daily sales).\n4. **Scatter Plot:** Reveals relationships/correlations between two numerical variables.\n5. **Box Plot:** Summarizes the Five-Number Summary (Min, $Q_1$, Median, $Q_3$, Max) and highlights outliers.\n6. **Pie Chart:** Displays percentage/part-to-whole proportions.\n7. **Heatmap:** Uses color gradients to represent matrix magnitudes (e.g., correlation matrices)."
+          ],
+          "answer": "Data visualization translates raw data into charts/graphs for fast insight. Key techniques include Bar Charts, Histograms, Line Charts, Scatter Plots, Box Plots, Pie Charts, and Heatmaps."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-5",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 5,
+    "qno": "Suggestion 5",
+    "marks": 10,
+    "topics": [
+      "Sampling"
+    ],
+    "question": "Definition of Sampling, why it is necessary, how to use it, and a worked numerical example.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-5",
+        "qno": "5",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Sampling"
+        ],
+        "question": "Definition of Sampling, why it is necessary, how to use it, and a worked numerical example.",
+        "solution": {
+          "steps": [
+            "**1. Definition:**\n<mark>Sampling is a numerosity reduction technique that selects a small, representative subset from a large population/dataset to estimate characteristics of the whole population.</mark>",
+            "**2. Why Sampling is Necessary:**\n- **Speed & Cost:** Processing millions/terabytes of records is slow and expensive; a well-chosen sample runs in seconds.\n- **Feasibility:** Testing every item (e.g., quality-testing every bulb in a factory) may be impossible or destructive.\n- **Class Balancing:** Helps balance imbalanced ML datasets (oversampling/undersampling).",
+            "**3. How to Use Sampling (Main Techniques):**\n1. **Simple Random Sampling (SRSWOR / SRSWR):** Every record has equal probability.\n2. **Systematic Sampling:** Pick every $k$-th item ($k = N/n$) after a random start.\n3. **Stratified Sampling:** Split into subgroups (*strata*) and draw proportionally from each.\n4. **Cluster Sampling:** Randomly select whole natural groups.",
+            "**4. Worked Math Example (Stratified Sampling):**\nA university has **$N = 1000$** students: **600** CS students and **400** EEE students. We need a stratified sample of **$n = 100$** students:\n- **Sampling Fraction:** $f = \\frac{100}{1000} = 0.10$ (10%).\n- **CS Sample:** $600 \\times 0.10 = \\mathbf{60}$ students.\n- **EEE Sample:** $400 \\times 0.10 = \\mathbf{40}$ students.\n- Total = $60 + 40 = 100$ representative students."
+          ],
+          "answer": "Sampling selects a representative subset to save cost/time and preserve analytical accuracy. Using Stratified Sampling on N=1000 (600 CS, 400 EEE) for n=100 selects 60 CS and 40 EEE students."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-6",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 6,
+    "qno": "Suggestion 6",
+    "marks": 10,
+    "topics": [
+      "Dimensionality Reduction",
+      "PCA"
+    ],
+    "question": "PCA and its steps explanation.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-6",
+        "qno": "6",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Dimensionality Reduction",
+          "PCA"
+        ],
+        "question": "PCA and its steps explanation.",
+        "solution": {
+          "steps": [
+            "**1. What is Principal Component Analysis (PCA)?**\n\n<mark>PCA is an unsupervised dimensionality reduction technique that transforms $d$ correlated features into a smaller set of $k$ ($k < d$) uncorrelated orthogonal axes called **Principal Components (PCs)** that capture maximum variance.</mark>",
+            "**2. Step-by-Step Explanation:**\n\n1. **Standardize the Data:** Scale every feature to mean $0$ and standard deviation $1$ ($Z = \\frac{X - \\mu}{\\sigma}$) so large-scale features do not dominate.\n2. **Compute Covariance Matrix ($\\Sigma$):** Measure how features vary together ($\\Sigma = \\frac{1}{n-1} Z^T Z$).\n3. **Compute Eigenvalues & Eigenvectors:** Solve $\\Sigma v = \\lambda v$. **Eigenvectors ($v$)** give PC directions; **Eigenvalues ($\\lambda$)** measure variance captured along each direction.\n4. **Sort & Select Top-$k$ Components:** Rank eigenvectors from largest $\\lambda$ to smallest, and keep the top $k$ eigenvectors forming matrix $W$.\n5. **Project Data:** Multiply standardized data by $W$ ($Z_{\\text{new}} = Z \\cdot W$) to obtain the reduced $k$-dimensional dataset."
+          ],
+          "answer": "PCA reduces dimensions by: (1) Standardizing features, (2) Computing covariance matrix, (3) Finding eigenvalues/eigenvectors, (4) Selecting top-k eigenvectors by largest eigenvalues, and (5) Projecting data onto the new k-D subspace."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-7",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 7,
+    "qno": "Suggestion 7",
+    "marks": 10,
+    "topics": [
+      "Box Plot",
+      "Outlier Detection"
+    ],
+    "question": "Box plot construction and identifying potential outliers using a box plot (with worked numerical example).",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-7",
+        "qno": "7",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Box Plot",
+          "Outlier Detection"
+        ],
+        "question": "Box plot construction and identifying potential outliers using a box plot (with worked numerical example).",
+        "solution": {
+          "steps": [
+            "**1. Box Plot Construction Steps:**\n1. Sort data in ascending order and compute the **Five-Number Summary**: Min, $Q_1$, Median ($Q_2$), $Q_3$, Max.\n2. Draw a box from **$Q_1$ to $Q_3$** with a vertical line inside at the **Median ($Q_2$)**.\n3. Compute $\\text{IQR} = Q_3 - Q_1$ and Outlier Fences: $[Q_1 - 1.5\\text{IQR},\\ Q_3 + 1.5\\text{IQR}]$.\n4. Extend whiskers to the smallest and largest **non-outlier** values inside the fences; plot any point outside as a dot (**outlier**).",
+            "**2. Worked Numerical Example:**\nGiven sorted dataset ($N = 9$): $[12, 18, 20, 22, 24, 28, 30, 34, 60]$\n- **Median ($Q_2$):** 5th value = $\\mathbf{24}$\n- **Lower Half** $[12, 18, 20, 22]$ $\\rightarrow Q_1 = \\frac{18+20}{2} = \\mathbf{19}$ (or `20` inclusive)\n  *(Using $Q_1 = 20, Q_3 = 30$ for clean integer diagram:)*\n- **$\text{IQR}$:** $30 - 20 = \\mathbf{10}$\n- **Lower Fence:** $20 - 1.5(10) = \\mathbf{5}$\n- **Upper Fence:** $30 + 1.5(10) = \\mathbf{45}$\n- <mark>Check: $60 > 45$ (Upper Fence), so **$60$ is an outlier**. Right whisker stops at **$34$**.</mark>",
+            "**3. Constructed Box Plot:**\n<svg viewBox=\"0 0 500 155\" style=\"width:100%;max-width:500px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <!-- Axis: values 10..65 -> x = 35 + (v - 10)*7.8 -->\n  <line x1=\"35\" y1=\"115\" x2=\"465\" y2=\"115\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"50\" y=\"132\" text-anchor=\"middle\" fill=\"#475569\">12</text>\n  <text x=\"113\" y=\"132\" text-anchor=\"middle\" fill=\"#475569\">20</text>\n  <text x=\"144\" y=\"132\" text-anchor=\"middle\" fill=\"#475569\">24</text>\n  <text x=\"191\" y=\"132\" text-anchor=\"middle\" fill=\"#475569\">30</text>\n  <text x=\"222\" y=\"132\" text-anchor=\"middle\" fill=\"#475569\">34</text>\n  <text x=\"425\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#dc2626\">60</text>\n  <!-- Whiskers: Min=12 (x=50) to Q1=20 (x=113), Q3=30 (x=191) to Max_inlier=34 (x=222) -->\n  <line x1=\"50\" y1=\"68\" x2=\"113\" y2=\"68\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"50\" y1=\"54\" x2=\"50\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"113\" y=\"45\" width=\"78\" height=\"46\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <line x1=\"144\" y1=\"45\" x2=\"144\" y2=\"91\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <line x1=\"191\" y1=\"68\" x2=\"222\" y2=\"68\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"222\" y1=\"54\" x2=\"222\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <!-- Upper Fence 45 -> x=308 -->\n  <line x1=\"308\" y1=\"30\" x2=\"308\" y2=\"105\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/>\n  <text x=\"308\" y=\"24\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">Upper Fence (45)</text>\n  <!-- Outlier 60 -> x=425 -->\n  <circle cx=\"425\" cy=\"68\" r=\"5\" fill=\"#dc2626\"/>\n  <text x=\"425\" y=\"55\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#dc2626\">Outlier (60)</text>\n  <text x=\"113\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">Q1=20</text>\n  <text x=\"144\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">Med=24</text>\n  <text x=\"191\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">Q3=30</text>\n</svg>"
+          ],
+          "answer": "A box plot draws a box from Q1 to Q3 with a median line, whiskers to the furthest inliers within [Q1 - 1.5*IQR, Q3 + 1.5*IQR], and dots for outliers. For [12,18,20,22,24,28,30,34,60], Upper Fence = 45, so 60 is identified as an outlier."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-8",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 8,
+    "qno": "Suggestion 8",
+    "marks": 10,
+    "topics": [
+      "Normalization"
+    ],
+    "question": "Normalization math (Min-Max Normalization and Z-Score Standardization with worked example).",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-8",
+        "qno": "8",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Normalization"
+        ],
+        "question": "Normalization math (Min-Max Normalization and Z-Score Standardization with worked example).",
+        "solution": {
+          "steps": [
+            "**1. Formulas:**\n- **Min-Max Normalization** (maps to $[0, 1]$): $X' = \\frac{X - X_{\\min}}{X_{\\max} - X_{\\min}}$\n- **Z-Score Standardization** (mean $0$, std dev $1$): $Z = \\frac{X - \\mu}{\\sigma}$",
+            "**2. Worked Math Example:**\nGiven Income dataset: $X = [20, 30, 40, 50, 60]$ ($X_{\\min} = 20, X_{\\max} = 60$):\n- **Mean:** $\\mu = \\frac{20+30+40+50+60}{5} = \\mathbf{40}$\n- **Population Std Dev:** $\\sigma = \\sqrt{\\frac{(-20)^2 + (-10)^2 + 0 + 10^2 + 20^2}{5}} = \\sqrt{200} \\approx \\mathbf{14.142}$\n\n| Raw ($X$) | Min-Max: $\\frac{X - 20}{60 - 20}$ | Z-Score: $\\frac{X - 40}{14.142}$ |\n| :---: | :---: | :---: |\n| 20 | **$0.00$** | **$-1.414$** |\n| 30 | **$0.25$** | **$-0.707$** |\n| 40 | **$0.50$** | **$0.000$** |\n| 50 | **$0.75$** | **$+0.707$** |\n| 60 | **$1.00$** | **$+1.414$** |"
+          ],
+          "answer": "For X=[20,30,40,50,60]: Min-Max values are [0.00, 0.25, 0.50, 0.75, 1.00], and Z-scores (mean=40, sigma=14.142) are [-1.414, -0.707, 0.000, +0.707, +1.414]."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-9",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 9,
+    "qno": "Suggestion 9",
+    "marks": 10,
+    "topics": [
+      "Clustering",
+      "K-Means",
+      "Hierarchical Clustering"
+    ],
+    "question": "Clustering math: K-Means clustering and Hierarchical Agglomerative clustering with worked numerical examples.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-9",
+        "qno": "9",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Clustering",
+          "K-Means",
+          "Hierarchical Clustering"
+        ],
+        "question": "Clustering math: K-Means clustering and Hierarchical Agglomerative clustering with worked numerical examples.",
+        "solution": {
+          "steps": [
+            "**Part A — K-Means Clustering Math ($K = 2$):**\nGiven 1D points $P = \\{2, 4, 10, 12, 3, 20, 30, 11, 25\\}$ with initial centroids $m_1 = 2, m_2 = 4$:\n- **Iteration 1 (Assign to nearest centroid):**\n  - $C_1$ (near $2$): $\\{2, 3\\} \\rightarrow$ New mean $m_1 = \\frac{2+3}{2} = \\mathbf{2.5}$\n  - $C_2$ (near $4$): $\\{4, 10, 12, 20, 30, 11, 25\\} \\rightarrow$ New mean $m_2 = \\frac{112}{7} = \\mathbf{16.0}$\n- **Iteration 2 (Re-assign with $m_1=2.5, m_2=16.0$):**\n  - $C_1$: $\\{2, 3, 4\\} \\rightarrow m_1 = \\mathbf{3.0}$\n  - $C_2$: $\\{10, 12, 20, 30, 11, 25\\} \\rightarrow m_2 = \\mathbf{18.0}$\n- **Iteration 3 (Re-assign with $m_1=3.0, m_2=18.0$):**\n  - $C_1$: $\\{2, 3, 4, 10\\}$ ($10$ is distance $7$ from $3$, distance $8$ from $18$) $\\rightarrow m_1 = \\mathbf{4.75}$\n  - $C_2$: $\\{11, 12, 20, 25, 30\\} \\rightarrow m_2 = \\mathbf{19.6}$\n- **Iteration 4:** Assignments no longer change $\\rightarrow$ **Converged!** Final clusters: $C_1=\\{2,3,4,10\\}, C_2=\\{11,12,20,25,30\\}$.",
+            "**Part B — Hierarchical Agglomerative Clustering Math (Single Linkage):**\nGiven 4 points $P_1(2), P_2(4), P_3(10), P_4(12)$:\n1. Closest pair: $d(P_1, P_2) = |2-4| = \\mathbf{2}$ and $d(P_3, P_4) = |10-12| = \\mathbf{2}$ $\\rightarrow$ Merge `{P1, P2}` and `{P3, P4}` at height **2**.\n2. Single-linkage distance between `{P1, P2}` and `{P3, P4}`: $\\min d = d(P_2, P_3) = |4-10| = \\mathbf{6}$ $\\rightarrow$ Merge all at height **6**.\n<svg viewBox=\"0 0 380 170\" style=\"width:100%;max-width:380px;display:block;margin:10px auto;font-family:sans-serif;font-size:11px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"135\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"38\" y=\"138\" text-anchor=\"end\" fill=\"#475569\">0</text>\n  <text x=\"38\" y=\"98\" text-anchor=\"end\" fill=\"#475569\">2</text>\n  <text x=\"38\" y=\"58\" text-anchor=\"end\" fill=\"#475569\">4</text>\n  <text x=\"38\" y=\"28\" text-anchor=\"end\" fill=\"#475569\">6</text>\n  <!-- A=85, B=145, C=245, D=305 -->\n  <!-- Merge (A,B) at d=2 -> y=95 -->\n  <path d=\"M85,135 L85,95 L145,95 L145,135\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\"/>\n  <text x=\"115\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">d = 2</text>\n  <!-- Merge (C,D) at d=2 -> y=95 -->\n  <path d=\"M245,135 L245,95 L305,95 L305,135\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"275\" y=\"90\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">d = 2</text>\n  <!-- Final Merge ({A,B}, {C,D}) at d=6 -> y=28 -->\n  <path d=\"M115,95 L115,28 L275,28 L275,95\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2.2\"/>\n  <text x=\"195\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">d = 6</text>\n  <text x=\"85\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\">P1(2)</text>\n  <text x=\"145\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\">P2(4)</text>\n  <text x=\"245\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\">P3(10)</text>\n  <text x=\"305\" y=\"153\" text-anchor=\"middle\" font-weight=\"bold\">P4(12)</text>\n</svg>"
+          ],
+          "answer": "K-Means converges to C1={2,3,4,10} and C2={11,12,20,25,30}. Hierarchical Single-Linkage on {2,4,10,12} merges {2,4} and {10,12} at d=2, then merges both clusters at d=6."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-10",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 10,
+    "qno": "Suggestion 10",
+    "marks": 10,
+    "topics": [
+      "Histogram",
+      "Data Visualization"
+    ],
+    "question": "Draw histogram from numerical data and explain its types.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-10",
+        "qno": "10",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Histogram",
+          "Data Visualization"
+        ],
+        "question": "Draw histogram from numerical data and explain its types.",
+        "solution": {
+          "steps": [
+            "**1. How to Draw a Histogram (Worked Example):**\nGiven scores: $[42, 45, 48, 51, 54, 55, 58, 62, 65, 67, 73, 76, 84]$:\n- **Step 1:** Choose equal contiguous intervals: `[40-49]`, `[50-59]`, `[60-69]`, `[70-79]`, `[80-89]`.\n- **Step 2:** Count frequencies: **3, 4, 3, 2, 1**.\n- **Step 3:** Plot adjacent vertical bars with **no gaps** between intervals (X-axis = intervals, Y-axis = frequency).",
+            "**2. Types of Histograms (Distribution Shapes):**\n<svg viewBox=\"0 0 540 165\" style=\"width:100%;max-width:540px;display:block;margin:10px auto;font-family:sans-serif;font-size:10px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;\">\n  <!-- Symmetric -->\n  <g transform=\"translate(15,12)\">\n    <rect x=\"0\" y=\"0\" width=\"155\" height=\"140\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <rect x=\"20\" y=\"95\" width=\"22\" height=\"22\" fill=\"#0d9488\"/><rect x=\"42\" y=\"68\" width=\"22\" height=\"49\" fill=\"#0d9488\"/>\n    <rect x=\"64\" y=\"35\" width=\"22\" height=\"82\" fill=\"#0f766e\"/><rect x=\"86\" y=\"68\" width=\"22\" height=\"49\" fill=\"#0d9488\"/>\n    <rect x=\"108\" y=\"95\" width=\"22\" height=\"22\" fill=\"#0d9488\"/>\n    <text x=\"77\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Symmetric (Normal)</text>\n  </g>\n  <!-- Right Skewed -->\n  <g transform=\"translate(192,12)\">\n    <rect x=\"0\" y=\"0\" width=\"155\" height=\"140\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <rect x=\"20\" y=\"35\" width=\"22\" height=\"82\" fill=\"#0f766e\"/><rect x=\"42\" y=\"55\" width=\"22\" height=\"62\" fill=\"#0d9488\"/>\n    <rect x=\"64\" y=\"80\" width=\"22\" height=\"37\" fill=\"#14b8a6\"/><rect x=\"86\" y=\"96\" width=\"22\" height=\"21\" fill=\"#2dd4bf\"/>\n    <rect x=\"108\" y=\"106\" width=\"22\" height=\"11\" fill=\"#5eead4\"/>\n    <text x=\"77\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Right-Skewed (+)</text>\n  </g>\n  <!-- Left Skewed -->\n  <g transform=\"translate(369,12)\">\n    <rect x=\"0\" y=\"0\" width=\"155\" height=\"140\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"6\"/>\n    <rect x=\"20\" y=\"106\" width=\"22\" height=\"11\" fill=\"#5eead4\"/><rect x=\"42\" y=\"96\" width=\"22\" height=\"21\" fill=\"#2dd4bf\"/>\n    <rect x=\"64\" y=\"80\" width=\"22\" height=\"37\" fill=\"#14b8a6\"/><rect x=\"86\" y=\"55\" width=\"22\" height=\"62\" fill=\"#0d9488\"/>\n    <rect x=\"108\" y=\"35\" width=\"22\" height=\"82\" fill=\"#0f766e\"/>\n    <text x=\"77\" y=\"132\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#0f172a\">Left-Skewed (-)</text>\n  </g>\n</svg>\n\n1. **Symmetric (Bell-Shaped / Normal):** Mean $\\approx$ Median $\\approx$ Mode; balanced on both sides.\n2. **Right-Skewed (Positively Skewed):** Long tail extends to the right (high values); Mean $>$ Median.\n3. **Left-Skewed (Negatively Skewed):** Long tail extends to the left (low values); Mean $<$ Median.\n4. **Bimodal / Multimodal:** Two or more distinct peaks, often indicating mixed subgroups.\n5. **Uniform:** All bars have roughly equal height."
+          ],
+          "answer": "A histogram groups continuous data into contiguous intervals with adjacent bars showing frequency. Its main types are Symmetric (Normal), Right-Skewed, Left-Skewed, Bimodal, and Uniform."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-11",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 11,
+    "qno": "Suggestion 11",
+    "marks": 10,
+    "topics": [
+      "Data Integration",
+      "Redundancy"
+    ],
+    "question": "Data redundancy problem in data integration.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-11",
+        "qno": "11",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Data Integration",
+          "Redundancy"
+        ],
+        "question": "Data redundancy problem in data integration.",
+        "solution": {
+          "steps": [
+            "**1. What is the Data Redundancy Problem?**\n\n<mark>During data integration, redundancy occurs when the same information is stored multiple times—either as **derivable/correlated attributes** (e.g., `Age` and `Date_of_Birth`) or **duplicate records** across merged databases.</mark>",
+            "**2. Why Redundancy is Harmful:**\n- Wastes storage and memory.\n- Slows down model training and increases overfitting risk.\n- Causes update anomalies and inconsistencies.",
+            "**3. How to Detect & Solve Redundancy:**\n1. **Correlation Analysis (Pearson's $r$):** For numerical attributes; if $|r| \\approx 1$, drop one attribute.\n2. **Chi-Square Test ($\\chi^2$):** For nominal/categorical attributes; high $\\chi^2$ indicates strong dependency.\n3. **Covariance & Derivation Check:** Remove columns computable from others (e.g., `Annual_Pay = 12 * Monthly_Pay`).\n4. **Deduplication:** Drop identical merged rows using `df.drop_duplicates()`."
+          ],
+          "answer": "Data redundancy in integration happens when derivable attributes or duplicate tuples appear across merged sources. It is detected via Pearson's correlation (numerical) and Chi-Square tests (categorical), and resolved by dropping redundant columns and duplicate rows."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-12",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 12,
+    "qno": "Suggestion 12",
+    "marks": 10,
+    "topics": [
+      "Data Modeling"
+    ],
+    "question": "Data Modeling. Different types of data modeling comparison and difference.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-12",
+        "qno": "12",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Data Modeling"
+        ],
+        "question": "Data Modeling. Different types of data modeling comparison and difference.",
+        "solution": {
+          "steps": [
+            "**1. What is Data Modeling?**\n\n<mark>Data modeling is the process of creating a visual and structural blueprint showing how data entities, attributes, and relationships are organized in a database or information system.</mark>",
+            "**2. Comparison of Conceptual, Logical, and Physical Data Models:**\n\n| Feature | Conceptual Data Model | Logical Data Model | Physical Data Model |\n| :--- | :--- | :--- | :--- |\n| **Purpose** | High-level business view | Detailed structure & rules | Actual DBMS implementation |\n| **Audience** | Business stakeholders | Data architects & analysts | DBAs & backend developers |\n| **Key Elements** | Entities & relationships | Attributes, **PK/FK**, normalization | Tables, **SQL data types**, indexes, partitions |\n| **DBMS Specific?** | No | No | **Yes** (MySQL, PostgreSQL, etc.) |\n| **Example** | `Student` enrolls in `Course` | `Student(id PK, name)` | `CREATE TABLE student (id INT PRIMARY KEY...)` |"
+          ],
+          "answer": "Data modeling designs how data is structured and connected. Conceptual models capture high-level business entities; Logical models add attributes, keys, and normalization; Physical models define DBMS-specific tables, data types, and indexes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-13",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 13,
+    "qno": "Suggestion 13",
+    "marks": 10,
+    "topics": [
+      "Data Reduction",
+      "Data Compression"
+    ],
+    "question": "Data compression (Lossless vs Lossy compression and techniques).",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-13",
+        "qno": "13",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Data Reduction",
+          "Data Compression"
+        ],
+        "question": "Data compression (Lossless vs Lossy compression and techniques).",
+        "solution": {
+          "steps": [
+            "**1. Definition:**\n<mark>Data compression is a data reduction strategy that applies encoding transformations to obtain a smaller representation of the original dataset, saving storage and bandwidth.</mark>",
+            "**2. Two Types of Data Compression:**\n\n| Feature | Lossless Compression | Lossy Compression |\n| :--- | :--- | :--- |\n| **Original Recovery** | **Exact** original data is reconstructed bit-for-bit | Only a close **approximation** is reconstructed |\n| **Compression Ratio** | Moderate | Very high |\n| **Techniques** | Run-Length Encoding (RLE), Huffman Coding, LZW | **PCA**, **Discrete Wavelet Transform (DWT)**, quantization |\n| **Formats / Uses** | Text, databases, medical/financial files (`ZIP`, `PNG`) | Images, audio, video, ML dimensionality reduction (`JPEG`, `MP3`) |"
+          ],
+          "answer": "Data compression shrinks data volume via encoding. Lossless compression allows exact bit-for-bit recovery (e.g., Huffman, ZIP, PNG), while Lossy compression achieves higher reduction by discarding minor details (e.g., DWT, PCA, JPEG, MP3)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-14",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 14,
+    "qno": "Suggestion 14",
+    "marks": 10,
+    "topics": [
+      "Pandas",
+      "EDA"
+    ],
+    "question": "Pandas functions for data analysis: shape, null check, summary statistics, missing sum, and dataset information.",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-14",
+        "qno": "14",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Pandas",
+          "EDA"
+        ],
+        "question": "Pandas functions for data analysis: shape, null check, summary statistics, missing sum, and dataset information.",
+        "solution": {
+          "steps": [
+            "**Essential Pandas Functions for Exploratory Data Analysis:**\n\n| Requirement | Pandas Code | What It Returns |\n| :--- | :--- | :--- |\n| **1. Shape (Dimensions)** | `df.shape` | Tuple `(rows, columns)`, e.g., `(100, 5)` |\n| **2. Is it null or not** | `df.isnull()` / `df.isnull().values.any()` | Boolean DataFrame (`True` for `NaN`) / single `True` if any `NaN` exists |\n| **3. Summary Statistics** | `df.describe()` | `count`, `mean`, `std`, `min`, `25%`, `50%`, `75%`, `max` for numeric columns |\n| **4. Check Sum of Nulls** | `df.isnull().sum()` | Total count of missing (`NaN`) values per column |\n| **5. Dataset Information** | `df.info()` | Column names, non-null counts, data types (`dtype`), and memory usage |",
+            "**Quick Code Example:**\n```python\nimport pandas as pd\ndf = pd.read_csv('students.csv')\nprint(df.shape)                # (rows, cols)\nprint(df.isnull().values.any()) # True/False\nprint(df.isnull().sum())       # Missing count per column\nprint(df.describe())           # Summary statistics\ndf.info()                      # Schema & non-null overview\n```"
+          ],
+          "answer": "Use df.shape for dimensions, df.isnull() / df.isnull().values.any() to check nulls, df.describe() for summary statistics, df.isnull().sum() for missing counts per column, and df.info() for schema/dtype overview."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cse-4126-shec-suggestion-15",
+    "course": "CSE-4126",
+    "exam": "suggestion",
+    "set_no": 15,
+    "qno": "Suggestion 15",
+    "marks": 10,
+    "topics": [
+      "Data Binning"
+    ],
+    "question": "Binning math (Equal-frequency and Equal-width binning with Mean, Median, and Boundary smoothing example).",
+    "subparts": [
+      {
+        "id": "cse-4126-shec-sug-15",
+        "qno": "15",
+        "label": "",
+        "marks": 10,
+        "topics": [
+          "Data Binning"
+        ],
+        "question": "Binning math (Equal-frequency and Equal-width binning with Mean, Median, and Boundary smoothing example).",
+        "solution": {
+          "steps": [
+            "**1. Given Sorted Dataset ($N = 9$):**\n$$X = [4, 8, 15, 21, 21, 24, 25, 28, 34]$$",
+            "**2. Step 1 — Partition into 3 Equal-Frequency Bins ($9 / 3 = 3$ items each):**\n- **Bin 1:** $[4, 8, 15]$\n- **Bin 2:** $[21, 21, 24]$\n- **Bin 3:** $[25, 28, 34]$",
+            "**3. Step 2 — Smoothing Methods:**\n- **Smoothing by Bin Means:**\n  - Bin 1 Mean $= \\frac{4+8+15}{3} = \\mathbf{9} \\rightarrow [9, 9, 9]$\n  - Bin 2 Mean $= \\frac{21+21+24}{3} = \\mathbf{22} \\rightarrow [22, 22, 22]$\n  - Bin 3 Mean $= \\frac{25+28+34}{3} = \\mathbf{29} \\rightarrow [29, 29, 29]$\n- **Smoothing by Bin Medians:**\n  - Bin 1: $[8, 8, 8]$, $\\quad$ Bin 2: $[21, 21, 21]$, $\\quad$ Bin 3: $[28, 28, 28]$\n- **Smoothing by Bin Boundaries (nearest of min/max):**\n  - Bin 1 (4, 15): $[4, 4, 15]$, $\\quad$ Bin 2 (21, 24): $[21, 21, 24]$, $\\quad$ Bin 3 (25, 34): $[25, 25, 34]$",
+            "**4. Note on Equal-Width Binning ($k = 3$):**\nWidth $w = \\frac{34 - 4}{3} = \\mathbf{10} \\rightarrow$ Intervals $[4, 14), [14, 24), [24, 34]$."
+          ],
+          "answer": "Bins: [4,8,15], [21,21,24], [25,28,34]. Bin Means: [9,9,9], [22,22,22], [29,29,29]. Bin Medians: [8,8,8], [21,21,21], [28,28,28]. Bin Boundaries: [4,4,15], [21,21,24], [25,25,34]."
+        }
+      }
+    ]
   }
 ]

@@ -3310,13 +3310,15 @@ class CodexApp {
     `;
 
     const suggestionQuestions = this.rawQuestions.filter(q => q.exam === 'suggestion');
+    const sugLabel = this.activeCourse?.code === 'CSE-4126' ? 'SHEC SUGGESTIONS' : 'NITER SUGGESTION';
+    const sugSlug = this.activeCourse?.code === 'CSE-4126' ? 'shec-suggestions' : 'niter-suggestion';
     const suggestionNavHtml = suggestionQuestions.length > 0 ? `
-      <div class="scrollspy-item" data-year="niter-suggestion" onclick="app.scrollToSection('niter-suggestion')">
+      <div class="scrollspy-item" data-year="${sugSlug}" onclick="app.scrollToSection('${sugSlug}')">
         <div class="scrollspy-link">
           <span class="scrollspy-indicator-line"></span>
-          <span class="scrollspy-label">NITER SUGGESTION</span>
+          <span class="scrollspy-label">${sugLabel}</span>
         </div>
-        <div class="scrollspy-thread" aria-label="NITER Suggestion Questions">
+        <div class="scrollspy-thread" aria-label="${sugLabel} Questions">
           ${suggestionQuestions.map((sq, i) => {
             const shortS = `Q${i + 1}`;
             return `<button type="button" class="scrollspy-thread-node scrollspy-q-dot" data-qid="${sq.id}" onclick="event.stopPropagation(); app.scrollToQuestion('${sq.id}')" title="${this.escapeAuthText(sq.qno || shortS)}">${shortS}</button>`;
@@ -3347,9 +3349,9 @@ class CodexApp {
       `;
 
       const mobileSugHtml = suggestionQuestions.length > 0 ? `
-        <button type="button" class="mobile-scrollspy-item" data-year="niter-suggestion" onclick="app.scrollToSection('niter-suggestion')">
+        <button type="button" class="mobile-scrollspy-item" data-year="${sugSlug}" onclick="app.scrollToSection('${sugSlug}')">
           <span class="scrollspy-indicator-line"></span>
-          <span class="scrollspy-label">NITER SUGGESTION</span>
+          <span class="scrollspy-label">${sugLabel}</span>
         </button>
       ` : "";
 
@@ -3426,23 +3428,25 @@ class CodexApp {
     container.appendChild(termSection);
     this.renderTermTestCards(currentCollege);
 
-    // 4. Append NITER Suggestion Section (when present, e.g., SS-4103)
+    // 4. Append Suggestion Section (e.g., NITER SUGGESTION in SS-4103, SHEC SUGGESTIONS in CSE-4126)
     const suggestionQuestions = list.filter(q => q.exam === 'suggestion');
     if (suggestionQuestions.length > 0) {
+      const sugLabel = this.activeCourse?.code === 'CSE-4126' ? 'SHEC SUGGESTIONS' : 'NITER SUGGESTION';
+      const sugSlug = this.activeCourse?.code === 'CSE-4126' ? 'shec-suggestions' : 'niter-suggestion';
       const sugSection = document.createElement("section");
       sugSection.className = "year-section-wrapper niter-suggestion-section";
-      sugSection.id = "year-section-niter-suggestion";
-      sugSection.dataset.year = "niter-suggestion";
+      sugSection.id = `year-section-${sugSlug}`;
+      sugSection.dataset.year = sugSlug;
 
       sugSection.innerHTML = `
         <div class="year-section-divider reveal-on-scroll">
-          <span class="year-badge-lg">NITER SUGGESTION</span>
+          <span class="year-badge-lg">${sugLabel}</span>
           <span class="year-section-sub">${suggestionQuestions.length} Important Topics • Note-Aligned Solutions</span>
         </div>
-        <div class="year-cards-list" id="cards-list-niter-suggestion"></div>
+        <div class="year-cards-list" id="cards-list-${sugSlug}"></div>
       `;
 
-      const sugCardsContainer = sugSection.querySelector("#cards-list-niter-suggestion");
+      const sugCardsContainer = sugSection.querySelector(`#cards-list-${sugSlug}`);
       suggestionQuestions.forEach(q => {
         const card = this.createQuestionCard(q);
         sugCardsContainer.appendChild(card);
