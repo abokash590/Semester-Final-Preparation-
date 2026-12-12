@@ -3310,8 +3310,9 @@ class CodexApp {
     `;
 
     const suggestionQuestions = this.rawQuestions.filter(q => q.exam === 'suggestion');
-    const sugLabel = this.activeCourse?.code === 'CSE-4126' ? 'SHEC SUGGESTIONS' : 'NITER SUGGESTION';
-    const sugSlug = this.activeCourse?.code === 'CSE-4126' ? 'shec-suggestions' : 'niter-suggestion';
+    const isDS = this.activeCourse?.code === 'CSE-4126' || suggestionQuestions[0]?.course === 'CSE-4126';
+    const sugLabel = isDS ? 'SHEC SUGGESTION' : 'NITER SUGGESTION';
+    const sugSlug = isDS ? 'shec-suggestion' : 'niter-suggestion';
     const suggestionNavHtml = suggestionQuestions.length > 0 ? `
       <div class="scrollspy-item" data-year="${sugSlug}" onclick="app.scrollToSection('${sugSlug}')">
         <div class="scrollspy-link">
@@ -3431,8 +3432,9 @@ class CodexApp {
     // 4. Append Suggestion Section (e.g., NITER SUGGESTION in SS-4103, SHEC SUGGESTIONS in CSE-4126)
     const suggestionQuestions = list.filter(q => q.exam === 'suggestion');
     if (suggestionQuestions.length > 0) {
-      const sugLabel = this.activeCourse?.code === 'CSE-4126' ? 'SHEC SUGGESTIONS' : 'NITER SUGGESTION';
-      const sugSlug = this.activeCourse?.code === 'CSE-4126' ? 'shec-suggestions' : 'niter-suggestion';
+      const isDS = this.activeCourse?.code === 'CSE-4126' || suggestionQuestions[0]?.course === 'CSE-4126';
+      const sugLabel = isDS ? 'SHEC SUGGESTION' : 'NITER SUGGESTION';
+      const sugSlug = isDS ? 'shec-suggestion' : 'niter-suggestion';
       const sugSection = document.createElement("section");
       sugSection.className = "year-section-wrapper niter-suggestion-section";
       sugSection.id = `year-section-${sugSlug}`;
